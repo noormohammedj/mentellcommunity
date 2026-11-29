@@ -34,6 +34,15 @@ window.MENTELL_CONFIG = {
   paymentPageUrlUsd: '',
   paymentPageUrl: 'https://pages.razorpay.com/pl_Tuags50lJ7O4hm/view',
  
+  /* [v28, 29 Nov 2026] WhatsApp pay links: mentell.co.in/pay/?p=<code>&ph=<10 digits> opens the
+     matching Razorpay Payment Page with the phone pre-filled. Used by the WhatsApp payment-retry
+     message and the call offer. '' = that product has no page yet (the link shows a WhatsApp-Noor note). */
+  waPayPages: {
+    '99':  'https://pages.razorpay.com/pl_Tuags50lJ7O4hm/view',
+    '499': '',   // ₹499 call with Noor: paste its Payment Page link (pages.razorpay.com/...) when made
+    '999': ''    // ₹999 call + written plan: same
+  },
+
   /* Razorpay Payment Links (public links, not keys) */
   loanPlanPaymentLink: 'https://rzp.io/rzp/bLStKNl3',      // ₹99 Mentell plan: Razorpay Payment Page "Close EMI soon with plan" (31 Oct 2026)
   coachingPaymentLink: 'https://rzp.io/rzp/O6mVchGk',      // coaching (quantity page). Redirect: https://mentell.co.in/financial/?coaching=1#coaching
