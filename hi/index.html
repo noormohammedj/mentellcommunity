@@ -665,6 +665,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <div class="t-head"><span class="t-fire" id="tFire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.6 4.5 10.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.6c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2.1 3.1C11.2 8.5 11 5.3 12 2z" fill="currentColor"/><path d="M12 22c4 0 7-2.9 7-7 0-2.5-1.1-4.6-2.6-6.2.1 3.6-2 6.2-4.4 6.2-1.5 0-2.6-.8-3.1-2.2C7.6 14 7 15.2 7 16.5 7 19.6 9.2 22 12 22z" fill="currentColor" opacity=".55"/></svg></span>
     <div><div class="big" id="tStreak">0</div><span class="small" id="tStreakL">दिन से आग जल रही है</span></div></div>
   <p class="t-nudge" id="tNudge" aria-live="polite"></p>
+  <div class="pw-ended" id="tGrace" hidden></div>
   <div class="t-fast" id="tFast"><p class="t-fast-h">आज: रकम लिखें, एक टैप</p><div class="t-fast-r"><span id="tFastCur">₹</span><input id="tFastAmt" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="रकम" aria-label="रकम"></div><div class="t-fast-b"><button type="button" class="btn green" data-fast="save">बचाया</button><button type="button" class="btn" data-fast="spend">खर्च किया</button></div></div>
   <div class="t-road" id="tRoad" hidden>
     <div class="t-road-top"><div><span class="small">आपकी EMI-मुक्त तारीख</span><b id="rDate">—</b></div><div class="t-road-gain"><b id="rGain">0</b><span class="small" id="rGainL">दिन पहले</span></div></div>
@@ -1271,7 +1272,7 @@ function go(i, opts){
   opts = opts||{};
   i = Math.max(0, Math.min(SCREENS.length-1, i));
   const dir = i >= cur ? 1 : -1, from = cur;
-  while (skip(SCREENS[i]) && i>0 && i<SCREENS.length-1) i += dir;
+  while (skip(SCREENS[i]) && !(opts.renew && SCREENS[i]==='paywall') && i>0 && i<SCREENS.length-1) i += dir;
   // [v16] the plan after 'stand' is paid: without access, everything past the paywall leads back to it
   // (tracker members logging in on a new phone still reach their login and tracker)
   const PW = SCREENS.indexOf('paywall');
@@ -1441,7 +1442,10 @@ function renderStand(){
 const PAYWALL = CFG.paywall !== false && /^https:\/\//.test(String(CFG.supabaseUrl||'')) && !!CFG.supabasePublishableKey;
 const SB_URL = String(CFG.supabaseUrl||''), SB_KEY = String(CFG.supabasePublishableKey||'');
 const PAY_MOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('paymock') || '';   // test mode, never on the live site
-function paidOk(){ const p = S.paid; return !!(p && p.o && (p.f || (p.u && Date.parse(p.u) > Date.now()))); }
+const GRACE = 7*864e5;   // [v30, 30 Nov 2026] Noor: 7 days of grace after the 30 days, then renew
+function paidOk(){ const p = S.paid; return !!(p && p.o && (p.f || (p.u && Date.parse(p.u) + GRACE > Date.now()))); }
+function inGrace(){ const p = S.paid; return !!(p && p.o && !p.f && p.u && Date.parse(p.u) <= Date.now() && Date.parse(p.u) + GRACE > Date.now()); }
+function graceDays(){ return Math.max(1, Math.ceil((Date.parse(S.paid.u) + GRACE - Date.now()) / 864e5)); }
 // [v26] false = no free result: see freeTier in mentell-config.js
 const FREE_TIER = CFG.freeTier !== false || !PAYWALL;
 function unlocked(){ let member = false; try{ member = hasSession(); }catch(e){} return !PAYWALL || paidOk() || member; }
@@ -1467,7 +1471,7 @@ function renderPaywall(){
   $('#pwWho').hidden = !!(LEAD.phone && LEAD.name);
   if (LEAD.name) $('#pwName').value = LEAD.name;
   $('#pwInapp').hidden = !(PAGE_URL && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent||'')) || DEVICE==='android';   // [v16.3] [v21] Android pays in Chrome
-  if (!resumePagePay()) showPay(paidOk() ? 'paid' : 'ready');
+  if (!resumePagePay()) showPay(paidOk() && !inGrace() ? 'paid' : 'ready');   // [v30] in the grace week they can renew here
 }
 function showPay(state){
   $('#pwReady').hidden = state !== 'ready'; $('#pwFailed').hidden = state !== 'failed'; $('#pwChecking').hidden = state !== 'checking'; $('#pwPaid').hidden = state !== 'paid'; $('#pwPage').hidden = state !== 'page';
@@ -1535,7 +1539,7 @@ function newToken(){
 }
 function paywallSeen(){
   showPrices(); if (!PAY) setPrice({amount:PRICE().minor, currency:PRICE().cur, period_days:30});   // [v23] by the number they gave
-  if (!PAYWALL || paidOk()) return;
+  if (!PAYWALL || (paidOk() && !inGrace())) return;
   loadProof();
   // [v21.1] the payment is matched by number: ask them to keep the same one on the Razorpay page
   receiptLine();
@@ -2551,6 +2555,7 @@ function renderTracker(){
   $('#tStreak').textContent = st; $('#tFire').classList.toggle('off', !st);
   $('#tStreakL').textContent = 'दिन लगातार बचत';
   $('#tNudge').textContent = (CELEB && Date.now() < CELEB.until) ? CELEB.text : nudge();
+  graceBar();   // [v30]
   renderRoad();
   renderKuruviToday();
   renderQuick();
@@ -2916,7 +2921,7 @@ async function openPersonalLink(tok, quiet){   // [v28] → true when it opened 
     S.pendingPay = null; save();
     track('link_open', {result:r.active ? 'ok' : 'expired', login:!!r.session});
     $('#rsLink').hidden = true; $('#resume').hidden = true;
-    if (!r.active){ go(SCREENS.indexOf('paywall'), {replace:true}); return true; }
+    if (!r.active && !paidOk()){ go(SCREENS.indexOf('paywall'), {replace:true}); return true; }   // [v30] still in the grace week: carry on
     if (r.session){
       const digits = ph.replace(/^\+/, '');
       if (TRK && TRK.phone !== digits){ TD = null; try{ localStorage.removeItem(TRK_Q); }catch(e){} }
@@ -2935,17 +2940,26 @@ async function openPersonalLink(tok, quiet){   // [v28] → true when it opened 
    remember: on another phone the personal link (?a=) signs them in. If they already have an account, the same link
    signs them in here. The 30-day plan ending shows as "your plan ended, renew", never as a plain paywall. */
 const V30 = {lang:'hi', ended:d => `<b>आपका 30 दिन का प्लान ${d} को खत्म हो गया।</b> आपके नंबर, प्लान और ट्रैकर सब सुरक्षित हैं। रिन्यू करें, वही प्लान 30 दिन और चलेगा।`, renew:p => `${p} में रिन्यू करें · 30 दिन`, opening:'आपका ट्रैकर खुल रहा है…', week:n => `सिर्फ़ इस हफ़्ते ${n} लोग।`, cat:{save:'झटपट', spend:'झटपट'},
+  grace:(d, n) => `<b>आपके 30 दिन ${d} को खत्म हो गए।</b> ${n} दिन की छूट बाकी है, प्लान और ट्रैकर चलते रहेंगे। जारी रखने के लिए अभी रिन्यू करें।`, later:'अभी नहीं, ट्रैकर पर लौटें',
   undo:(k, a) => k === 'save' ? `${a} बचत दर्ज हुई।` : `${a} खर्च दर्ज हुआ।`, restEnded:d => `पेमेंट मिल गया। आपके 30 दिन ${d} को खत्म हो गए। नीचे रिन्यू करें, आपका प्लान वैसा ही रहेगा।`, restOther:'इस नंबर पर पेमेंट मिला, लेकिन वह अभी सक्रिय नहीं है।'};
-function planEnded(){ const p = S.paid; return !!(p && p.o && !p.f && p.u && Date.parse(p.u) <= Date.now()); }
+function planEnded(){ const p = S.paid; return !!(p && p.o && !p.f && p.u && Date.parse(p.u) + GRACE <= Date.now()); }
 function endedOn(){ try{ return new Date(S.paid.u).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return ''; } }
 let endedSeen = false;
 function endedBanner(){
   const b = $('#pwEnded'); if (!b) return;
-  const on = !!(PAYWALL && planEnded() && !paidOk());
+  const grace = !!(PAYWALL && inGrace()), on = grace || !!(PAYWALL && planEnded() && !paidOk());
   b.hidden = !on; if (!on) return;
-  b.innerHTML = V30.ended(esc(endedOn()));
+  b.innerHTML = grace ? V30.grace(esc(endedOn()), graceDays()) + `<br><button type="button" class="link" id="pwLater">${esc(V30.later)}</button>` : V30.ended(esc(endedOn()));
+  const lt = $('#pwLater'); if (lt) lt.addEventListener('click', () => { track('grace_later'); if (hasSession()) go(SCREENS.indexOf('tracker')); else toTracker('grace'); });
   const p = $('#pwPay'); if (p && !p.disabled) p.textContent = V30.renew(PRICE().label);
   if (!endedSeen){ endedSeen = true; track('plan_ended_seen', {has_tracker: hasSession()}); }
+}
+function graceBar(){
+  const b = $('#tGrace'); if (!b) return;
+  const on = !!(PAYWALL && S.paid && (inGrace() || planEnded()));
+  b.hidden = !on; if (!on) return;
+  b.innerHTML = (inGrace() ? V30.grace(esc(endedOn()), graceDays()) : V30.ended(esc(endedOn()))) + `<button type="button" class="btn" id="tRenew" style="width:100%;margin-top:10px">${esc(V30.renew(PRICE().label))}</button>`;
+  $('#tRenew').addEventListener('click', () => { track('renew_click', {from:'tracker', grace:inGrace()}); go(SCREENS.indexOf('paywall'), {renew:true}); });
 }
 async function restoreTry(ph, em){
   let r = await rpcAnon('restore_access', {p_phone:ph, p_email:em});
