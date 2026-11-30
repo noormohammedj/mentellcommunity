@@ -22,27 +22,28 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mentell Money: EMI-free plan","url":"https://mentell.co.in/financial/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":["en-IN","ta"],"description":"Free money planner for salaried families in Tamil Nadu: EMI vs salary, family expenses, habit cuts, EMI-free date, PDF report.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Mentell","url":"https://mentell.co.in/","logo":"https://mentell.co.in/apple-touch-icon.png"}}</script>
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
-<script src="/friends/friends.js?v=3" defer></script>
-<script src="/companion/companion.js?v=1" data-lang="ta" defer></script>
-<script src="/financial/intro.js?v=5" data-lang="ta" defer></script>
+<script src="/friends/friends.js?v=4" defer></script>
+<script src="/companion/companion.js?v=2" data-lang="ta" defer></script>
+<script src="/financial/intro.js?v=6" data-lang="ta" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
-<script src="/kuruvi/kuruvi.js?v=2" data-lang="ta" defer></script>
+<script src="/kuruvi/kuruvi.js?v=3" data-lang="ta" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYPL2VHDKP');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/mentell-theme.css?v=1">
+<link rel="stylesheet" href="/companion/companion.css?v=2">
 <script defer src="https://cdn.jsdelivr.net/npm/motion@14.3.0/dist/motion.js"></script>
 <style>
-/* ===== Mentell Money v15 — monochrome system (new site look) =====
-   Only these tokens carry colour. Red = money going out / short. Green = money saved.
-   No other hardcoded colours in this file except the PDF (which can't read CSS). */
+/* ===== Mentell Money page styles =====
+   Colours: only the tokens below, all taken from /mentell-theme.css (brand palette, 30 Nov 2026).
+   --save = money saved, --out = money going out, --primary = main buttons, --cta = the pay button. */
 :root{
-  /* [v27] beige look */
-  --paper:#F4EEE3; --ink:#2A231D; --surface:#EADFCC; --muted:#7A6F64; --line:#DDD1BF;
-  --out:#A8432F; --save:#2E6B4A;
+  --paper:var(--m-cream); --ink:var(--m-ink); --surface:var(--m-tint); --muted:var(--m-muted); --line:var(--m-line);
+  --out:var(--m-out); --save:var(--m-save); --primary:var(--m-primary); --cta:var(--m-cta);
   --pad:20px; --max:560px;
-  --f:'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f:var(--m-font);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -99,9 +100,9 @@ h2{font-size:clamp(36px,10.5vw,56px);margin-bottom:12px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom))}
 .bar-in{max-width:var(--max);margin:0 auto;display:flex;gap:10px}
 .bar-in{padding-right:132px}   /* [v29] Kuruvi's cage (and its sound button) stand at the bar's right end */
-.btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;font-size:17px;padding:16px 18px;cursor:pointer;flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
-.btn.ghost{background:var(--paper);color:var(--ink);flex:0 0 auto}
-.btn.yt{background:var(--out);border-color:var(--out)}
+.btn{appearance:none;border:2px solid var(--primary);background:var(--primary);color:#fff;font-weight:700;font-size:17px;padding:16px 18px;cursor:pointer;flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);flex:0 0 auto}
+#pwPay,#pwRetry,#pwGo{background:var(--cta);border-color:var(--ink);color:var(--m-on-cta)}   /* the one yellow pay button */
 .btn[disabled]{opacity:.35;cursor:not-allowed}
 .link{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:15px;padding:10px 0;color:var(--ink)}
 
@@ -197,13 +198,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 
 /* lead + yt */
 .form .fld{margin-top:20px}
-.yt-box{border:2px solid var(--ink);padding:18px;margin:16px 0}
-.yt-box p{margin-bottom:12px}
-.done-tick{display:none;color:var(--save);font-weight:700;margin-top:10px}
-.done-tick.on{display:block}
 
 /* modal (iOS link steps) */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(43,24,64,.6);display:none;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
 .sheet{background:var(--paper);width:100%;max-width:var(--max);padding:22px var(--pad) calc(22px + env(safe-area-inset-bottom))}
 .sheet h3{font-size:24px;font-weight:800;font-stretch:75%;margin-bottom:10px}
@@ -230,14 +227,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 .t-health{border:2px solid var(--save);padding:14px 16px;margin:0 0 18px}
 .t-health>b{display:block;font-size:21px;font-weight:800;font-stretch:75%;color:var(--save)}
 .t-health ul{list-style:none;margin:10px 0 0}
-.t-health li{padding:7px 0 7px 28px;position:relative;border-top:1px solid var(--line, #e5e5e5);font-size:15px}
+.t-health li{padding:7px 0 7px 28px;position:relative;border-top:1px solid var(--line);font-size:15px}
 .t-health li::before{content:attr(data-i);position:absolute;left:0;top:7px;font-size:16px}
 .t-health .note{margin-top:8px;font-size:12px}
 .qty{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 2px}
 .qty-c{display:flex;align-items:center;gap:14px}
 .qty-c b{font-size:24px;min-width:2ch;text-align:center}
 .qty-c .chip{min-width:44px;font-size:20px}
-.t-well .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line, #e5e5e5);font-size:15px}
+.t-well .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .t-well .row b{color:var(--save);text-align:right}
 .meter{height:12px;background:var(--surface);margin:8px 0 6px}
 .meter i{display:block;height:100%;width:0;background:var(--save);transition:width .8s cubic-bezier(.2,.8,.2,1)}
@@ -245,7 +242,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 .t-today div{background:var(--surface);padding:12px}
 .t-today b{display:block;font-size:24px;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums}
 .t-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn.green{background:var(--save);border-color:var(--save)}
+.btn.green{background:var(--save);border-color:var(--save);color:#fff}
 .t-entry{border:2px solid var(--ink);padding:16px;margin-top:12px}
 .t-entry h3{font-size:20px;font-weight:800;font-stretch:75%}
 .amt{display:flex;align-items:baseline;border-bottom:2px solid var(--ink);margin:14px 0}
@@ -269,17 +266,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 .t-road-gain b{color:var(--save)}
 .t-road-delta{min-height:24px;font-weight:700;color:var(--save);margin:8px 0 4px;font-size:16px}
 .t-road svg{display:block;width:100%;height:auto}
-#tRoad > svg{display:none} #rCage{display:none}   /* [v29] the live Kuruvi cage (kuruvi.js) replaces this drawing */
-   /* [v27] the road picture is replaced by Kuruvi's cage (#rCage); its maths still runs */
 .t-road .note{font-size:12px;margin-top:6px}
-#rAuto{transition:transform 1.1s cubic-bezier(.3,.8,.3,1) .5s}
-#rCoin{opacity:0}
-#rCoin.drop{animation:rCoin .55s ease-in forwards}
-#rPot.wob{animation:rPot .4s ease-out .5s}
-@keyframes rCoin{0%{opacity:1;transform:translateY(-34px)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(4px)}}
-@keyframes rPot{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}65%{transform:rotate(6deg)}}
-#rPot{transform-box:fill-box;transform-origin:50% 100%}
-@media (prefers-reduced-motion:reduce){#rAuto{transition:none}#rCoin.drop,#rPot.wob{animation:none}}
 /* [v30] one-line logging, plan-ended note, sales proof */
 .t-fast{border:2px solid var(--ink);padding:10px;margin:0 0 14px}
 .t-fast-h{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
@@ -292,7 +279,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 .t-plantop{display:block;margin-top:8px;font-weight:700}
 .pw-ended{border:2px solid var(--ink);background:var(--surface);padding:12px 14px;margin:0 0 18px;font-size:15px;line-height:1.4}
 .proof{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;margin:0 0 18px}
-.proof i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--save);margin-top:6px;box-shadow:0 0 0 4px rgba(46,125,50,.18)}
+.proof > i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--m-purple);margin-top:6px;box-shadow:0 0 0 4px rgba(166,74,201,.2)}
 .proof small{display:block;color:var(--muted);font-size:13px}
 [data-s="paywall"] .proof{margin:14px 0 0}
 .t-sec h3{font-size:20px;font-weight:800;font-stretch:75%;margin-bottom:6px}
@@ -336,7 +323,7 @@ footer a{color:var(--muted)}
 .ia-b{display:flex;gap:8px;margin-top:8px}.ia-b button{flex:1;font:inherit;font-weight:700;padding:9px 10px;border:2px solid var(--ink);cursor:pointer}
 .ia-b .ia-p{background:var(--ink);color:var(--paper)}.ia-b .ia-g{background:var(--paper);color:var(--ink)}
 /* [v28] in-app browser sheet, the "save your plan" step after paying, one-tap saves, reminder */
-.ia-modal{background:rgba(20,16,12,.78)}
+.ia-modal{background:rgba(43,24,64,.8)}
 .ia-modal .sheet .btn{width:100%;margin-top:12px}
 .ia-modal [hidden],.pw-keep [hidden]{display:none!important}
 .ia-eye{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -353,7 +340,6 @@ footer a{color:var(--muted)}
 .t-quick button b{color:var(--save);font-weight:800;margin-right:4px}
 .t-quick button:active{background:var(--save);color:var(--paper)}.t-quick button:active b{color:var(--paper)}
 .t-undo{margin-top:6px}.t-undo .link{padding:4px 0}
-.t-cagel{text-align:center;margin-top:2px}
 .t-remind{border:1.5px solid var(--ink);padding:14px}
 @media (prefers-reduced-motion:reduce){.ia-arrow{animation:none}}
 .pw-fail{border-left:4px solid var(--out)}
@@ -374,18 +360,18 @@ footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.pw-spin{animation:none}.pw-blur{transition:none}}
 
 /* ===== [v29] polish pass (27 Nov 2026): calmer header, lifted cards, one green accent for progress ===== */
-:root{ --card:#FBF8F2; --shadow:0 1px 0 rgba(42,35,29,.06), 0 8px 24px -14px rgba(42,35,29,.28); }
-body{background:var(--paper) radial-gradient(120% 60% at 50% -10%, #FBF7EF 0%, rgba(251,247,239,0) 60%) no-repeat}
-header.top{background:rgba(244,238,227,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px)}
+:root{ --card:var(--m-card); --shadow:0 1px 0 rgba(43,24,64,.06), 0 8px 24px -14px rgba(43,24,64,.28); }
+body{background:var(--paper) radial-gradient(120% 60% at 50% -10%, #FFF3D9 0%, rgba(255,243,217,0) 60%) no-repeat}
+header.top{background:rgba(245,230,204,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px)}
 .top-row{padding:14px var(--pad) 12px;gap:14px}
 .brand{font-size:21px}
 .count{margin-left:auto;font-weight:600;letter-spacing:.02em}
 .prog{height:2px;background:var(--line)}
-.prog i{background:var(--save)}
+.prog i{background:var(--m-purple)}
 /* language links sit inside the top row, not stranded under the bar */
 .langs{position:absolute;top:0;right:max(calc(var(--pad) + 52px), calc((100% - var(--max))/2 + var(--pad) + 52px));height:50px;display:flex;align-items:center;gap:2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .langs a{padding:6px 8px;border-radius:2px}
-.langs a[aria-current]{text-decoration:none;background:var(--ink);color:var(--paper)}
+.langs a[aria-current]{text-decoration:none;background:var(--m-purple-deep);color:#fff}
 header.top{position:sticky}
 main{padding-top:30px}
 h1{margin-bottom:14px} h2{margin-bottom:14px}
@@ -404,7 +390,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 .steps li{border-bottom-color:var(--line)}
 .steps li::before{border-radius:50%;border-width:1px}
 .callout{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.bar{background:rgba(244,238,227,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top-color:var(--line)}
+.bar{background:rgba(245,230,204,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top-color:var(--line)}
 .btn{border-radius:2px;letter-spacing:.01em;transition:transform .12s,opacity .2s}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:1;background:var(--surface);border-color:var(--surface);color:var(--muted)}
@@ -597,18 +583,6 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <div id="cutList"></div>
 </section>
 
-<!-- 12 youtube -->
-<section class="scr" data-s="yt_gate" aria-labelledby="hYt">
-  <h2 id="hYt">Unga plan ready</h2>
-  <p class="lede">Idhu full free. Help aagudhuna, ore oru thanks: engaloda YouTube channel subscribe pannunga.</p>
-  <div class="yt-box">
-    <p>EMI, selavu, saving pathi Tamil-la simple videos. Adhu dhaan engala free tools panna vaikkudhu.</p>
-    <a class="btn yt" id="ytBtn" href="https://www.youtube.com/@Noormohammed.j?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
-    <p class="done-tick" id="ytDone">Thanks! Ippo "Show my plan" tap pannunga.</p>
-  </div>
-  <p class="err" id="ytErr" role="alert"></p>
-</section>
-
 <!-- 13 dashboard -->
 <section class="scr" data-s="dashboard" aria-labelledby="hDash">
   <h2 id="hDash">Neenga save panna poradhu</h2>
@@ -669,30 +643,6 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <div class="t-road-top"><div><span class="small">Unga EMI-free date</span><b id="rDate">—</b></div><div class="t-road-gain"><b id="rGain">0</b><span class="small" id="rGainL">naal closer</span></div></div>
     <p class="t-road-delta" id="rDelta" aria-live="polite"></p>
     <button type="button" class="link t-plantop" id="tPlanTop">Full plan paarunga &rarr;</button>
-    <div data-friend-cage id="rCage"></div>
-    <p class="small t-cagel" id="rCageL" aria-live="polite"></p>
-    <svg viewBox="0 0 400 200" role="img" aria-labelledby="rAlt"><title id="rAlt">Unga auto, EMI-free date veedu-kku pogum road-la. Ovvoru save-um auto-va munnadi thallum.</title>
-      <path d="M18 168 C90 168 110 118 180 120 S280 164 334 108" fill="none" stroke="var(--ink)" stroke-width="24" stroke-linecap="round" id="rRoad"/>
-      <path d="M18 168 C90 168 110 118 180 120 S280 164 334 108" fill="none" stroke="var(--paper)" stroke-width="2" stroke-dasharray="8 9"/>
-      <g id="rGates"></g>
-      <g transform="translate(334 58)">
-        <rect x="-20" y="12" width="40" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-        <path d="M-26 14 L0 -8 L26 14Z" fill="var(--ink)"/>
-        <rect x="-6" y="26" width="12" height="20" fill="var(--ink)"/>
-        <text x="0" y="-16" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)" id="rHome">—</text>
-      </g>
-      <g transform="translate(40 34)">
-        <g id="rPot"><ellipse cx="0" cy="12" rx="17" ry="14" fill="#b5522e"/><rect x="-8" y="-5" width="16" height="6" rx="2" fill="#b5522e"/><rect x="-5" y="-3" width="10" height="2" fill="var(--ink)"/></g>
-        <circle id="rCoin" cx="0" cy="-4" r="6" fill="#f2b705" stroke="#8a6500" stroke-width="1.5"/>
-        <text x="0" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" id="rPotL"></text>
-      </g>
-      <g id="rAuto"><g transform="translate(-18 -32)">
-        <path d="M4 26 V12 Q4 2 16 2 H24 Q34 2 34 14 V26Z" fill="#f5c518" stroke="var(--ink)" stroke-width="1.5"/>
-        <rect x="2" y="0" width="34" height="5" rx="2" fill="var(--ink)"/>
-        <path d="M22 8 H31 V17 H22Z" fill="var(--paper)"/>
-        <circle cx="10" cy="28" r="4.5" fill="var(--ink)"/><circle cx="30" cy="28" r="4.5" fill="var(--ink)"/>
-      </g></g>
-    </svg>
     <p class="note">Estimate: neenga save panna panam adhiga interest ulla loan-la prepay pannina, mudinja loan-oda EMI-a adutha loan-ku pottaa. Prepay-ku munnadi bank terms check pannunga.</p>
   </div>
   <div class="t-health" id="tHealth" hidden aria-live="polite"></div>
@@ -825,7 +775,6 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 const CFG = window.MENTELL_CONFIG || {};
 const SHEET_URL = String(CFG.googleSheetWebhook || window.MENTELL_LEADS_URL || '');
 const WA_NUMBER = String(CFG.whatsappNumber || '919629843122');
-const YT_BASE = /^https:\/\//.test(String(CFG.youtubeLink||'')) ? String(CFG.youtubeLink) : 'https://www.youtube.com/@Noormohammed.j';
 const SOURCE = 'financial-money-plan';
 const KEY = 'mentell_money_v15';        // answers (no name/phone)
 const LEAD_KEY = 'mentell_money_lead';  // name + phone, this browser only, never in hand-off links
@@ -1202,7 +1151,7 @@ function countTo(el, to, fmt){
 }
 function enter(scr){
   const mo = M(); if (!mo || reduced) return;
-  const items = scr.querySelectorAll('h1,h2,.lede,[data-anim],.big,.tiles .tile,.card,.row,.path,.win,.jar,.yt-box,.verdict');
+  const items = scr.querySelectorAll('h1,h2,.lede,[data-anim],.big,.tiles .tile,.card,.row,.path,.win,.jar,.verdict');
   mo.animate(items, {opacity:[0,1], transform:['translateY(14px)','translateY(0)']}, {duration:.45, delay:mo.stagger(.04), ease:[.2,.8,.2,1]});
 }
 function pop(el){ const mo=M(); if (mo && !reduced) mo.animate(el, {transform:['scale(.96)','scale(1)']}, {duration:.25}); }
@@ -1256,7 +1205,7 @@ function strip(show){
 /* ================= screens ================= */
 let cur = -1;
 const seen = {};
-const NEXT_LABEL = {welcome:'Start', snap_emi:'Next', lead_form:'Continue', calm:'Sari, kaattunga', cut_choice:'Show my savings', yt_gate:'Show my plan', dashboard:'See my EMI-free date', extra_emi:'Next', body_mind:'Get my PDF', join:'Create my tracker', tracker:'My plan PDF', pdf:''};
+const NEXT_LABEL = {welcome:'Start', snap_emi:'Next', lead_form:'Continue', calm:'Sari, kaattunga', cut_choice:'Show my savings', dashboard:'See my EMI-free date', extra_emi:'Next', body_mind:'Get my PDF', join:'Create my tracker', tracker:'My plan PDF', pdf:''};
 function skip(name){
   if (name==='lead_form' && leadDone()) return true;
   if (name==='paywall' && unlocked()) return true;
@@ -1808,17 +1757,6 @@ document.addEventListener('click', e=>{
   $('#cs_'+id).textContent = cutSave(id) ? 'Save '+inr(cutSave(id))+' a month' : '';
   countTo($('#cutTotal'), monthlySave()); pop(b);
   track('cut_chosen', {habit:id, choice:b.dataset.k});
-});
-
-/* ---------- 12 YouTube ---------- */
-function renderYt(){
-  const a = $('#ytBtn'); a.href = YT_BASE + (YT_BASE.indexOf('?')<0?'?':'&') + 'sub_confirmation=1';
-  $('#ytDone').classList.toggle('on', !!S.yt);
-}
-$('#ytBtn').addEventListener('click', ()=>{
-  S.yt = true; save(); $('#ytDone').classList.add('on'); $('#ytErr').textContent = '';
-  track('social_click', {platform:'youtube', location:'yt_gate'});
-  sendRow({event:'social_tap', platform:'youtube', location:'yt_gate', youtube:'tapped'});
 });
 
 /* ---------- 13 dashboard ---------- */
@@ -2501,23 +2439,10 @@ function closerText(days){ return days >= 1 ? (days < 10 ? days.toFixed(1) : Mat
 function renderRoad(){
   const R = roadState(), box = $('#tRoad');
   box.hidden = !R; if (!R) return null;
-  const T = R.base.months, pos = t => Math.max(0, Math.min(1, (T - R.now.months + t)/T));
-  const road = $('#rRoad'), L = road.getTotalLength(), at = t => road.getPointAtLength(pos(t)*L);
+  const T = R.base.months, pos = t => Math.max(0, Math.min(1, (T - R.now.months + t)/T));   // share of the way to EMI-free
   $('#rDate').textContent = roadDate(R.start, R.now.months);
-  $('#rHome').textContent = roadDate(R.start, R.now.months).replace(/^\d+ /, '');
   $('#rGain').textContent = R.gain >= 1 ? Math.round(R.gain) : (R.gain > 0 ? '<1' : '0');
   $('#rGainL').textContent = 'naal closer';
-  const a = at(R.elapsed); $('#rAuto').style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`;   // CSS transform, so the move animates
-  let k = 0;
-  $('#rGates').innerHTML = R.emis.map((l,i)=>{
-    const e = R.now.ends[i];
-    if (e==null || e <= R.elapsed || e >= R.now.months - 0.05) return '';   // closed already, or the last one (that's the home)
-    const q = at(e), h = 30 + (k++ % 2)*24, n = ((LT[l.type]||{}).n || 'Loan').replace(/ EMI$/,'').replace(/ \/.*$/,'');
-    return `<g transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})"><rect x="-2" y="-${h}" width="4" height="${h}" fill="var(--ink)"/><rect x="-2" y="-${h}" width="26" height="6" fill="var(--out)"/><text x="-4" y="-${h+5}" font-size="10" font-weight="700" fill="var(--ink)">${esc(n)}</text></g>`;
-  }).join('');
-  $('#rPotL').textContent = inr(monthSaved());
-  // [v27] Kuruvi: bars = share of the way to the EMI-free date, one padlock per loan, open when that loan closes
-  if (window.MentellFriends) MentellFriends.cageSet($('#rCage'), {frac: pos(R.elapsed), locks: R.emis.length, open: R.now.ends.filter(e=>e!=null && e <= R.elapsed).length});
   // [v29] live Kuruvi: locks = loans still running, in the cage until today's save, flies home when debt-free
   kv('locks', R.emis.length - R.now.ends.filter(e=>e!=null && e <= R.elapsed).length);
   kv('freedom', pos(R.elapsed));
@@ -2529,12 +2454,6 @@ function roadCelebrate(amt, gainBefore){
   const R = roadState(); if (!R || gainBefore==null) return;
   const d = R.gain - gainBefore;
   $('#rDelta').textContent = d > 0 ? `${inr(amt)} save → ${closerText(d)} closer!` : '';
-  if (!reduced){
-    const c = $('#rCoin'), p = $('#rPot');
-    c.classList.remove('drop'); p.classList.remove('wob'); void c.getBoundingClientRect();
-    c.classList.add('drop'); p.classList.add('wob');
-  }
-  if (window.MentellFriends) MentellFriends.cageCheer($('#rCage'));   // [v27]
   kv('cheer');   // [v29]
   track('trk_road_gain', {days: Math.round(d*10)/10});
 }
@@ -2550,7 +2469,6 @@ function renderTracker(){
   $('#tNudge').textContent = (CELEB && Date.now() < CELEB.until) ? CELEB.text : nudge();
   renderRoad();
   mcTracker();   // [v31]
-  renderKuruviToday();
   renderQuick();
   remindShow();
   renderWell();
@@ -2585,12 +2503,6 @@ $('#tUndo').addEventListener('click', async ()=>{
   const id = $('#tUndo').dataset.id; $('#tUndoRow').hidden = true; if (!id) return;
   CELEB = null; track('trk_quick_undo'); await removeEntry(id); renderTracker();
 });
-function renderKuruviToday(){
-  const cg = $('#rCage'), L = $('#rCageL'); if (!cg || !L || $('#tRoad').hidden) return;
-  const free = cg.classList.contains('free'), today = sumDay(istDay(0),'save') >= MIN_FIRE;
-  if (window.MentellFriends && MentellFriends.cageMood) MentellFriends.cageMood(cg, free || today ? '' : 'sad');
-  L.textContent = free ? 'Kuruvi free! Ini unga panam unga kaila.' : today ? 'Kuruvi happy. Naalaikkum oru save, cage innum thirakkum.' : 'Kuruvi inniku unga save-kaaga wait pannudhu. Oru tap podhum.';
-}
 function remindShow(){
   let done = false; try{ done = localStorage.getItem('mm_remind')==='1'; }catch(e){}
   $('#tRemind').hidden = done || INAPP;
@@ -2767,7 +2679,7 @@ function syncPlan(){ if (TRACKER_URL && hasSession()) api({action:'sync', phone:
 
 /* ================= navigation ================= */
 const RENDER = {emis:renderEmis, salary:renderSalary, snap_emi:renderSnap, lead_form:renderLead, expenses:renderExpenses, stand:renderStand, paywall:renderPaywall,
-  habits:renderHabits, habit_amounts:renderAmounts, cut_choice:renderCut, yt_gate:renderYt, dashboard:()=>{ renderDash(); sendPlan(); syncPlan(); },
+  habits:renderHabits, habit_amounts:renderAmounts, cut_choice:renderCut, dashboard:()=>{ renderDash(); sendPlan(); syncPlan(); },
   extra_emi:renderExtra, body_mind:renderBody, join:renderJoin, tracker:()=>{ renderTracker(); refreshMe(); }, pdf:renderPdf};
 
 $('#next').addEventListener('click', ()=>{
@@ -2778,11 +2690,6 @@ $('#next').addEventListener('click', ()=>{
   if (name==='lead_form' && !submitLead()) return;
   if (name==='join'){ submitJoin(); return; }
   if (name==='tracker'){ go(SCREENS.indexOf('pdf')); return; }
-  if (name==='yt_gate' && !S.yt){
-    $('#ytErr').textContent = 'Mudhalla YouTube "Subscribe" tap pannunga. Adhu dhaan engaloda ore request.';
-    const b = $('#ytBtn'); const mo = M(); if (mo && !reduced) mo.animate(b, {x:[0,-8,8,-6,6,0]}, {duration:.4});
-    track('yt_gate_block'); return;
-  }
   go(cur+1);
 });
 function prevStep(){ let i = cur-1; while (i>0 && skip(SCREENS[i])) i--; return Math.max(0, i); }
@@ -2959,10 +2866,10 @@ async function restoreTry(ph, em){
 function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') : ''; }
 function renderProof(){
   const h = proofLine();
-  $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span>' + h + '</span>' : ''; el.hidden = !h; });
+  $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span class="pf-txt">' + h + '</span>' : ''; el.hidden = !h; });
   if (!h || PAY_MOCK) return;
   rpcAnon('recent_buyers', {}).then(n => { n = +n || 0; if (n < 5) return;
-    $$('[data-proof] span').forEach(s => s.insertAdjacentHTML('beforeend', '<small>' + esc(V30.week(n)) + '</small>')); }).catch(()=>{});
+    $$('#wProof .pf-txt').forEach(s => s.insertAdjacentHTML('beforeend', '<small>' + esc(V30.week(n)) + '</small>')); }).catch(()=>{});   // welcome only: the Rs99 screen has its own weekly line
 }
 function randPw(){
   const a = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(a);

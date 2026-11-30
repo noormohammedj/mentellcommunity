@@ -75,12 +75,12 @@
     '.kv-lock.fall{transform:translateY(90px) rotate(40deg);opacity:0}' +
     '.kv-lock.new{animation:kvLock .5s cubic-bezier(.3,1.6,.5,1)}' +
     '@keyframes kvLock{from{transform:translateY(-30px);opacity:0}}' +
-    '.kv-say{position:absolute;max-width:210px;background:#2A231D;color:#F4EEE3;font:600 14px/1.3 Archivo,system-ui,sans-serif;padding:9px 12px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;white-space:normal}' +
+    '.kv-say{position:absolute;max-width:210px;background:var(--m-ink,#2B1840);color:var(--m-cream,#F5E6CC);font:600 14px/1.3 Archivo,system-ui,sans-serif;padding:9px 12px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;white-space:normal}' +
     '.kv-say.on{opacity:1;transform:none}' +
-    '.kv-say:after{content:"";position:absolute;bottom:-6px;left:var(--tail,24px);border:6px solid transparent;border-bottom:0;border-top-color:#2A231D}' +
-    '.kv-snd{position:absolute;left:0;top:0;pointer-events:auto;appearance:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #2A231D;background:#F4EEE3;color:#2A231D;display:grid;place-items:center;padding:0;cursor:pointer;z-index:6}' +
+    '.kv-say:after{content:"";position:absolute;bottom:-6px;left:var(--tail,24px);border:6px solid transparent;border-bottom:0;border-top-color:var(--m-ink,#2B1840)}' +
+    '.kv-snd{position:absolute;left:0;top:0;pointer-events:auto;appearance:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--m-ink,#2B1840);background:var(--m-cream,#F5E6CC);color:var(--m-ink,#2B1840);display:grid;place-items:center;padding:0;cursor:pointer;z-index:6}' +
     '.kv-snd svg{width:15px;height:15px}' +
-    '.kv-snd[aria-pressed="false"]{background:#2A231D;color:#F4EEE3}' +
+    '.kv-snd[aria-pressed="false"]{background:var(--m-ink,#2B1840);color:var(--m-cream,#F5E6CC)}' +
     '@media (prefers-reduced-motion:reduce){.kv-door,.kv-lock{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 

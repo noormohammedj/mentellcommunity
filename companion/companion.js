@@ -1,7 +1,8 @@
 /* =====================================================================
-   Mentell companion layer (v1, 30 Nov 2026)
+   Mentell companion layer (v2, 30 Nov 2026)
    Turns the money pages from words into moving pictures, in the page's language:
-     1. Flip counter: "150+" buyers in November as split-flap calendar digits, with the line under it.
+     1. Flip counter: "150+" buyers in November as split-flap calendar digits, with the line under it,
+        and a soft paper-flip click per card (Web Audio, after the first tap; respects the mute button).
         The number comes from mentell-config.js (salesCount). Keep it TRUE: no number, no counter.
      2. Paywall story: a short looping scene of what the Rs99 plan does. Log a saving, a cage bar breaks,
         the freedom bar fills; miss a day and a bar comes back; 30 days and Kuruvi flies out.
@@ -9,13 +10,15 @@
         bar, one of them = half, a missed day costs half a bar and the cage closes in. A live countdown
         to midnight (IST) while today is still empty, and one tap to win yesterday back.
    Use on a page (before intro.js):
-     <script src="/companion/companion.js?v=1" data-lang="ta|en|hi" defer></script>
+     <link rel="stylesheet" href="/mentell-theme.css?v=1">        colours (tokens)
+     <link rel="stylesheet" href="/companion/companion.css?v=2">  all companion styles (loaded by this file if missing)
+     <script src="/companion/companion.js?v=2" data-lang="ta|en|hi" defer></script>
    API: MentellCompanion.proofHTML(dark)  -> markup for the flip counter (intro overlay)
         MentellCompanion.proof(el)        -> fill an element with the flip counter
         MentellCompanion.story(el)        -> mount the paywall story before el
         MentellCompanion.tracker(o)       -> draw the freedom panel; o = {logs, today:'YYYY-MM-DD', mount:el}
-   Scroll-craft rules followed: real numbers only, motion on transform/opacity, one green accent,
-   no emoji, no scroll cue, reduced-motion gets a still, readable state.
+   Rules: real numbers only, motion on transform/opacity, colours only from mentell-theme.css tokens,
+   no emoji, no shaming copy, reduced-motion gets a still, readable state.
    ===================================================================== */
 (function () {
   'use strict';
@@ -121,122 +124,47 @@
   };
   var T = W[LANG] || W.ta;
 
-  /* ---------- styles ---------- */
-  var INK = '#2A231D', PAPER = '#F4EEE3', GREEN = '#2E6B4A', BRASS = '#A8823E';
-  var CSS = '' +
-    /* flip counter */
-    '.mc-proof{display:flex;align-items:center;gap:12px;margin:0 0 18px;text-align:left}' +
-    '.mc-flip{display:flex;gap:3px;flex:none;font-family:var(--f,Archivo,system-ui,sans-serif);font-weight:800;font-stretch:75%;font-size:40px;line-height:1}' +
-    '.mc-d{position:relative;width:.66em;height:1.12em;perspective:240px;color:' + PAPER + ';background:' + INK + '}' +
-    '.mc-d>i{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:' + INK + ';backface-visibility:hidden}' +
-    '.mc-d>i>s{display:block;height:1.12em;line-height:1.12em;text-align:center;text-decoration:none}' +
-    '.mc-d .u,.mc-d .fu{top:0;transform-origin:50% 100%}' +
-    '.mc-d .l,.mc-d .fl{bottom:0;transform-origin:50% 0}' +
-    '.mc-d .l>s,.mc-d .fl>s{margin-top:-.56em}' +
-    '.mc-d .fu{z-index:2}.mc-d .fl{z-index:2;transform:rotateX(90deg)}' +
-    '.mc-d:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.55);z-index:3}' +
-    '.mc-plus{align-self:center;margin-left:2px;color:' + GREEN + ';font-size:.9em;transform:scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}' +
-    '.mc-proof.done .mc-plus{transform:scale(1)}' +
-    '.mc-proof.done.tick .mc-plus{animation:mcTick 3.2s ease-in-out infinite}' +
-    '@keyframes mcTick{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.35)}}' +
-    '.mc-words{margin:0;font-size:15px;line-height:1.35;max-width:26ch}.mc-words b{font-weight:800}' +
-    '.mc-words small{display:block;color:var(--muted,#7A6F64);font-size:13px;margin-top:2px}' +
-    '.mc-dark .mc-d,.mc-dark .mc-d>i{background:' + PAPER + ';color:' + INK + '}' +
-    '.mc-dark .mc-d:after{background:rgba(42,35,29,.45)}' +
-    '.mc-dark .mc-plus{color:#5FD19B}.mc-dark .mc-words{color:rgba(244,238,227,.9)}.mc-dark .mc-words b{color:' + PAPER + '}' +
-    '.mc-proof[hidden]{display:none}.mc-host{display:block}.mc-host>i{display:none}' +
-    '.mc-host .mc-d>i{width:auto;height:50%;margin:0;border-radius:0;box-shadow:none;background:' + INK + '}' +   /* the page styles .proof i as a dot */
-    /* cage (shared by story + tracker) */
-    '.mc-cage{position:relative;width:132px;height:156px;flex:none;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}' +
-    '.mc-cage .mc-dome{position:absolute;left:6px;right:6px;top:0;height:46px;border:3px solid ' + BRASS + ';border-bottom:0;border-radius:60px 60px 0 0}' +
-    '.mc-cage .mc-ring{position:absolute;left:50%;top:-12px;width:14px;height:14px;margin-left:-7px;border:3px solid ' + BRASS + ';border-radius:50%}' +
-    '.mc-cage .mc-base{position:absolute;left:0;right:0;bottom:0;height:12px;background:' + BRASS + '}' +
-    '.mc-cage .mc-rim{position:absolute;left:6px;right:6px;top:44px;height:4px;background:' + BRASS + '}' +
-    '.mc-cage .mc-bars{position:absolute;left:10px;right:10px;top:46px;bottom:12px;z-index:3}' +
-    '.mc-cage .mc-k{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:' + BRASS + ';transition:transform .7s cubic-bezier(.5,0,.75,.4),opacity .7s,width .4s}' +
-    '.mc-cage .mc-k.gone{transform:translate(18px,80px) rotate(38deg);opacity:0}' +
-    '.mc-cage.tight{transform:scaleX(.84)}.mc-cage.tight .mc-k{width:5px;background:#7E6230}' +
-    '.mc-cage .mc-door{position:absolute;left:14px;bottom:12px;width:30px;height:46px;border:3px solid ' + BRASS + ';border-bottom:0;transform-origin:0 50%;transition:transform .8s cubic-bezier(.3,1.4,.5,1);z-index:1}' +
-    '.mc-cage.open .mc-door{transform:perspective(200px) rotateY(-70deg)}' +
-    '.mc-bird{position:absolute;left:50%;bottom:12px;width:56px;height:90px;margin-left:-28px;z-index:2;background:url(/kuruvi/perch.webp) 0 0/1848px 90px no-repeat;transition:filter .6s,transform .6s}' +
-    '.mc-bird.live{animation:mcPerch 3.6s steps(32) infinite alternate}' +
-    '@keyframes mcPerch{to{background-position:-1792px 0}}' +
-    '.mc-cage.sad .mc-bird{filter:grayscale(.75) brightness(.85);transform:translateY(6px) scale(.94)}' +
-    '.mc-bird.top{transform:translate(34px,-112px)}' +
-    '.mc-bird.fly{width:80px;height:80px;margin-left:-40px;background:url(/kuruvi/fly.webp) 0 0/1440px 80px no-repeat;animation:mcFly .6s steps(17) infinite}' +
-    '@keyframes mcFly{to{background-position:-1360px 0}}' +
-    '.mc-bird.out{transition:transform 1.6s cubic-bezier(.4,0,.2,1),opacity 1.6s;transform:translate(150px,-170px) scale(.7);opacity:0}' +
-    '.mc-pop{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-weight:800;font-size:15px;white-space:nowrap;color:' + GREEN + ';pointer-events:none;opacity:0;z-index:4}' +
-    '.mc-pop.bad{color:#A8432F}' +
-    '.mc-pop.on{animation:mcPop 1.4s ease-out}' +
-    '@keyframes mcPop{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-22px)}}' +
-    /* 30-day freedom bar */
-    '.mc-segs{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;height:22px;margin:0}' +
-    '.mc-seg{position:relative;background:var(--surface,#EADFCC);overflow:hidden}' +
-    '.mc-seg:before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:' + GREEN + ';transition:height .5s cubic-bezier(.3,1.4,.5,1)}' +
-    '.mc-seg.half:before{height:50%}.mc-seg.full:before{height:100%}' +
-    '.mc-seg.miss{background:' + INK + '}.mc-seg.miss:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#A8432F;transform:rotate(30deg)}' +
-    '.mc-seg.today{outline:2px solid ' + INK + ';outline-offset:1px}' +
-    '.mc-seg.today.empty{animation:mcBlink 1.2s steps(2) infinite}' +
-    '@keyframes mcBlink{50%{background:' + INK + '}}' +
-    '.mc-seg.pop{animation:mcSegPop .6s cubic-bezier(.3,1.6,.5,1)}' +
-    '@keyframes mcSegPop{0%{transform:scaleY(1)}40%{transform:scaleY(1.5)}100%{transform:scaleY(1)}}' +
-    /* paywall story */
-    '.mc-story{margin:6px 0 20px;padding:16px 14px 14px;background:var(--surface,#EADFCC);border:2px solid ' + INK + '}' +
-    '.mc-story h3{margin:0 0 12px;font-weight:800;font-stretch:75%;font-size:26px;line-height:1;letter-spacing:-.01em}' +
-    '.mc-scene{display:flex;align-items:flex-end;gap:14px;justify-content:center;margin:0 0 14px}' +
-    '.mc-phone{position:relative;width:132px;padding:10px;background:' + PAPER + ';border:2px solid ' + INK + '}' +
-    '.mc-phone .mc-amt{font-weight:800;font-size:22px;padding:6px 8px;border:1.5px solid ' + INK + ';margin:0 0 8px;background:#fff}' +
-    '.mc-phone .b{display:block;width:100%;text-align:center;padding:8px 0;margin:0 0 6px;border:0;font:inherit;font-weight:800;font-size:14px;color:#fff;background:' + GREEN + ';transition:transform .15s}' +
-    '.mc-phone .b.sp{background:' + INK + ';margin:0}' +
-    '.mc-phone .b.press{transform:scale(.92)}' +
-    '.mc-phone .finger{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(42,35,29,.35);border:2px solid ' + INK + ';left:80%;top:120%;opacity:0;transition:left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),opacity .3s,transform .15s;z-index:3}' +
-    '.mc-phone .finger.tap{transform:scale(.7)}' +
-    '.mc-phone.off{opacity:.45;transition:opacity .4s}' +
-    '.mc-cap{min-height:3.9em;margin:10px 0 8px;font-size:16px;line-height:1.3;font-weight:600}' +
-    '.mc-dots{display:flex;gap:6px}' +
-    '.mc-dots button{appearance:none;border:0;padding:0;width:28px;height:6px;background:rgba(42,35,29,.22);cursor:pointer;position:relative}' +
-    '.mc-dots button:before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}' +
-    '.mc-dots button[aria-current="true"]{background:' + INK + '}' +
-    '.mc-legend{display:flex;gap:14px;margin:8px 0 0;font-size:12px;color:var(--muted,#7A6F64)}' +
-    '.mc-legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;background:' + GREEN + '}' +
-    '.mc-legend i.h{background:linear-gradient(to top,' + GREEN + ' 50%,var(--surface,#EADFCC) 50%);outline:1px solid rgba(42,35,29,.2)}' +
-    '.mc-legend i.m{background:' + INK + '}' +
-    /* tracker freedom panel */
-    '.mc-free{margin:4px 0 18px;padding:14px 14px 12px;border:2px solid ' + INK + ';background:' + PAPER + '}' +
-    '.mc-free-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 4px}' +
-    '.mc-free-top h3{margin:0;font-size:15px;font-weight:700}' +
-    '.mc-pct{font-weight:800;font-stretch:75%;font-size:52px;line-height:.9;letter-spacing:-.02em}' +
-    '.mc-pct small{font-size:24px}' +
-    '.mc-free-mid{display:flex;align-items:center;gap:14px;margin:20px 0 12px}' +
-    '.mc-free .t-fast{margin:12px 0 0}' +
-    '.mc-free-mid .mc-cage{transform-origin:50% 100%}' +
-    '.mc-free-say{flex:1;min-width:0}' +
-    '.mc-free-say p{margin:0 0 6px;font-size:15px;line-height:1.35;font-weight:600}' +
-    '.mc-free-say .mc-meta{font-size:13px;font-weight:500;color:var(--muted,#7A6F64)}' +
-    '.mc-alarm{display:flex;gap:10px;align-items:center;margin:12px 0 0;padding:12px;background:' + INK + ';color:' + PAPER + '}' +
-    '.mc-alarm svg{flex:none;width:26px;height:26px}' +
-    '.mc-alarm b{display:block;font-size:17px;font-variant-numeric:tabular-nums}' +
-    '.mc-alarm span{font-size:14px;line-height:1.3;opacity:.9}' +
-    '.mc-alarm.late{animation:mcShake 4s ease-in-out infinite}' +
-    '.mc-alarm.ok{background:' + GREEN + '}' +
-    '@keyframes mcShake{0%,90%,100%{transform:none}92%{transform:translateX(-5px)}94%{transform:translateX(5px)}96%{transform:translateX(-3px)}98%{transform:translateX(2px)}}' +
-    '.mc-fix{display:block;width:100%;margin:10px 0 0;padding:12px;border:2px solid ' + INK + ';background:transparent;color:' + INK + ';font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}' +
-    '.mc-rule{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--muted,#7A6F64)}' +
-    '@media (prefers-reduced-motion:reduce){.mc-bird.live,.mc-bird.fly,.mc-alarm.late,.mc-seg.today.empty,.mc-proof.done.tick .mc-plus{animation:none}.mc-cage,.mc-cage .bar,.mc-seg:before{transition:none}}';
-  function css() { if (document.getElementById('mcCss')) return; var s = document.createElement('style'); s.id = 'mcCss'; s.textContent = CSS; document.head.appendChild(s); }
+  /* ---------- styles live in /companion/companion.css (colours from /mentell-theme.css) ---------- */
+  var BASE = (me && me.src) ? me.src.replace(/companion\.js.*$/, '') : '/companion/';
+  function css() {
+    if (document.getElementById('mcCss') || document.querySelector('link[href*="companion.css"]')) return;   // the page may link it itself
+    var l = document.createElement('link'); l.id = 'mcCss'; l.rel = 'stylesheet'; l.href = BASE + 'companion.css?v=2';
+    document.head.appendChild(l);
+  }
+
+  /* ---------- flip sound: a short paper-flap click, made with Web Audio (no file to load) ----------
+     Browsers only allow sound after the visitor has touched the page, so the first flips may be silent.
+     Respects Kuruvi's mute button (localStorage mf_mute). */
+  var AC = null, lastClick = 0;
+  function audio() {
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; }
+    return AC;
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, audio, { once: true, passive: true, capture: true }); });
+  function flipClick(loud) {
+    if (!AC || AC.state !== 'running' || lsGet('mf_mute') === '1') return;
+    var now = performance.now(); if (now - lastClick < 28) return; lastClick = now;
+    var t = AC.currentTime, len = Math.floor(AC.sampleRate * .03), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);   // a sharp snap that dies fast
+    var src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain();
+    bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random() * 900; bp.Q.value = .9;
+    g.gain.value = loud ? .55 : .28;
+    src.buffer = buf; src.connect(bp).connect(g).connect(AC.destination); src.start(t);
+  }
 
   /* ================= 1. flip counter ================= */
   var SC = CFG.salesCount || { n: 150 };
   var COUNT = Math.max(0, +SC.n || 0);
   function words() { var w = (SC.words && SC.words[LANG]) || T.buyers; return bold(w); }
-  function digitHTML(ch) { var s = '<s>' + ch + '</s>'; return '<span class="mc-d" data-v="' + ch + '"><i class="u">' + s + '</i><i class="l">' + s + '</i><i class="fu">' + s + '</i><i class="fl">' + s + '</i></span>'; }
+  /* one digit = four half-cards: u/l show the resting number, fu (top flap) falls, fl (bottom flap) lands.
+     <b>, not <span>: the page adds its live line to the [data-proof] text span only. */
+  function digitHTML(ch) { var s = '<s>' + ch + '</s>'; return '<b class="mc-d" data-v="' + ch + '"><i class="u">' + s + '</i><i class="l">' + s + '</i><i class="fu">' + s + '</i><i class="fl">' + s + '</i></b>'; }
   function proofHTML(dark) {
     if (!COUNT) return '';
     var n = String(COUNT), d = '';
     for (var i = 0; i < n.length; i++) d += digitHTML('0');
     return '<div class="mc-proof' + (dark ? ' mc-dark' : '') + '" data-mc-n="' + n + '" role="img" aria-label="' + esc(COUNT + '+ ' + String((SC.words && SC.words[LANG]) || T.buyers).replace(/\*\*/g, '')) + '">' +
-      '<div class="mc-flip" aria-hidden="true">' + d + '<span class="mc-plus">+</span></div><p class="mc-words" aria-hidden="true"><span>' + words() + '</span></p></div>';
+      '<div class="mc-flip" aria-hidden="true">' + d + '<b class="mc-plus">+</b></div><p class="mc-words" aria-hidden="true"><span class="pf-txt">' + words() + '</span></p></div>';
   }
   function setDigit(el, v, animate) {
     var old = el.getAttribute('data-v'); if (old === v) return;
@@ -260,8 +188,8 @@
     var steps = 24, i = 0, N = +target;
     (function step() {
       i++; var t = i / steps, e = 1 - Math.pow(1 - t, 3);   // fast at first, settling on the real number
-      show(Math.round(N * e), true);
-      if (i < steps) setTimeout(step, 40 + 120 * t * t); else setTimeout(function () { box.classList.add('done'); sfx('clink'); setTimeout(function () { box.classList.add('tick'); }, 600); }, 260);
+      show(Math.round(N * e), true); flipClick(false);
+      if (i < steps) setTimeout(step, 40 + 120 * t * t); else setTimeout(function () { box.classList.add('done'); flipClick(true); setTimeout(function () { box.classList.add('tick'); }, 600); }, 260);
     })();
   }
   function whenSeen(el, fn) {
@@ -282,7 +210,7 @@
     css();
     var live = [].slice.call(el.querySelectorAll('small'));   // the page's live "this week" line, if it came first
     el.innerHTML = proofHTML(false); el.hidden = false; el.classList.add('mc-host');
-    var sp = el.querySelector('.mc-words span'); live.forEach(function (x) { sp.appendChild(x); });
+    var sp = el.querySelector('.pf-txt'); live.forEach(function (x) { sp.appendChild(x); });
     arm(el);
     return true;
   }

@@ -1,0 +1,44 @@
+/* =====================================================================
+   Mentell brand colours (v31, 30 Nov 2026). THE one place colours live.
+   Every page loads this file first; page CSS only uses these tokens.
+   Palette chosen by Noor: purple #A64AC9, yellow #FCCD04, peach #FFB48F,
+   cream #F5E6CC, aqua #17E9E0. The "-deep" shades exist only so text on
+   them, or text in them, stays readable (WCAG AA, 4.5:1 or better).
+   ===================================================================== */
+:root{
+  /* the five brand colours, as given */
+  --m-purple:#A64AC9;
+  --m-yellow:#FCCD04;
+  --m-peach:#FFB48F;
+  --m-cream:#F5E6CC;
+  --m-aqua:#17E9E0;
+
+  /* text and lines, tuned to sit on cream */
+  --m-ink:#2B1840;         /* deep plum: body text, 13:1 on cream */
+  --m-ink-soft:#5E4B6B;    /* secondary text, 6:1 on cream */
+  --m-line:#E3C9A8;        /* hairlines and input borders */
+
+  /* surfaces */
+  --m-card:#FFF6E8;        /* raised card on cream */
+  --m-tint:#FCDCC6;        /* peach wash for highlighted blocks */
+  --m-night:#2B1840;       /* dark scenes (the Kuruvi intro) */
+
+  /* readable shades of the brand colours */
+  --m-purple-deep:#7E2FA0; /* buttons with white text: 6.6:1 */
+  --m-aqua-deep:#0B7A75;   /* money saved, as text or as a button with white text: 5.2:1 */
+  --m-out:#B0283A;         /* money going out / errors: 5.6:1 on cream */
+
+  /* roles: pages use these names, so a later re-brand changes only this block */
+  --m-bg:var(--m-cream);
+  --m-text:var(--m-ink);
+  --m-muted:var(--m-ink-soft);
+  --m-primary:var(--m-purple-deep);    /* main buttons */
+  --m-on-primary:#FFFFFF;
+  --m-cta:var(--m-yellow);             /* the one "pay" button per screen */
+  --m-on-cta:var(--m-ink);
+  --m-save:var(--m-aqua-deep);
+  --m-progress:var(--m-aqua);          /* bars and meters, always with an ink edge */
+  --m-focus:var(--m-purple);
+  --m-font:'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+::selection{background:var(--m-yellow);color:var(--m-ink)}
