@@ -55,6 +55,15 @@ window.MENTELL_CONFIG = {
     { title: 'Financial wellness coaching', desc: '', worth: '' }
   ],
  
+  /* [v30, 30 Nov 2026] SALES PROOF: one line shown on the intro, the welcome screen and the Rs99 screen,
+     in the page's language. Keep it TRUE: Razorpay showed 150+ paid Rs99 plans in November 2026.
+     **words** = bold. '' = hidden for that language. Live "this week" counts come from the database. */
+  salesProof: {
+    ta: '**150+ per** November-la indha ₹99 EMI-free plan vaanginaanga.',
+    en: '**150+ people** bought this ₹99 EMI-free plan in November.',
+    hi: 'नवंबर में **150+ लोगों** ने यह ₹99 EMI-मुक्त प्लान लिया।'
+  },
+
   /* Contact + community */
   whatsappNumber: '919629843122',
   communityLink: 'https://chat.whatsapp.com/Jqjs0nPE7RY7Rt5lJ3nIKo',

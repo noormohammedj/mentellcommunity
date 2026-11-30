@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="/hi/app.webmanifest">
 <meta name="theme-color" content="#000000">
 <title>EMI से आज़ादी की तारीख: लोन जल्दी चुकाने का प्लान | Mentell</title>
 <meta name="description" content="मुफ़्त, 3 मिनट। लोन, सैलरी, घर का खर्च: देखिए आप कहाँ खड़े हैं, क्या कम करना है, और किस तारीख को आप EMI से आज़ाद होंगे। PDF डाउनलोड करें।"/>
@@ -23,7 +23,9 @@
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
 <script src="/friends/friends.js?v=3" defer></script>
-<script src="/financial/intro.js?v=1" data-lang="hi" defer></script>
+<script src="/financial/intro.js?v=4" data-lang="hi" defer></script>
+<script>window.KURUVI_START_CAGED=false;</script>
+<script src="/kuruvi/kuruvi.js?v=1" data-lang="hi" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYPL2VHDKP');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,6 +97,7 @@ h2{font-size:clamp(36px,10.5vw,56px);margin-bottom:12px}
 /* bottom action bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom))}
 .bar-in{max-width:var(--max);margin:0 auto;display:flex;gap:10px}
+.bar-in{padding-right:132px}   /* [v29] Kuruvi's cage (and its sound button) stand at the bar's right end */
 .btn{appearance:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;font-size:17px;padding:16px 18px;cursor:pointer;flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
 .btn.ghost{background:var(--paper);color:var(--ink);flex:0 0 auto}
 .btn.yt{background:var(--out);border-color:var(--out)}
@@ -257,6 +260,40 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 .t-save{color:var(--save)}
 .x{background:none;border:0;cursor:pointer;color:var(--muted);font-size:18px;padding:4px 6px;min-width:32px}
 .t-sec{margin-top:26px}
+/* [v26] Payanam: the road to the EMI-free date */
+.t-road{border:2px solid var(--ink);padding:14px 14px 10px;margin:0 0 18px}
+.t-road-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.t-road-top b{display:block;font-weight:800;font-stretch:75%;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.t-road-gain{text-align:right}
+.t-road-gain b{color:var(--save)}
+.t-road-delta{min-height:24px;font-weight:700;color:var(--save);margin:8px 0 4px;font-size:16px}
+.t-road svg{display:block;width:100%;height:auto}
+#tRoad > svg{display:none} #rCage{display:none}   /* [v29] the live Kuruvi cage (kuruvi.js) replaces this drawing */
+   /* [v27] the road picture is replaced by Kuruvi's cage (#rCage); its maths still runs */
+.t-road .note{font-size:12px;margin-top:6px}
+#rAuto{transition:transform 1.1s cubic-bezier(.3,.8,.3,1) .5s}
+#rCoin{opacity:0}
+#rCoin.drop{animation:rCoin .55s ease-in forwards}
+#rPot.wob{animation:rPot .4s ease-out .5s}
+@keyframes rCoin{0%{opacity:1;transform:translateY(-34px)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(4px)}}
+@keyframes rPot{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}65%{transform:rotate(6deg)}}
+#rPot{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){#rAuto{transition:none}#rCoin.drop,#rPot.wob{animation:none}}
+/* [v30] one-line logging, plan-ended note, sales proof */
+.t-fast{border:2px solid var(--ink);padding:10px;margin:0 0 14px}
+.t-fast-h{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.t-fast-r{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;border-bottom:2px solid var(--ink);margin-bottom:10px}
+.t-fast-r span{font-size:26px;font-weight:800}
+.t-fast-r input{font:inherit;font-size:30px;font-weight:800;font-stretch:80%;border:0;background:transparent;color:var(--ink);width:100%;min-width:0;padding:4px 0;outline:none}
+.t-fast-r input.bad{background:var(--surface)}
+.t-fast-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t-fast-b .btn{margin:0;width:100%}
+.t-plantop{display:block;margin-top:8px;font-weight:700}
+.pw-ended{border:2px solid var(--ink);background:var(--surface);padding:12px 14px;margin:0 0 18px;font-size:15px;line-height:1.4}
+.proof{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;margin:0 0 18px}
+.proof i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--save);margin-top:6px;box-shadow:0 0 0 4px rgba(46,125,50,.18)}
+.proof small{display:block;color:var(--muted);font-size:13px}
+[data-s="paywall"] .proof{margin:14px 0 0}
 .t-sec h3{font-size:20px;font-weight:800;font-stretch:75%;margin-bottom:6px}
 footer{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 30px;font-size:13px;color:var(--muted)}
 footer a{color:var(--muted)}
@@ -297,6 +334,27 @@ footer a{color:var(--muted)}
 .ia.on{display:block}
 .ia-b{display:flex;gap:8px;margin-top:8px}.ia-b button{flex:1;font:inherit;font-weight:700;padding:9px 10px;border:2px solid var(--ink);cursor:pointer}
 .ia-b .ia-p{background:var(--ink);color:var(--paper)}.ia-b .ia-g{background:var(--paper);color:var(--ink)}
+/* [v28] in-app browser sheet, the "save your plan" step after paying, one-tap saves, reminder */
+.ia-modal{background:rgba(20,16,12,.78)}
+.ia-modal .sheet .btn{width:100%;margin-top:12px}
+.ia-modal [hidden],.pw-keep [hidden]{display:none!important}
+.ia-eye{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sheet .ia-steps{list-style:none;margin:14px 0 4px;padding:0;counter-reset:st}
+.ia-steps li{counter-increment:st;display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1.5px solid var(--line);font-size:17px}
+.ia-steps li:before{content:counter(st);flex:0 0 30px;height:30px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-weight:800}
+.ia-dots{display:inline-block;border:1.5px solid var(--ink);padding:0 8px;letter-spacing:.1em}
+.ia-arrow{position:fixed;top:4px;right:10px;width:78px;height:104px;z-index:51;animation:iaNudge 1.4s ease-in-out infinite}
+@keyframes iaNudge{50%{transform:translate(4px,-6px)}}
+.pw-keep{border:2px solid var(--save);padding:16px;margin:14px 0}
+.pw-keep .btn{width:100%;margin-top:12px}
+.t-quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.t-quick button{flex:1 1 auto;border:1.5px solid var(--save);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:10px 12px;cursor:pointer;min-height:44px}
+.t-quick button b{color:var(--save);font-weight:800;margin-right:4px}
+.t-quick button:active{background:var(--save);color:var(--paper)}.t-quick button:active b{color:var(--paper)}
+.t-undo{margin-top:6px}.t-undo .link{padding:4px 0}
+.t-cagel{text-align:center;margin-top:2px}
+.t-remind{border:1.5px solid var(--ink);padding:14px}
+@media (prefers-reduced-motion:reduce){.ia-arrow{animation:none}}
 .pw-fail{border-left:4px solid var(--out)}
 #pwFailed .btn{display:block;width:100%;margin-top:10px;text-align:center}
 /* [v21] what ₹99 opens comes first; proof + refund under the button */
@@ -313,6 +371,42 @@ footer a{color:var(--muted)}
 .pw-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pwr .8s linear infinite;vertical-align:-2px}
 @keyframes pwr{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){.pw-spin{animation:none}.pw-blur{transition:none}}
+
+/* ===== [v29] polish pass (27 Nov 2026): calmer header, lifted cards, one green accent for progress ===== */
+:root{ --card:#FBF8F2; --shadow:0 1px 0 rgba(42,35,29,.06), 0 8px 24px -14px rgba(42,35,29,.28); }
+body{background:var(--paper) radial-gradient(120% 60% at 50% -10%, #FBF7EF 0%, rgba(251,247,239,0) 60%) no-repeat}
+.top{background:rgba(244,238,227,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px)}
+.top-row{padding:14px var(--pad) 12px;gap:14px}
+.brand{font-size:21px}
+.count{margin-left:auto;font-weight:600;letter-spacing:.02em}
+.prog{height:2px;background:var(--line)}
+.prog i{background:var(--save)}
+/* language links sit inside the top row, not stranded under the bar */
+.langs{position:absolute;top:0;right:max(calc(var(--pad) + 52px), calc((100% - var(--max))/2 + var(--pad) + 52px));height:50px;display:flex;align-items:center;gap:2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.langs a{padding:6px 8px;border-radius:2px}
+.langs a[aria-current]{text-decoration:none;background:var(--ink);color:var(--paper)}
+header.top{position:sticky}
+main{padding-top:30px}
+h1{margin-bottom:14px} h2{margin-bottom:14px}
+.lede{font-size:17px;line-height:1.5;margin-bottom:26px}
+/* tiles and cards: a lighter sheet lifted off the paper */
+.tile,.card{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.tile{position:relative;padding:16px 14px;min-height:84px;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .2s}
+.tile small{font-size:0}
+.tile small::before{content:"";display:block;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;opacity:.5;background:linear-gradient(currentColor,currentColor) center/10px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 10px no-repeat}
+.tile:hover{transform:translateY(-2px)}
+.tile:active{transform:translateY(0) scale(.98)}
+.tile[aria-pressed="true"]{box-shadow:none}
+.card{padding:18px 16px}
+.chip{border-width:1px;background:var(--card);border-radius:999px;padding:9px 16px}
+.chip[aria-pressed="true"]{background:var(--ink)}
+.steps li{border-bottom-color:var(--line)}
+.steps li::before{border-radius:50%;border-width:1px}
+.callout{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.bar{background:rgba(244,238,227,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top-color:var(--line)}
+.btn{border-radius:2px;letter-spacing:.01em;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:1;background:var(--surface);border-color:var(--surface);color:var(--muted)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
 <style>body,button,input,select{font-family:'Archivo','Noto Sans Devanagari',system-ui,sans-serif}</style>
@@ -338,6 +432,7 @@ footer a{color:var(--muted)}
   <h1 id="hWelcome" data-anim>EMI का बोझ?</h1>
   <p class="lede" data-anim>3 मिनट। आपकी पूरी तस्वीर और आपकी EMI-मुक्त तारीख। <b id="wFree">Free.</b></p>
   <button type="button" class="btn" id="wStart" data-anim style="width:100%;margin:4px 0 18px">शुरू करें &rarr;</button>
+  <p class="proof" id="wProof" data-proof hidden data-anim></p>
   <ol class="steps" data-anim style="margin:0 0 22px"><li>EMI बनाम सैलरी: आप कहाँ हैं</li><li>क्या कम करें, और कितना बचेगा</li><li>आपकी EMI-मुक्त तारीख + PDF प्लान</li></ol>
   <div id="resume" hidden class="callout" data-anim><b>आप बीच में रुक गए थे।</b><br><button type="button" class="link" id="startFresh">फिर से शुरू करें</button></div>
   <button type="button" class="link" id="loginLink" hidden data-anim>पहले से ट्रैक कर रहे हैं? लॉग इन</button>
@@ -401,6 +496,7 @@ footer a{color:var(--muted)}
 
 <!-- 7b ₹99 paywall [v16] -->
 <section class="scr" data-s="paywall" aria-labelledby="hPay">
+  <div class="pw-ended" id="pwEnded" role="status" hidden></div>
   <p class="small pw-eyebrow" id="pwEyebrow">आपकी EMI-मुक्त तारीख</p>
   <h2 id="hPay">ऐसे ही चलता रहा तो EMI ख़त्म होने में बहुत समय लगेगा।</h2>
   <div class="pw-dates" id="pwDates">
@@ -427,6 +523,7 @@ footer a{color:var(--muted)}
     <button type="button" class="btn" id="pwPay"><span class="p99">₹99</span> देकर मेरी EMI-मुक्त तारीख देखें</button>
     <p class="err" id="pwErr"></p>
     <div class="pw-trust"><span id="pwMethods">UPI · Card · Netbanking</span><span>Razorpay secure</span></div>
+    <p class="proof" data-proof hidden></p>
     <p class="small pw-num" id="pwNum" hidden></p>
     <p class="pw-proof" id="pwProof" hidden></p>
     <p class="small" id="pwConsent" hidden>भुगतान के बाद आपके प्लान का लिंक और रोज़ के रिमाइंडर WhatsApp पर आएँगे।</p>
@@ -456,6 +553,12 @@ footer a{color:var(--muted)}
   </div>
   <div id="pwPaid" hidden>
     <div class="pw-done"><b>खुल गया ✓</b><p id="pwUntil">आपका प्लान तैयार है।</p></div>
+    <div class="pw-keep" id="pwKeep" hidden>
+      <b>आखिरी कदम: अपना प्लान Instagram से बाहर खोलें</b>
+      <p class="small">Instagram बंद होते ही यह पेज दोबारा मिलना मुश्किल है। अभी बाहर खोलें: लॉगिन की ज़रूरत नहीं, आपका प्लान साथ आएगा।</p>
+      <button type="button" class="btn green" id="pwKeepGo">मेरा प्लान Chrome में खोलें</button>
+      <a class="btn ghost" id="pwKeepWa" target="_blank" rel="noopener">लिंक मेरे WhatsApp पर भेजें</a>
+    </div>
     <div class="callout" id="pwSave" hidden><b>यह लिंक सेव करें</b><br>किसी भी फ़ोन पर एक टैप में आपका प्लान खुलेगा।<a class="btn" id="pwSaveWa" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px">लिंक मेरे WhatsApp पर भेजें</a></div>
     <button type="button" class="btn" id="pwGo">मेरा प्लान देखें →</button>
   </div>
@@ -562,8 +665,41 @@ footer a{color:var(--muted)}
   <div class="t-head"><span class="t-fire" id="tFire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.6 4.5 10.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.6c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2.1 3.1C11.2 8.5 11 5.3 12 2z" fill="currentColor"/><path d="M12 22c4 0 7-2.9 7-7 0-2.5-1.1-4.6-2.6-6.2.1 3.6-2 6.2-4.4 6.2-1.5 0-2.6-.8-3.1-2.2C7.6 14 7 15.2 7 16.5 7 19.6 9.2 22 12 22z" fill="currentColor" opacity=".55"/></svg></span>
     <div><div class="big" id="tStreak">0</div><span class="small" id="tStreakL">दिन से आग जल रही है</span></div></div>
   <p class="t-nudge" id="tNudge" aria-live="polite"></p>
+  <div class="t-fast" id="tFast"><p class="t-fast-h">आज: रकम लिखें, एक टैप</p><div class="t-fast-r"><span id="tFastCur">₹</span><input id="tFastAmt" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="रकम" aria-label="रकम"></div><div class="t-fast-b"><button type="button" class="btn green" data-fast="save">बचाया</button><button type="button" class="btn" data-fast="spend">खर्च किया</button></div></div>
+  <div class="t-road" id="tRoad" hidden>
+    <div class="t-road-top"><div><span class="small">आपकी EMI-मुक्त तारीख</span><b id="rDate">—</b></div><div class="t-road-gain"><b id="rGain">0</b><span class="small" id="rGainL">दिन पहले</span></div></div>
+    <p class="t-road-delta" id="rDelta" aria-live="polite"></p>
+    <button type="button" class="link t-plantop" id="tPlanTop">पूरा प्लान देखें &rarr;</button>
+    <div data-friend-cage id="rCage"></div>
+    <p class="small t-cagel" id="rCageL" aria-live="polite"></p>
+    <svg viewBox="0 0 400 200" role="img" aria-labelledby="rAlt"><title id="rAlt">EMI-मुक्त घर की सड़क पर आपका ऑटो। हर बचत उसे आगे बढ़ाती है।</title>
+      <path d="M18 168 C90 168 110 118 180 120 S280 164 334 108" fill="none" stroke="var(--ink)" stroke-width="24" stroke-linecap="round" id="rRoad"/>
+      <path d="M18 168 C90 168 110 118 180 120 S280 164 334 108" fill="none" stroke="var(--paper)" stroke-width="2" stroke-dasharray="8 9"/>
+      <g id="rGates"></g>
+      <g transform="translate(334 58)">
+        <rect x="-20" y="12" width="40" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M-26 14 L0 -8 L26 14Z" fill="var(--ink)"/>
+        <rect x="-6" y="26" width="12" height="20" fill="var(--ink)"/>
+        <text x="0" y="-16" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)" id="rHome">—</text>
+      </g>
+      <g transform="translate(40 34)">
+        <g id="rPot"><ellipse cx="0" cy="12" rx="17" ry="14" fill="#b5522e"/><rect x="-8" y="-5" width="16" height="6" rx="2" fill="#b5522e"/><rect x="-5" y="-3" width="10" height="2" fill="var(--ink)"/></g>
+        <circle id="rCoin" cx="0" cy="-4" r="6" fill="#f2b705" stroke="#8a6500" stroke-width="1.5"/>
+        <text x="0" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" id="rPotL"></text>
+      </g>
+      <g id="rAuto"><g transform="translate(-18 -32)">
+        <path d="M4 26 V12 Q4 2 16 2 H24 Q34 2 34 14 V26Z" fill="#f5c518" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="2" y="0" width="34" height="5" rx="2" fill="var(--ink)"/>
+        <path d="M22 8 H31 V17 H22Z" fill="var(--paper)"/>
+        <circle cx="10" cy="28" r="4.5" fill="var(--ink)"/><circle cx="30" cy="28" r="4.5" fill="var(--ink)"/>
+      </g></g>
+    </svg>
+    <p class="note">अनुमान: आपकी बचत सबसे ज़्यादा ब्याज वाले लोन में प्रीपे हो, और बंद लोन की EMI अगले लोन में जाए। प्रीपे से पहले बैंक की शर्तें देखें।</p>
+  </div>
   <div class="t-health" id="tHealth" hidden aria-live="polite"></div>
   <div class="t-btns"><button type="button" class="btn green" data-tkind="save">मैंने बचाया</button><button type="button" class="btn" data-tkind="spend">मैंने खर्च किया</button></div>
+  <div class="t-quick" id="tQuick" role="group" aria-label="One tap save"></div>
+  <p class="small t-undo" id="tUndoRow" hidden><span id="tUndoTxt"></span> <button type="button" class="link" id="tUndo">वापस लें</button></p>
   <div class="t-entry" id="tEntry" hidden>
     <h3 id="tEntryH">किस पर बचाया?</h3>
     <div class="chips" id="tCats"></div>
@@ -575,6 +711,12 @@ footer a{color:var(--muted)}
     <div class="t-btns"><button type="button" class="btn ghost" id="tCancel">रद्द करें</button><button type="button" class="btn green" id="tSaveBtn">सेव + आग</button></div>
   </div>
   <div class="t-today"><div><span class="small">आज बचाया</span><b class="t-save" id="tSaved">₹0</b></div><div><span class="small">आज खर्च किया</span><b id="tSpent">₹0</b></div></div>
+  <div class="t-sec t-remind" id="tRemind" hidden>
+    <h3>रोज़ रात 9 बजे रिमाइंडर</h3>
+    <p class="small">हर रात 9 बजे आपका फ़ोन याद दिलाएगा। एक टैप में ट्रैकर खुलेगा। 30 दिन चलेगा, फिर अपने आप बंद।</p>
+    <button type="button" class="btn ghost" id="tRemindBtn" style="width:100%">रिमाइंडर सेट करें</button>
+  </div>
+  <p class="callout" id="tRemindDone" hidden><b>रिमाइंडर तैयार।</b> कैलेंडर में सेव करें। रोज़ रात 9 बजे यहाँ वापस बुलाएगा।</p>
   <div class="t-sec"><h3>इस महीने</h3><div class="meter"><i id="tMeter"></i></div><p class="small"><b id="tMonth">₹0 / ₹2,000</b></p><p class="note" id="tOffer"></p></div>
   <div class="t-sec t-well" id="tWell" hidden><h3>शरीर · मन · पैसा</h3><p class="small">इस महीने आपकी एंट्री ने आपकी ज़िंदगी में क्या बदला:</p><div id="tWellList"></div><p class="note">सार्वजनिक स्वास्थ्य शोध (WHO, UCL) पर आधारित अनुमान। सामान्य जानकारी, डॉक्टरी सलाह नहीं।</p></div>
   <div class="t-sec"><h3>पिछले 14 दिन</h3><div class="t-days" id="tDays"></div></div>
@@ -617,7 +759,7 @@ footer a{color:var(--muted)}
 <footer><p>सिर्फ़ अनुमान, वित्तीय सलाह नहीं। प्रीपेमेंट से पहले अपने बैंक की शर्तें देखें। <a href="/about/">Mentell के बारे में</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="https://wa.me/919629843122" target="_blank" rel="noopener" data-wa="footer">WhatsApp पर मदद</a></p></footer>
 
 <nav class="bar" aria-label="Steps">
-  <div class="ia" id="inapp" role="region" aria-label="Browser tip"><div>आप यहीं जारी रख सकते हैं ✓ <span class="small">टिप: Chrome में खोलें तो आपके जवाब फ़ोन में सेव रहेंगे।</span></div><div class="ia-b"><button type="button" class="ia-p" id="iaStay">यहीं जारी रखें</button><button type="button" class="ia-g" id="inappBtn">Chrome में खोलें</button></div></div>
+  <div class="ia" id="inapp" role="region" aria-label="Browser tip"><div id="iaTxt">आप यहीं जारी रख सकते हैं ✓ <span class="small">टिप: Chrome में खोलें तो आपके जवाब फ़ोन में सेव रहेंगे।</span></div><div class="ia-b"><button type="button" class="ia-p" id="iaStay">यहीं जारी रखें</button><button type="button" class="ia-g" id="inappBtn">Chrome में खोलें</button></div></div>
   <div class="bar-in">
     <button type="button" class="btn ghost" id="back" aria-label="Back">पीछे</button>
     <button type="button" class="btn" id="next">Start</button>
@@ -638,11 +780,26 @@ footer a{color:var(--muted)}
     <p class="small">Razorpay पेज पर डाला गया <b>वही WhatsApp नंबर + ईमेल</b> डालें (रसीद ईमेल में है)। किसी भी ब्राउज़र में खुलेगा।</p>
     <input class="pw-in" id="rsPhone" inputmode="numeric" autocomplete="tel" placeholder="10-digit WhatsApp number" maxlength="14">
     <input class="pw-in" id="rsEmail" type="email" inputmode="email" autocomplete="email" placeholder="ईमेल (जो Razorpay पर डाला था)" maxlength="80">
+    <p class="small" style="margin-top:4px">Razorpay पेज पर डाला गया ईमेल (छोटे-बड़े अक्षर से फ़र्क नहीं पड़ता)।</p>
     <button type="button" class="btn" id="rsGo">मेरा प्लान खोलें</button>
     <p class="err" id="rsErr"></p>
     <button type="button" class="link" id="rsSend">भुगतान कर चुके हैं? लिंक WhatsApp पर भेजें</button>
     <p class="small" id="rsSendMsg"></p>
     <button type="button" class="link" id="rsClose">Close</button>
+  </div>
+</div>
+<div class="modal ia-modal" id="iaSheet" role="dialog" aria-modal="true" aria-labelledby="iaSH">
+  <svg class="ia-arrow" id="iaArrow" viewBox="0 0 90 120" aria-hidden="true" hidden><path d="M18 114 C22 70 42 38 72 16" fill="none" stroke="#F4EEE3" stroke-width="4" stroke-linecap="round"/><path d="M52 12 L74 14 L70 36" fill="none" stroke="#F4EEE3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="sheet">
+    <p class="ia-eye" id="iaSEye">Instagram browser</p>
+    <h3 id="iaSH">Chrome में खोलें</h3>
+    <p id="iaSP"></p>
+    <ol class="ia-steps" id="iaSSteps" hidden><li><span>ऊपर दाएँ कोने में <b class="ia-dots">•••</b> टैप करें</span></li><li><span><b id="iaSStep2">Open in external browser</b> टैप करें</span></li></ol>
+    <button type="button" class="btn green" id="iaSGo">Chrome में खोलें</button>
+    <a class="btn ghost" id="iaSWa" target="_blank" rel="noopener" hidden>लिंक मेरे WhatsApp पर भेजें</a>
+    <p class="small" id="iaSHint"></p>
+    <button type="button" class="link" id="iaSCopy">लिंक कॉपी करें</button><br>
+    <button type="button" class="link" id="iaSStay">यहीं जारी रखें</button>
   </div>
 </div>
 <div class="modal" id="iosModal" role="dialog" aria-modal="true" aria-labelledby="iosH">
@@ -688,6 +845,17 @@ function compact(n, cur){
   if (a >= 1e5) return s+cur + (a/1e5).toFixed(2).replace(/\.?0+$/,'') + ' L';
   return s+cur + a.toLocaleString(RG.l);
 }
+/* [v29] live Kuruvi companion (/kuruvi/kuruvi.js). Calls before it loads are queued. */
+function kv(fn, ...a){
+  if (fn==='screen'){ const [scr, name] = a; if (name==='tracker') return; a = [scr]; }
+  if (window.Kuruvi && window.Kuruvi[fn]) { try{ window.Kuruvi[fn](...a); }catch(e){} }
+  else (window.KURUVI_Q = window.KURUVI_Q || []).push([fn, a]);
+}
+document.addEventListener('kuruvi:intro-done', ()=>kv('enter'));
+document.addEventListener('click', e=>{
+  const t = e.target.closest('.tile,.chip,.card .x,[data-lt]');
+  if (t && !e.target.closest('.kv-layer')) setTimeout(()=>{ const c = t.closest('[data-lt]') ? document.querySelector('#emiList .card:last-child') : t; kv('look', c || t); }, 350);
+});
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ================= [v23] country: currency, amounts, phone code, price ================= */
@@ -982,7 +1150,7 @@ function leadDone(){ let g=false; try{ g = sessionStorage.getItem(GATE_KEY)==='1
 function uid(){ return 'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 let LEAD_ID = '';
 try{ LEAD_ID = localStorage.getItem('mentell_lead_id') || ''; if (!LEAD_ID){ LEAD_ID = uid(); localStorage.setItem('mentell_lead_id', LEAD_ID); } }catch(e){ LEAD_ID = uid(); }
-function track(name, params){ try{ if (typeof window.gtag==='function') window.gtag('event', name, Object.assign({page:'financial', flow:'v16'}, params||{})); }catch(e){} }
+function track(name, params){ try{ if (typeof window.gtag==='function') window.gtag('event', name, Object.assign({page:'financial', flow:'v16', lang:'hi'}, params||{})); }catch(e){} }
 function utm(){ const o={}; try{ const q=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_campaign'].forEach(k=>{ const v=q.get(k)||sessionStorage.getItem('mm_'+k); if(v){ o[k]=v.slice(0,60); try{ sessionStorage.setItem('mm_'+k,o[k]); }catch(e){} } }); }catch(e){} return o; }
 const UTM = utm();
 const DEVICE = /iPhone|iPad/i.test(navigator.userAgent) ? 'ios' : /Android/i.test(navigator.userAgent) ? 'android' : 'desktop';
@@ -990,7 +1158,7 @@ function sendRow(data){
   try{
     if (!/^https:\/\//.test(SHEET_URL) || SHEET_URL.indexOf('PASTE')>=0) return;
     fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify(Object.assign({leadId:LEAD_ID, source:SOURCE, page:'financial', device:DEVICE, referrer:(document.referrer||'').slice(0,100), timestamp:new Date().toISOString()}, UTM, data))});
+      body:JSON.stringify(Object.assign({leadId:LEAD_ID, source:SOURCE, page:'financial', lang:'hi', device:DEVICE, referrer:(document.referrer||'').slice(0,100), timestamp:new Date().toISOString()}, UTM, data))});
   }catch(e){}
 }
 function band(n, cuts){ for (const c of cuts){ if (n < c[0]) return c[1]; } return cuts[cuts.length-1][1]; }
@@ -1117,6 +1285,7 @@ function go(i, opts){
   RENDER[name] && RENDER[name]();
   scr.classList.add('on');
   cur = i; if (i > S.at) S.at = i; if (name==='stand') S.sawStand = true; save();
+  if (name==='paywall') endedBanner();   // [v30]
   const real = SCREENS.filter(n=>n!=='welcome').length;
   $('#count').textContent = i===0 ? '' : `${i} / ${real}`;
   $('#prog').style.width = (i/(SCREENS.length-1)*100)+'%';
@@ -1127,6 +1296,7 @@ function go(i, opts){
   const wsb = $('#wStart'); if (wsb && name==='welcome'){ nx.style.display = 'none'; wsb.textContent = (NEXT_LABEL.welcome || 'Start') + ' →'; }   // [v28] one Start, under the headline
   window.scrollTo(0,0);
   enter(scr);
+  kv('screen', scr, name);   // [v29] Kuruvi flies over to the new screen
   if (!opts.fromPop){ try{ history[opts.replace?'replaceState':'pushState']({s:i, p:opts.replace ? (history.state && history.state.p) : from}, '', '#'+name); }catch(e){} }
   iaUpdate();   // [v25]
   track('mm_screen', {screen_name:name, step:i});
@@ -1177,6 +1347,7 @@ function drawEmiCards(){
   });
   const has = S.emis.length>0;
   $('#noEmi').style.display = has ? 'none' : '';
+  kv('locks', S.emis.length);   // [v29] one padlock on Kuruvi's cage per loan
 }
 document.addEventListener('click', e=>{
   const t = e.target.closest('[data-lt]');
@@ -1313,6 +1484,7 @@ function setPrice(o){
   $('#pwWas').hidden = $('#pwOffer').hidden = !o.offer_percent;
   $('#pwPer').textContent = T25.per(o.period_days);
   $('#pwPay').textContent = T25.pay(rupees(o.amount, o.currency));
+  endedBanner();   // [v30]
 }
 async function payApi(fn, body){
   if (PAY_MOCK) return payMock(fn);
@@ -1392,6 +1564,7 @@ function openPayPage(){
 function markPaid(st){
   S.paid = {o:PAY.order_id, u:st.access_until||null, f:!!st.forever}; S.pendingPay = null; save();
   showPay('paid');
+  autoMember();   // [v30] their tracker is ready by the time they tap
   track('purchase', {currency:PAY.cur||'INR', value:PAY.amount/100, transaction_id:PAY.order_id, items:[{item_id:PAY.cur==='USD'?'money_plan_usd':'money_plan_99', item_name:'Mentell Money Plan', price:PAY.amount/100, quantity:1}]});
   sendRow({event:'paid', name:LEAD.name, phone:LEAD.phone, paid:1, item:`${money(PAY.amount, PAY.cur||'INR')} money plan paid (order ${PAY.order_id})`});
 }
@@ -1541,7 +1714,8 @@ async function restorePaid(){
   btn.disabled = true; btn.textContent = 'Checking…';
   try{
     const r = PAY_MOCK ? (em.toLowerCase() === 'paid@test.com' ? {found:true, status:'paid', order_id:'00000000-0000-4000-8000-000000000099', access_until:new Date(Date.now()+20*864e5).toISOString()} : {found:false})
-                       : await rpcAnon('restore_access', {p_phone:ph, p_email:em});
+                       : await restoreTry(ph, em);
+    if (r && r.found && r.status && r.status !== 'paid'){ track('restore_access', {ok:false, status:String(r.status).slice(0,20)}); err.innerHTML = V30.restOther + ' ' + waHelp(); return; }   // [v30]
     if (!(r && r.found && r.status === 'paid')){
       track('restore_access', {ok:false});
       err.innerHTML = `इस नंबर + ईमेल से ${PRICE().label} का भुगतान नहीं मिला। अभी भुगतान किया है तो एक मिनट बाद कोशिश करें। नहीं तो स्क्रीनशॉट के साथ ${waHelp()}।`;
@@ -1552,6 +1726,13 @@ async function restorePaid(){
     track('restore_access', {ok:true});
     $('#rsModal').classList.remove('on');
     const PW = SCREENS.indexOf('paywall');
+    // [v28, 30 Nov 2026] a new browser has none of their answers: bring the saved plan (and tracker) back from the server,
+    // the same as their personal link, instead of asking them to fill everything in again
+    if (!(S.at >= PW && S.salary) && !PAY_MOCK){
+      let tok = null; try{ tok = await rpcAnon('my_access_link', {p_order:r.order_id}); }catch(e){}
+      if (tok && /^[0-9a-f-]{36}$/i.test(String(tok)) && await openPersonalLink(String(tok), true)){ track('restore_plan', {from:'server'}); return; }
+    }
+    if (planEnded()){ track('restore_access', {ok:true, ended:true}); go(PW, {replace:true}); $('#pwEnded').innerHTML = esc(V30.restEnded(endedOn())); $('#pwEnded').hidden = false; return; }   // [v30] paid, but the 30 days are over
     if (S.at >= PW){ go(PW, {replace:true}); return; }      // their answers are on this phone: the paywall shows Unlocked
     const u = r.forever ? '' : new Date(r.access_until).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
     $('#rsOkTxt').textContent = (u ? `आपका ${PRICE().label} प्लान ${u} तक चालू है। ` : `आपका ${PRICE().label} प्लान तैयार है। `) + 'इस ब्राउज़र में आपके आंकड़े नहीं हैं: शुरू करें टैप करके डालें (3 मिनट), पूरा प्लान खुल जाएगा।';
@@ -1572,7 +1753,7 @@ $('#rsEmail').addEventListener('keydown', e=>{ if (e.key==='Enter') restorePaid(
 $('#rsClose').addEventListener('click', ()=>$('#rsModal').classList.remove('on'));
 $('#pwInappBtn').addEventListener('click', ()=>openOutside('paywall'));
 $('#pwPay').addEventListener('click', pay);
-$('#pwGo').addEventListener('click', ()=>{ track('paywall_continue'); go(!FREE_TIER && !S.sawStand ? SCREENS.indexOf('stand') : cur+1); });   // [v26] paid with the free tier off: show the skipped results first
+$('#pwGo').addEventListener('click', async ()=>{ track('paywall_continue'); if (await toTracker('paywall')) return; go(!FREE_TIER && !S.sawStand ? SCREENS.indexOf('stand') : cur+1); });   // [v26] paid with the free tier off: show the skipped results first
 
 /* ---------- 9 habits ---------- */
 function renderHabits(){
@@ -1676,7 +1857,7 @@ function renderDash(){
     <div class="jars">${jars}</div>
     ${extra>0 ? `<div class="callout"><b>Every month ${inr(extra)} → Jar 1, ${esc(first.n)}.</b> Adhukku dhaan interest adhigam (${p.emis[p.order[0]].rate}%). Adhu close aana, adhoda EMI-um sendhu Jar 2-ku.</div>
       <div class="rows"><div class="row"><span>EMI-free now</span><b>${dateIn(p.now.months,p.now.capped)}</b></div><div class="row total"><span>With your cuts</span><b>${dateIn(p.cuts.months,p.cuts.capped)}</b></div></div>`
-      : `<div class="callout">Cuts choose panna, jar fill aagum. Back pottu "Half" or "Stop" select pannunga.</div>`}`;
+      : `<div class="callout">कुछ कटौती चुनें, जार भर जाएगा। वापस जाकर "Half" या "Stop" चुनें।</div>`}`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.jar-fill').forEach(f=>f.style.height = f.dataset.fill+'%')));
 }
 document.addEventListener('click', e=>{
@@ -1881,11 +2062,80 @@ function openOutside(where){
     $('#iosUrl').value = url; $('#iosModal').classList.add('on'); $('#iosH').textContent = DEVICE==='ios' ? 'Open in Safari' : 'अपने ब्राउज़र में खोलें';
   }
 }
+/* [v28] Instagram / Facebook open links in their own browser. Its storage is not Chrome's or Safari's, and once
+   Instagram is closed people can't find the page again, even after paying. So:
+   1. on landing, a sheet: Android opens Chrome straight away (intent), iPhone shows ••• → Open in external browser
+      (iPhone has no way to leave Instagram's browser from the page itself).
+   2. after paying here, the personal link (?a=<token>) is written into this page's own address, so Instagram's
+      ••• → Open in browser carries the paid plan out; Android gets one tap to open it in Chrome; WhatsApp keeps a copy.
+   The token never reaches GA (page_location is set without it). Sheet off: inappSheet:false in mentell-config.js. */
+const IA_SHEET = CFG.inappSheet !== false;
+let IA_MODE = 'land', planUrl = null;
+function iaBrowserName(){ return DEVICE==='ios' ? 'Safari' : 'Chrome'; }
+function iaAppName(){ return INAPP_APP==='facebook' ? 'Facebook' : INAPP_APP==='instagram' || !INAPP_APP ? 'Instagram' : INAPP_APP.charAt(0).toUpperCase() + INAPP_APP.slice(1); }
+// the personal link for the paid order (same as the "save this link" one), kept for this page view
+async function planLink(){
+  if (planUrl) return planUrl;
+  if (!S.paid || !S.paid.o) return null;
+  if (PAY_MOCK){ planUrl = location.origin + location.pathname + '?a=00000000-0000-4000-8000-0000000000ab'; return planUrl; }
+  if (!PAYWALL) return null;
+  try{
+    const tok = String(await rpcAnon('my_access_link', {p_order:S.paid.o}) || '');
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tok)) planUrl = location.origin + location.pathname + '?a=' + tok.toLowerCase();
+  }catch(e){}
+  return planUrl;
+}
+function putLinkInAddress(url){
+  try{
+    if (typeof window.gtag === 'function') window.gtag('set', {page_location: location.origin + location.pathname});   // before the address changes
+    history.replaceState(history.state, '', location.pathname + new URL(url).search + location.hash);
+  }catch(e){}
+}
+function intentTo(url){
+  const u = new URL(url);
+  location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{ const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly',''); a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; }catch(e){ return false; }
+}
+// paid, still inside Instagram: take the plan out (needs the link already fetched, so the tap still counts as a tap)
+function keepOut(where){
+  track('inapp_keep', {where, platform:DEVICE, ok:!!planUrl});
+  if (!planUrl){ planLink(); openOutside(where); return; }   // the hand-off link carries the paid order too
+  putLinkInAddress(planUrl);
+  if (DEVICE==='android') intentTo(planUrl); else iaSheetOpen('paid');
+}
+function iaSheetOpen(mode){
+  IA_MODE = mode;
+  const ios = DEVICE !== 'android', B = iaBrowserName(), A = iaAppName();
+  $('#iaSEye').textContent = A + ' browser';
+  $('#iaSH').textContent = mode==='paid' ? `अपना प्लान ${B} में ले जाएँ` : `${B} में खोलें, ताकि प्लान खो न जाए`;
+  $('#iaSP').textContent = mode==='paid' ? `भुगतान हो गया ✓। ${A} बंद होने के बाद भी प्लान बना रहे, इसलिए अभी ${B} में खोलें। लॉगिन की ज़रूरत नहीं, प्लान साथ आएगा।`
+    : `आप ${A} के ब्राउज़र में हैं। ${A} बंद होने पर यह पेज और जिस प्लान के लिए आप भुगतान करेंगे, दोबारा ढूँढना मुश्किल हो सकता है।`;
+  $('#iaSSteps').hidden = !ios; $('#iaArrow').toggleAttribute('hidden', !ios); $('#iaSGo').hidden = ios;   // (an <svg> has no .hidden)
+  $('#iaSStep2').textContent = INAPP_APP==='instagram' ? 'Open in external browser' : 'Open in browser';
+  $('#iaSGo').textContent = mode==='paid' ? 'मेरा प्लान Chrome में खोलें' : 'Chrome में खोलें';
+  $('#iaSHint').textContent = ios ? '' : 'नहीं खुला? ऊपर ⋮ टैप करें, फिर "Open in Chrome".';
+  $('#iaSWa').hidden = !(mode==='paid' && planUrl); if (mode==='paid' && planUrl) $('#iaSWa').href = waSelf(planUrl);
+  $('#iaSCopy').textContent = 'लिंक कॉपी करें';
+  $('#iaSStay').textContent = mode==='paid' ? 'बाद में' : 'यहीं जारी रखें';
+  $('#iaSheet').classList.add('on');
+  track('inapp_sheet', {mode, app:INAPP_APP, platform:DEVICE});
+}
+$('#iaSGo').addEventListener('click', ()=>{ track('inapp_sheet_go', {mode:IA_MODE}); if (IA_MODE==='paid' && planUrl) intentTo(planUrl); else openOutside('sheet'); });
+$('#iaSCopy').addEventListener('click', async ()=>{
+  const ok = await copyText(IA_MODE==='paid' && planUrl ? planUrl : handoffUrl());
+  $('#iaSCopy').textContent = ok ? `कॉपी हो गया। ${iaBrowserName()} खोलकर पेस्ट करें` : 'कॉपी नहीं हुआ। ••• → Open in browser इस्तेमाल करें';
+  track('inapp_copy_link', {ok, where:'sheet', mode:IA_MODE});
+});
+$('#iaSWa').addEventListener('click', ()=>track('link_saved', {inapp:true, where:'sheet'}));
+$('#iaSStay').addEventListener('click', ()=>{ $('#iaSheet').classList.remove('on'); track('inapp_sheet_stay', {mode:IA_MODE}); });
 if (INAPP){
   iaUpdate();
   track('inapp_detected', {app:INAPP_APP, platform:DEVICE});
 }
-$('#inappBtn').addEventListener('click', ()=>openOutside('strip'));
+$('#inappBtn').addEventListener('click', ()=>paidOk() ? keepOut('strip') : openOutside('strip'));
 $('#iosClose').addEventListener('click', ()=>$('#iosModal').classList.remove('on'));
 $('#iosCopy').addEventListener('click', async ()=>{
   const i = $('#iosUrl'); let ok=false;
@@ -2093,7 +2343,7 @@ function catInfo(cat){
   return {key:'', q, base};
 }
 const plural = (q, u) => q + ' ' + (u ? (q===1 ? u[0] : u[1]) : '');
-function hrs(mins){ return mins >= 60 ? (Math.round(mins/6)/10) + ' घंटे' : mins + ' nimisham'; }
+function hrs(mins){ return mins >= 60 ? (Math.round(mins/6)/10) + ' घंटे' : mins + ' मिनट'; }
 // this month's quantity per key (or this week, for walks)
 function monthQty(key){
   const m = istDay(0).slice(0,7), wk = istDay(-6);
@@ -2148,7 +2398,7 @@ function renderWell(){
     const Q = monthQty(k); if (!Q) continue;
     const txt = k==='smoke' ? [`Cigarettes skip`, `${Q} · ≈ ${hrs(Q*20)} life`] : k==='drink' ? ['Nights without drinks', String(Q)]
       : k==='tea' ? ['Tea / coffee outside skip', `${Q} कप · ${Q*2} चम्मच चीनी कम`] : k==='food' ? ['Food delivery skipped', plural(Q, HB_UNIT.food)]
-      : k==='cook' ? ['Cooked at home', `${Q} thadava`] : k==='walk' ? ['Walking (this week)', `≈ ${Math.min(150,Q*15)} / 150 nimisham`]
+      : k==='cook' ? ['Cooked at home', `${Q} बार`] : k==='walk' ? ['Walking (this week)', `≈ ${Math.min(150,Q*15)} / 150 मिनट`]
       : [HB[k] ? HB[k].n + ' skip' : k, HB_UNIT[k] ? plural(Q, HB_UNIT[k]) : String(Q)];
     rows.push(`<div class="row"><span>${esc(txt[0])}</span><b>${esc(txt[1])}</b></div>`);
   }
@@ -2190,16 +2440,121 @@ function nudge(justSaved){
   if (justSaved) return [`शाबाश ${name}! ${inr(justSaved)} आपकी जेब में। आग जल रही है।`, `${st} दिन से आग जल रही है। ऐसे ही EMI बैलेंस घटता है।`, left ? `${inr(left)} और बचाएँ, 50% छूट खुल जाएगी।` : '50% छूट खुल गई। आग बुझने मत दीजिए।'][Math.floor(Math.random()*3)];
   if (TD && TD.qualified && today) return 'आज भी आग जल रही है। 50% छूट आपकी हो चुकी।';
   if (today) return h<17 ? `आज ${inr(today)} बचाए। शाम को एक और मौका।` : `आज ${inr(today)} बचाए। कल सुबह मिलते हैं।`;
+  if (sumDay(istDay(-1),'save') < MIN_FIRE){   // [v28] missed yesterday: logging it keeps the streak
+    let n = 0; for (let d = -2; sumDay(istDay(d),'save') >= MIN_FIRE; d--) n++;
+    if (n >= 2) return `कल लॉग करना भूल गए? "मैंने बचाया" → कल चुनें, आपकी ${n} दिन की स्ट्रीक वापस आ जाएगी।`;
+  }
   if (h < 12) return `सुप्रभात ${name}। आज छोटी सी बचत से आग जलती रहेगी।`;
   if (h < 17) return st ? `${st} दिन की स्ट्रीक। लंच में एक फ़ूड ऑर्डर छोड़ें और यहाँ लिखें।` : 'लंच में बाहर का खाना छोड़ें और यहाँ लिखें।';
   return st ? `आग बुझने वाली है। ${st} दिन की स्ट्रीक बचाइए: ${inr(MIN_FIRE)} की बचत भी काफ़ी है।` : 'आज कुछ नहीं लिखा। एक चाय छोड़ी? वह भी बचत है।';
+}
+/* ---------- [v26] Payanam: the road to the EMI-free date ----------
+   Every saving logged is treated as a prepayment on the highest-interest loan (same avalanche
+   order as the plan). The date moves closer by exactly what that prepayment saves. Months are
+   fractional so a small saving moves the date a little instead of nothing. Spends don't move it. */
+const ROAD_DM = 30.44;
+function roadSim(emis, order, lumps){
+  const st = emis.map(l=>({B:+l.balance, r:(+l.rate||0)/1200, E:+l.emi, end:null}));
+  let left = st.length, li = 0, freed = 0;
+  const shut = (s, t)=>{ s.B = 0; s.end = t; left--; freed += s.E; };
+  for (let m=1; m<=MLR.MAX_MONTHS && left>0; m++){
+    while (li < lumps.length && lumps[li][0] < m){      // savings logged during this month: prepay, highest interest first
+      let amt = lumps[li][1]; const t = Math.max(m-1, lumps[li][0]); li++;
+      for (const k of order){ const s = st[k]; if (s.end!==null || amt<=0) continue; const p = Math.min(amt, s.B); s.B -= p; amt -= p; if (s.B<=0.005) shut(s, t); }
+    }
+    let pool = freed;                                    // EMIs of closed loans roll to the next loan, as in the plan
+    for (const k of order){
+      const s = st[k]; if (s.end!==null) continue;
+      const due = s.B + s.B*s.r, avail = s.E + pool;
+      if (due <= avail){ pool = avail - due; shut(s, m - 1 + due/avail); } else { s.B = due - avail; pool = 0; }
+    }
+  }
+  const ends = st.map(s=>s.end);
+  return {months: left>0 ? MLR.MAX_MONTHS : Math.max(0, ...ends), capped: left>0, ends};
+}
+function roadStart(){
+  if (!S.roadAt){
+    const first = myLogs().filter(l=>l.kind==='save').map(l=>l.date).sort()[0];
+    S.roadAt = first && first < istDay(0) ? first : istDay(0); save();
+  }
+  return S.roadAt;
+}
+const dayNum = d => Date.parse(d + 'T00:00:00Z')/864e5;
+function roadState(){
+  const emis = validEmis().filter(l=>!emiStuck(l));
+  if (!emis.length) return null;
+  const order = MLR.strategyOrder(emis, 'avalanche'), start = roadStart();
+  const saves = myLogs().filter(l=>l.kind==='save' && +l.amount>0);
+  const lumps = saves.map(l=>[Math.max(0, (dayNum(l.date) - dayNum(start))/ROAD_DM), +l.amount]);
+  // the server may know of older savings than the logs it sends back: count those from day one
+  const pend = new Set(queue().map(q=>q.entry && q.entry.id)), seen = saves.filter(l=>!pend.has(l.id)).reduce((a,l)=>a+(+l.amount),0);
+  const older = Math.max(0, ((TD && +TD.savedTotal) || 0) - seen);
+  if (older) lumps.push([0, older]);
+  lumps.sort((a,b)=>a[0]-b[0]);
+  const base = roadSim(emis, order, []), now = roadSim(emis, order, lumps);
+  if (base.capped) return null;
+  const elapsed = Math.max(0, (dayNum(istDay(0)) - dayNum(start))/ROAD_DM);
+  return {emis, start, base, now, elapsed, gain: Math.max(0, (base.months - now.months)*ROAD_DM)};
+}
+function roadDate(start, months){ const d = new Date((dayNum(start) + months*ROAD_DM)*864e5); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+function closerText(days){ return days >= 1 ? (days < 10 ? days.toFixed(1) : Math.round(days)) + ' दिन' : Math.max(1, Math.round(days*24)) + ' घंटे'; }
+
+function renderRoad(){
+  const R = roadState(), box = $('#tRoad');
+  box.hidden = !R; if (!R) return null;
+  const T = R.base.months, pos = t => Math.max(0, Math.min(1, (T - R.now.months + t)/T));
+  const road = $('#rRoad'), L = road.getTotalLength(), at = t => road.getPointAtLength(pos(t)*L);
+  $('#rDate').textContent = roadDate(R.start, R.now.months);
+  $('#rHome').textContent = roadDate(R.start, R.now.months).replace(/^\d+ /, '');
+  $('#rGain').textContent = R.gain >= 1 ? Math.round(R.gain) : (R.gain > 0 ? '<1' : '0');
+  $('#rGainL').textContent = 'दिन पहले';
+  const a = at(R.elapsed); $('#rAuto').style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`;   // CSS transform, so the move animates
+  let k = 0;
+  $('#rGates').innerHTML = R.emis.map((l,i)=>{
+    const e = R.now.ends[i];
+    if (e==null || e <= R.elapsed || e >= R.now.months - 0.05) return '';   // closed already, or the last one (that's the home)
+    const q = at(e), h = 30 + (k++ % 2)*24, n = ((LT[l.type]||{}).n || 'Loan').replace(/ EMI$/,'').replace(/ \/.*$/,'');
+    return `<g transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})"><rect x="-2" y="-${h}" width="4" height="${h}" fill="var(--ink)"/><rect x="-2" y="-${h}" width="26" height="6" fill="var(--out)"/><text x="-4" y="-${h+5}" font-size="10" font-weight="700" fill="var(--ink)">${esc(n)}</text></g>`;
+  }).join('');
+  $('#rPotL').textContent = inr(monthSaved());
+  // [v27] Kuruvi: bars = share of the way to the EMI-free date, one padlock per loan, open when that loan closes
+  if (window.MentellFriends) MentellFriends.cageSet($('#rCage'), {frac: pos(R.elapsed), locks: R.emis.length, open: R.now.ends.filter(e=>e!=null && e <= R.elapsed).length});
+  // [v29] live Kuruvi: locks = loans still running, in the cage until today's save, flies home when debt-free
+  kv('locks', R.emis.length - R.now.ends.filter(e=>e!=null && e <= R.elapsed).length);
+  kv('freedom', pos(R.elapsed));
+  kv('cage', !sumDay(istDay(0),'save'));
+  if (sumDay(istDay(0),'save')){ try{ if (localStorage.getItem('kv_mate_day') !== istDay(0)){ localStorage.setItem('kv_mate_day', istDay(0)); setTimeout(()=>kv('mate'), 2500); } }catch(e){} }   // [v29] his mate visits once on each save day
+  return R;
+}
+function roadCelebrate(amt, gainBefore){
+  const R = roadState(); if (!R || gainBefore==null) return;
+  const d = R.gain - gainBefore;
+  $('#rDelta').textContent = d > 0 ? `${inr(amt)} बचाए → ${closerText(d)} पहले!` : '';
+  if (!reduced){
+    const c = $('#rCoin'), p = $('#rPot');
+    c.classList.remove('drop'); p.classList.remove('wob'); void c.getBoundingClientRect();
+    c.classList.add('drop'); p.classList.add('wob');
+  }
+  if (window.MentellFriends) MentellFriends.cageCheer($('#rCage'));   // [v27]
+  kv('cheer');   // [v29]
+  track('trk_road_gain', {days: Math.round(d*10)/10});
+}
+function renderKuruviToday(){
+  const cg = $('#rCage'), L = $('#rCageL'); if (!cg || !L || $('#tRoad').hidden) return;
+  const free = cg.classList.contains('free'), today = sumDay(istDay(0),'save') >= MIN_FIRE;
+  if (window.MentellFriends && MentellFriends.cageMood) MentellFriends.cageMood(cg, free || today ? '' : 'sad');
+  L.textContent = free ? 'कुरुवी आज़ाद! अब आपका पैसा आपके हाथ में।' : today ? 'कुरुवी खुश है। कल एक और बचत, पिंजरा और खुलेगा।' : 'कुरुवी आज की बचत का इंतज़ार कर रही है। एक टैप काफ़ी है।';
 }
 function renderTracker(){
   if (!hasSession()){ go(SCREENS.indexOf('join'), {replace:true}); return; }
   const st = localStreak(), ms = monthSaved(), q = (TD && TD.qualified) || ms >= SAVE_TARGET;
   $('#tStreak').textContent = st; $('#tFire').classList.toggle('off', !st);
-  $('#tStreakL').textContent = st===1 ? 'day on fire' : 'days on fire';
+  $('#tStreakL').textContent = 'दिन लगातार बचत';
   $('#tNudge').textContent = (CELEB && Date.now() < CELEB.until) ? CELEB.text : nudge();
+  renderRoad();
+  renderKuruviToday();
+  renderQuick();
+  remindShow();
   renderWell();
   $('#tMonth').textContent = inr(ms) + ' / ' + inr(SAVE_TARGET);
   $('#tMeter').style.width = Math.min(100, ms/SAVE_TARGET*100) + '%';
@@ -2211,12 +2566,55 @@ function renderTracker(){
   $('#tDays').innerHTML = cells;
   const recent = myLogs().slice().filter(l=>l.date>=istDay(-1)).reverse();
   const pend = new Set(queue().map(x=>x.entry.id));
-  $('#tRecent').innerHTML = recent.length ? recent.map(l=>`<div class="row"><span>${l.kind==='save'?'Saved':'Spent'}: ${esc(l.cat||'Other')}${l.date===istDay(-1)?' <small class="small">(yesterday)</small>':''}${pend.has(l.id)?' <small class="small">(sending)</small>':''}</span><span class="row-r"><b class="${l.kind==='save'?'t-save':''}">${l.kind==='save'?'+':'−'} ${inr(l.amount)}</b><button type="button" class="x" data-tdel="${esc(l.id)}" aria-label="Delete entry">×</button></span></div>`).join('')
+  $('#tRecent').innerHTML = recent.length ? recent.map(l=>`<div class="row"><span>${l.kind==='save'?'बचत':'खर्च'}: ${esc(l.cat||'Other')}${l.date===istDay(-1)?' <small class="small">(कल)</small>':''}${pend.has(l.id)?' <small class="small">(भेज रहे हैं)</small>':''}</span><span class="row-r"><b class="${l.kind==='save'?'t-save':''}">${l.kind==='save'?'+':'−'} ${inr(l.amount)}</b><button type="button" class="x" data-tdel="${esc(l.id)}" aria-label="Delete entry">×</button></span></div>`).join('')
     : '<p class="small">आज कुछ नहीं लिखा। ऊपर टैप करें।</p>';
   $('#tLaunch').hidden = !!(TD && TD.launchDone);
   $('#tSync').textContent = pend.size ? `${pend.size} entr${pend.size===1?'y':'ies'} waiting for internet` : '';
   $('#tName').textContent = (TD&&TD.name) || TRK.name || '';
 }
+/* ---------- [v28] daily habit: one-tap saves, a daily reminder ---------- */
+function renderQuick(){
+  const q = chipsFor('save').filter(c=>+c[1] > 0).slice(0,3);
+  $('#tQuick').innerHTML = q.map(([n,a])=>`<button type="button" data-tquick="${esc(n)}" data-ta="${a}" aria-label="${esc(n)}: save ${esc(inr(a))} today"><b>+${esc(inr(a))}</b>${esc(n)}</button>`).join('');
+}
+let undoT = null;
+function quickLog(cat, amt){
+  const e = commitEntry('save', cat, amt, 0, '', 'quick');
+  $('#tUndoTxt').textContent = `${inr(amt)} · ${cat} बचाया।`; $('#tUndo').dataset.id = e.id; $('#tUndoRow').hidden = false;
+  clearTimeout(undoT); undoT = setTimeout(()=>{ $('#tUndoRow').hidden = true; }, 8000);
+}
+$('#tUndo').addEventListener('click', async ()=>{
+  const id = $('#tUndo').dataset.id; $('#tUndoRow').hidden = true; if (!id) return;
+  CELEB = null; track('trk_quick_undo'); await removeEntry(id); renderTracker();
+});
+function remindShow(){
+  let done = false; try{ done = localStorage.getItem('mm_remind')==='1'; }catch(e){}
+  $('#tRemind').hidden = done || INAPP;
+  if (!done && !INAPP) planLink();   // fetched now, so the tap opens the calendar straight away
+}
+function setReminder(){
+  const link = planUrl || (location.origin + location.pathname);
+  const t = new Date(); t.setHours(21, 0, 0, 0); if (t.getTime() < Date.now() + 5*60000) t.setDate(t.getDate() + 1);   // 9 PM on their phone's clock
+  const end = new Date(t.getTime() + 10*60000), z = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const title = 'Mentell: आज की बचत लॉग करें', body = 'एक टैप में लॉग करें: ' + link;
+  if (DEVICE==='android'){
+    const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&details=' + encodeURIComponent(body) +
+      '&dates=' + z(t) + '/' + z(end) + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=30');
+    if (!window.open(g, '_blank')) location.href = g;
+  } else {
+    const ex = v => String(v).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mentell//Money tracker//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+      'UID:' + newToken() + '@mentell.co.in','DTSTAMP:' + z(new Date()),'DTSTART:' + z(t),'DURATION:PT10M','RRULE:FREQ=DAILY;COUNT=30',
+      'SUMMARY:' + ex(title),'DESCRIPTION:' + ex(body),'URL:' + link,
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + ex(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const u = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})), a = document.createElement('a');
+    a.href = u; a.download = 'mentell-daily-reminder.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 60000);
+  }
+  try{ localStorage.setItem('mm_remind','1'); }catch(e){}
+  $('#tRemind').hidden = true; $('#tRemindDone').hidden = false;
+  track('trk_reminder_set', {platform:DEVICE, link:planUrl ? 'personal' : 'page'});
+}
+$('#tRemindBtn').addEventListener('click', setReminder);
 function chipsFor(kind){
   if (kind==='save'){
     const c = habitsOn().map(h=>{ const v=S.habits[h.id]; const per = h.other ? (Math.round((+v.b||0)/30/10)*10 || AMT(50,2)) : Math.round((+v.b||0) * (h.id==='smoke' && !INDIA && !RG.k ? 1/20 : 1)); return ['Skipped ' + (h.other&&S.otherName?S.otherName:h.n), Math.max(per,AMT(10,1))]; });
@@ -2263,19 +2661,31 @@ async function addEntry(){
   const dayBtn = document.querySelector('[data-tday][aria-pressed="true"]');
   const dayOff = dayBtn ? +dayBtn.dataset.tday : 0;
   const qty = $('#tQtyRow').hidden ? 1 : Math.max(1, +$('#tQty').textContent||1);
-  const entry = {id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), date:istDay(dayOff), kind:entryKind, cat:(chip?chip.dataset.tcat:'Other') + (qty>1 ? ' ×'+qty : ''), amount:amt, note:$('#tNote').value.trim().slice(0,80)};
+  $('#tEntry').hidden = true;
+  commitEntry(entryKind, (chip?chip.dataset.tcat:'Other') + (qty>1 ? ' ×'+qty : ''), amt, dayOff, $('#tNote').value.trim().slice(0,80), 'form');
+}
+function commitEntry(kind, cat, amt, dayOff, note, how){
+  const entry = {id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), date:istDay(dayOff), kind, cat, amount:amt, note};
   const before = localStreak(), monthBefore = monthSaved();
+  const roadBefore = kind==='save' ? (roadState()||{}).gain : null;
   TD = TD || {logs:[]}; TD.logs = (TD.logs||[]).concat([entry]); trkSaveLocal();
   setQueue(queue().concat([{action:'log', entry}]));
-  $('#tEntry').hidden = true;
   renderTracker();
-  if (entryKind==='save'){
+  if (kind==='save'){
     CELEB = {text:nudge(amt), until:Date.now()+8000}; $('#tNudge').textContent = CELEB.text; celebrate(amt, localStreak() > before);
     showHealth(entry);
+    roadCelebrate(amt, roadBefore);
     if (monthSaved() >= SAVE_TARGET && monthBefore < SAVE_TARGET) track('trk_qualified');
   }
-  track('trk_log', {kind:entryKind, day: dayOff ? 'yesterday' : 'today', streak: localStreak()});
+  track('trk_log', {kind, day: dayOff ? 'yesterday' : 'today', streak: localStreak(), how});
   flush();
+  return entry;
+}
+async function removeEntry(id){
+  TD.logs = TD.logs.filter(l=>l.id!==id); trkSaveLocal();
+  const q = queue();
+  if (q.some(x=>x.entry && x.entry.id===id)) setQueue(q.filter(x=>x.entry.id!==id));
+  else { try{ const r = await api({action:'del', phone:TRK.phone, token:TRK.token, id}); if (r && r.ok) applyServer(r); }catch(err){} }
 }
 function celebrate(amt, newDay){
   const f = $('#tFire'), mo = M();
@@ -2288,16 +2698,14 @@ function celebrate(amt, newDay){
 }
 document.addEventListener('click', async e=>{
   const k = e.target.closest('[data-tkind]'); if (k){ openEntry(k.dataset.tkind); return; }
+  const qk = e.target.closest('[data-tquick]'); if (qk){ quickLog(qk.dataset.tquick, +qk.dataset.ta); return; }
   const c = e.target.closest('[data-tcat]'); if (c){ $$('[data-tcat]').forEach(x=>x.setAttribute('aria-pressed', String(x===c))); if (+c.dataset.ta) $('#tAmt').value = c.dataset.ta; setQtyFor(c); return; }
   const d = e.target.closest('[data-tday]'); if (d){ $$('[data-tday]').forEach(x=>x.setAttribute('aria-pressed', String(x===d))); return; }
   const del = e.target.closest('[data-tdel]');
   if (del){
     const id = del.dataset.tdel;
     if (del.dataset.confirm!=='1'){ del.dataset.confirm='1'; del.textContent='Delete?'; setTimeout(()=>{ if(del.isConnected){ del.dataset.confirm=''; del.textContent='×'; } }, 3000); return; }
-    TD.logs = TD.logs.filter(l=>l.id!==id); trkSaveLocal();
-    const q = queue();
-    if (q.some(x=>x.entry && x.entry.id===id)) setQueue(q.filter(x=>x.entry.id!==id));
-    else { try{ const r = await api({action:'del', phone:TRK.phone, token:TRK.token, id}); if (r && r.ok) applyServer(r); }catch(err){} }
+    await removeEntry(id);
     renderTracker(); track('trk_delete'); return;
   }
   const pay = e.target.closest('[data-tpay]'); if (pay){ $$('[data-tpay]').forEach(x=>x.setAttribute('aria-pressed', String(x===pay))); return; }
@@ -2329,7 +2737,18 @@ $('#tLogout').addEventListener('click', ()=>{
 });
 $('#tPdf').addEventListener('click', ()=>{ track('cta_click', {location:'tracker_pdf'}); go(SCREENS.indexOf('pdf')); });
 $('#tPlan').addEventListener('click', ()=>{ track('cta_click', {location:'tracker_plan'}); go(SCREENS.indexOf('dashboard')); });
-$('#tInstall').addEventListener('click', ()=>{ $('#tInstallSteps').hidden = !$('#tInstallSteps').hidden; track('trk_install_tip', {platform:DEVICE}); });
+let installEvt = null;   // [v28]
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt = e; });
+window.addEventListener('appinstalled', ()=>{ installEvt = null; track('pwa_installed'); });
+if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone){ $('#tInstall').hidden = true; track('pwa_open'); }
+$('#tInstall').addEventListener('click', async ()=>{
+  if (installEvt){
+    const ev = installEvt; installEvt = null; track('trk_install_prompt', {platform:DEVICE});
+    try{ ev.prompt(); const c = await ev.userChoice; track('trk_install_choice', {outcome:c && c.outcome}); }catch(e){}
+    return;
+  }
+  $('#tInstallSteps').hidden = !$('#tInstallSteps').hidden; track('trk_install_tip', {platform:DEVICE});
+});
 $('#loginLink').addEventListener('click', ()=>{ joinMode='login'; track('cta_click', {location:'welcome_login'}); go(SCREENS.indexOf('join')); });
 window.addEventListener('online', flush);
 document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && SCREENS[cur]==='tracker'){ renderTracker(); flush(); } });
@@ -2433,22 +2852,41 @@ $('#pwFailWa').addEventListener('click', ()=>track('mm_pay_failed_wa'));
 // (from the paywall the answers are kept on the server: resume link, and the personal link after paying)
 var iaClosed = false;   // var: iaUpdate() can run before this line (Instagram check at start-up)
 function iaDismissed(){ if (iaClosed) return true; try{ return sessionStorage.getItem('mm_ia_x') === '1'; }catch(e){ return false; } }
-function iaUpdate(){ const el = $('#inapp'); if (el) el.classList.toggle('on', INAPP && !iaDismissed() && cur < SCREENS.indexOf('paywall')); }
+function iaUpdate(){
+  const el = $('#inapp'); if (!el) return;
+  const PW = SCREENS.indexOf('paywall'), paidHere = INAPP && paidOk() && cur > PW;   // [v28] paid, still in Instagram
+  el.classList.toggle('on', INAPP && !iaDismissed() && (cur < PW || paidHere));
+  if (paidHere){
+    if (!planUrl) planLink();
+    $('#iaTxt').innerHTML = `<b>आपका प्लान सिर्फ़ ${esc(iaAppName())} में है।</b> <span class="small">बंद करते ही पेज खो जाएगा। ${esc(iaBrowserName())} में सेव करें।</span>`;
+    $('#inappBtn').textContent = 'प्लान सेव करें';
+  }
+}
 $('#iaStay').addEventListener('click', ()=>{ iaClosed = true; try{ sessionStorage.setItem('mm_ia_x','1'); }catch(e){} track('inapp_continue'); iaUpdate(); });
 
 /* ================= [v24] the personal link: nobody loses what they paid for ================= */
 const L24 = {"opening": "आपका प्लान खुल रहा है…", "badlink": "यह लिंक नहीं चला। अपने नंबर + ईमेल से प्लान खोलें।", "consent": "भुगतान के बाद आपके प्लान का लिंक और रोज़ के रिमाइंडर WhatsApp पर आएँगे।", "save_h": "यह लिंक सेव करें", "save_p": "किसी भी फ़ोन पर एक टैप में आपका प्लान खुलेगा।", "save_btn": "लिंक मेरे WhatsApp पर भेजें", "save_msg": "मेरे Mentell प्लान का लिंक (संभालकर रखें):", "send": "भुगतान कर चुके हैं? लिंक WhatsApp पर भेजें", "sent": "अगर आपने भुगतान किया है तो एक मिनट में लिंक आएगा। WhatsApp और ईमेल देखें।", "nochan": "अभी के लिए नंबर + ईमेल से खोलें, या Noor को WhatsApp करें।", "many": "बहुत बार कोशिश हो गई। एक घंटे बाद कोशिश करें।", "bad_phone": "सही WhatsApp नंबर डालें।", "left": "${r.left} कोशिश बाकी।"};
 function waDigits(p){ return String(p||'').replace(/\D/g,''); }
 // after paying: their own link, one tap to keep it in their own WhatsApp ("message yourself")
+function waSelf(url){ const to = waDigits(LEAD.phone); return (to ? 'https://wa.me/' + to : 'https://wa.me/') + '?text=' + encodeURIComponent(L24.save_msg + '\n' + url); }
 async function showSaveLink(){
-  const box = $('#pwSave'); if (!box || PAY_MOCK || !S.paid || !S.paid.o) return;
-  try{
-    const tok = await rpcAnon('my_access_link', {p_order:S.paid.o}); if (!tok) return;
-    const url = location.origin + location.pathname + '?a=' + tok, to = waDigits(LEAD.phone);
-    $('#pwSaveWa').href = (to ? 'https://wa.me/' + to : 'https://wa.me/') + '?text=' + encodeURIComponent(L24.save_msg + '\n' + url);
-    box.hidden = false; track('link_offer');
-  }catch(e){}
+  const box = $('#pwSave'); if (!box || !S.paid || !S.paid.o) return;
+  const url = await planLink(); if (!url) return;
+  if (INAPP){   // [v28] paid inside Instagram: the plan has to leave Instagram before Instagram is closed
+    putLinkInAddress(url);
+    box.hidden = true; $('#pwKeep').hidden = false;
+    $('#pwKeepGo').textContent = DEVICE==='android' ? 'मेरा प्लान Chrome में खोलें' : `मेरा प्लान ${iaBrowserName()} में खोलें`;
+    $('#pwKeepWa').href = waSelf(url);
+    $('#pwGo').classList.add('ghost'); $('#pwGo').textContent = 'यहीं प्लान देखें';
+    track('link_offer', {inapp:true});
+    if (S.iaPaidSheet !== S.paid.o){ S.iaPaidSheet = S.paid.o; save(); iaSheetOpen('paid'); }   // once per payment
+    return;
+  }
+  $('#pwSaveWa').href = waSelf(url);
+  box.hidden = false; track('link_offer');
 }
+$('#pwKeepGo').addEventListener('click', ()=>keepOut('paid_screen'));
+$('#pwKeepWa').addEventListener('click', ()=>track('link_saved', {inapp:true}));
 $('#pwSaveWa') && $('#pwSaveWa').addEventListener('click', ()=>track('link_saved'));
 // "Send my link": only the number is needed; the server answers the same whether or not the number has paid
 async function sendMyLink(id, out){
@@ -2462,34 +2900,131 @@ async function sendMyLink(id, out){
 $('#rsSend') && $('#rsSend').addEventListener('click', ()=>sendMyLink('#rsPhone', $('#rsSendMsg')));
 $('#jSend') && $('#jSend').addEventListener('click', ()=>sendMyLink('#jPhone', $('#joinErr')));
 // opened from the personal link (?a=<token>, saved by mentell-config.js)
-async function openPersonalLink(tok){
+async function openPersonalLink(tok, quiet){   // [v28] → true when it opened their plan or tracker
   const c = document.createElement('div'); c.textContent = L24.opening;
   c.style.cssText = 'position:fixed;inset:0;background:#fff;color:#000;z-index:9999;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;padding:24px;text-align:center';
   document.body.appendChild(c);
   try{
     let r = null;
     try{ const x = await fetch(`${SB_URL}/functions/v1/account`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({action:'link', token:tok})}); r = await x.json().catch(()=>null); }catch(e){}
-    if (!r || !r.ok){ track('link_open', {result:(r && r.err) || 'error'}); openRestore('badlink'); $('#rsErr').textContent = L24.badlink; return; }
+    if (!r || !r.ok){ track('link_open', {result:(r && r.err) || 'error'}); if (quiet) return false; openRestore('badlink'); $('#rsErr').textContent = L24.badlink; return false; }
     const ph = /^\+91[6-9]\d{9}$/.test(String(r.phone)) ? String(r.phone).slice(1) : String(r.phone||'');
     if (r.plan && r.plan.v === 15 && !S.salary){ const keep = {paid:S.paid, pendingPay:S.pendingPay}; S = Object.assign(loadState(r.plan), keep); }
     LEAD = {name:r.name || LEAD.name || '', phone:ph};
     try{ localStorage.setItem(LEAD_KEY, JSON.stringify(LEAD)); sessionStorage.setItem(GATE_KEY,'1'); }catch(e){}
-    S.paid = r.active && r.order ? {o:r.order.id, u:r.order.access_until || null, f:!!r.order.forever} : null;
+    S.paid = r.order ? {o:r.order.id, u:r.order.access_until || null, f:!!r.order.forever} : null;   // [v30] an ended order stays, so the page says 'ended'
     S.pendingPay = null; save();
     track('link_open', {result:r.active ? 'ok' : 'expired', login:!!r.session});
     $('#rsLink').hidden = true; $('#resume').hidden = true;
-    if (!r.active){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
+    if (!r.active){ go(SCREENS.indexOf('paywall'), {replace:true}); return true; }
     if (r.session){
       const digits = ph.replace(/^\+/, '');
       if (TRK && TRK.phone !== digits){ TD = null; try{ localStorage.removeItem(TRK_Q); }catch(e){} }
       TRK = {phone:digits, name:r.name}; keepSession(r.session);
       const st = await api({action:'me'});
       applyServer(st && st.ok ? st : {ok:true, name:r.name, logs:[]});
-      go(SCREENS.indexOf('tracker'), {replace:true}); flush(); return;
+      go(SCREENS.indexOf('tracker'), {replace:true}); flush(); return true;
     }
-    if (S.salary) go(SCREENS.indexOf('dashboard'), {replace:true});
+    if (S.salary){ go(SCREENS.indexOf('dashboard'), {replace:true}); return true; }
+    return false;
   } finally { c.remove(); }
 }
+
+/* ---------- [v30, 30 Nov 2026] paid → tracker in one tap (no password), plan-ended message, sales proof ----------
+   After paying, the tracker account is made from the payment's WhatsApp number with a random password nobody has to
+   remember: on another phone the personal link (?a=) signs them in. If they already have an account, the same link
+   signs them in here. The 30-day plan ending shows as "your plan ended, renew", never as a plain paywall. */
+const V30 = {lang:'hi', ended:d => `<b>आपका 30 दिन का प्लान ${d} को खत्म हो गया।</b> आपके नंबर, प्लान और ट्रैकर सब सुरक्षित हैं। रिन्यू करें, वही प्लान 30 दिन और चलेगा।`, renew:p => `${p} में रिन्यू करें · 30 दिन`, opening:'आपका ट्रैकर खुल रहा है…', week:n => `सिर्फ़ इस हफ़्ते ${n} लोग।`, cat:{save:'झटपट', spend:'झटपट'},
+  undo:(k, a) => k === 'save' ? `${a} बचत दर्ज हुई।` : `${a} खर्च दर्ज हुआ।`, restEnded:d => `पेमेंट मिल गया। आपके 30 दिन ${d} को खत्म हो गए। नीचे रिन्यू करें, आपका प्लान वैसा ही रहेगा।`, restOther:'इस नंबर पर पेमेंट मिला, लेकिन वह अभी सक्रिय नहीं है।'};
+function planEnded(){ const p = S.paid; return !!(p && p.o && !p.f && p.u && Date.parse(p.u) <= Date.now()); }
+function endedOn(){ try{ return new Date(S.paid.u).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return ''; } }
+let endedSeen = false;
+function endedBanner(){
+  const b = $('#pwEnded'); if (!b) return;
+  const on = !!(PAYWALL && planEnded() && !paidOk());
+  b.hidden = !on; if (!on) return;
+  b.innerHTML = V30.ended(esc(endedOn()));
+  const p = $('#pwPay'); if (p && !p.disabled) p.textContent = V30.renew(PRICE().label);
+  if (!endedSeen){ endedSeen = true; track('plan_ended_seen', {has_tracker: hasSession()}); }
+}
+async function restoreTry(ph, em){
+  let r = await rpcAnon('restore_access', {p_phone:ph, p_email:em});
+  const low = em.toLowerCase();
+  if (!(r && r.found) && low !== em) r = await rpcAnon('restore_access', {p_phone:ph, p_email:low});   // capital letters on the Razorpay page
+  return r;
+}
+function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') : ''; }
+function renderProof(){
+  const h = proofLine();
+  $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span>' + h + '</span>' : ''; el.hidden = !h; });
+  if (!h || PAY_MOCK) return;
+  rpcAnon('recent_buyers', {}).then(n => { n = +n || 0; if (n < 5) return;
+    $$('[data-proof] span').forEach(s => s.insertAdjacentHTML('beforeend', '<small>' + esc(V30.week(n)) + '</small>')); }).catch(()=>{});
+}
+function randPw(){
+  const a = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(a);
+  return Array.from(a, b => 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 56]).join('');
+}
+let autoBusy = null;
+function autoMember(){
+  if (hasSession()) return Promise.resolve(true);
+  if (!TRACKER_URL || !paidOk()) return Promise.resolve(false);
+  if (autoBusy) return autoBusy;
+  autoBusy = (async () => {
+    try{
+      // 1. they already have an account (paid before, renewing, new phone): the personal link signs them in
+      let tok = ''; try{ tok = String(await rpcAnon('my_access_link', {p_order:S.paid.o}) || ''); }catch(e){}
+      if (/^[0-9a-f-]{36}$/i.test(tok)){
+        let r = null; try{ r = (await sbFetch('/functions/v1/account', {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({action:'link', token:tok})})).json; }catch(e){}
+        if (r && r.ok && r.session){
+          const digits = String(r.phone || '').replace(/\D/g, '');
+          if (TRK && TRK.phone !== digits){ TD = null; try{ localStorage.removeItem(TRK_Q); }catch(e){} }
+          TRK = {phone:digits, name:r.name}; keepSession(r.session);
+          const st = await api({action:'me'});
+          applyServer(st && st.ok ? st : {ok:true, name:r.name, logs:[]});
+          track('trk_auto', {via:'link', result:'ok'}); return true;
+        }
+      }
+      // 2. first time: make the account with the number they paid with. No password to remember.
+      let ph = String(LEAD.phone || '').replace(/\D/g, '');
+      if (ph.length === 12 && ph.startsWith('91')) ph = ph.slice(2);
+      if (ph.length < 8){ track('trk_auto', {via:'signup', result:'no_phone'}); return false; }
+      const name = String(LEAD.name || '').trim().slice(0, 40) || 'Friend';
+      const r = await api({action:'signup', phone:ph, name, password:randPw(), leadId:LEAD_ID, plan: S.salary ? planSnapshot() : null});
+      if (!r || !r.ok){ track('trk_auto', {via:'signup', result:(r && r.err) || 'error'}); return false; }
+      TRK = {phone:(ph.length === 10 ? '91' + ph : ph), token:r.token, refresh:r.refresh, exp:r.exp, name:r.name}; trkSaveLocal();
+      if (r.recoveryCode){ try{ localStorage.setItem('mentell_trk_rc', String(r.recoveryCode)); }catch(e){} }
+      applyServer(r);
+      track('trk_auto', {via:'signup', result:'ok'});
+      sendRow({event:'tracker_signup', name:r.name || name, phone:LEAD.phone, item:'Tracker made automatically after payment'});
+      return true;
+    }catch(e){ track('trk_auto', {result:'error'}); return false; }
+    finally{ autoBusy = null; }
+  })();
+  return autoBusy;
+}
+async function toTracker(from){
+  const b = $('#pwGo'), was = b ? b.textContent : '';
+  if (b){ b.disabled = true; b.textContent = V30.opening; }
+  const ok = await autoMember();
+  if (b){ b.disabled = false; b.textContent = was; }
+  if (!ok) return false;
+  track('trk_auto_open', {from});
+  go(SCREENS.indexOf('tracker')); flush(); return true;
+}
+/* one line: type the amount, tap Saved or Spent. That's the whole log. */
+let fastT = null;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fast]'); if (!b || !hasSession()) return;
+  const inp = $('#tFastAmt'), amt = Math.round(+String(inp.value).replace(/[^\d.]/g, '') || 0);
+  if (!(amt > 0) || amt > 10000000){ inp.classList.add('bad'); inp.focus(); setTimeout(()=>inp.classList.remove('bad'), 900); return; }
+  const kind = b.dataset.fast; inp.value = ''; inp.blur();
+  const ent = commitEntry(kind, V30.cat[kind], amt, 0, '', 'fast');
+  $('#tUndoTxt').textContent = V30.undo(kind, inr(amt)); $('#tUndo').dataset.id = ent.id; $('#tUndoRow').hidden = false;
+  clearTimeout(fastT); fastT = setTimeout(()=>{ $('#tUndoRow').hidden = true; }, 8000);
+});
+$('#tFastAmt').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); document.querySelector('[data-fast="save"]').click(); } });
+$('#tPlanTop') && $('#tPlanTop').addEventListener('click', () => { track('cta_click', {location:'tracker_plan_top'}); go(SCREENS.indexOf(!FREE_TIER && !S.sawStand ? 'stand' : 'dashboard')); });
 
 /* boot */
 (function boot(){
@@ -2536,10 +3071,20 @@ async function openPersonalLink(tok){
   { const ws = $('#wStart'); if (ws) ws.addEventListener('click', ()=>{ track('cta_click', {location:'welcome_inline'}); $('#next').click(); }); }   // [v28] Start right under the headline
   if (!FREE_TIER){ const wf = $('#wFree'); if (wf) wf.remove(); }   // [v27] no 'Free.' promise while the free tier is off
   go(0, {replace:true});
+  // [v28] Instagram / Facebook browser: the sheet once per visit, on the first screen
+  if (INAPP && IA_SHEET && !paidOk() && !hasSession() && !acc && !gift && !rt){
+    let shown = false; try{ shown = sessionStorage.getItem('mm_ia_sheet')==='1'; sessionStorage.setItem('mm_ia_sheet','1'); }catch(e){}
+    if (!shown) setTimeout(()=>{ if (SCREENS[cur]==='welcome' && !document.querySelector('.modal.on')) iaSheetOpen('land'); }, 700);
+  }
   // [v16.2] back from the Payment Page: straight to the paywall, which keeps checking that order
   if (PAGE_URL && S.pendingPay && !paidOk() && Date.now() - S.pendingPay.t < 864e5 && !hasSession()){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
   // [v16.3] the Payment Page sent them back to a browser that didn't start the payment (Instagram → Chrome): ask number + email
   if (PAGE_URL && target==='paywall' && !paidOk() && !hasSession()) openRestore('return');
+  renderProof();   // [v30]
+  // [v30] the 30 days are over (and no tracker account): straight to 'your plan ended, renew'
+  if (PAYWALL && planEnded() && !hasSession() && ti < 0){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
+  // [v30] paid on this phone but no tracker yet: make it quietly, then open on it
+  if (TRACKER_URL && paidOk() && !hasSession() && !acc) autoMember().then(ok => { if (ok && SCREENS[cur] === 'welcome') go(SCREENS.indexOf('tracker'), {replace:true}); });
   // Tracker members open straight on their tracker
   if (TRACKER_URL && hasSession() && (ti<0 || target==='tracker')){ go(SCREENS.indexOf('tracker'), {replace:true}); flush(); return; }
   if (canResume){
