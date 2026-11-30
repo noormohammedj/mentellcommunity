@@ -23,7 +23,7 @@
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
 <script src="/friends/friends.js?v=3" defer></script>
-<script src="/financial/intro.js?v=3" data-lang="ta" defer></script>
+<script src="/financial/intro.js?v=4" data-lang="ta" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=2" data-lang="ta" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
@@ -279,6 +279,21 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--ink)
 @keyframes rPot{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}65%{transform:rotate(6deg)}}
 #rPot{transform-box:fill-box;transform-origin:50% 100%}
 @media (prefers-reduced-motion:reduce){#rAuto{transition:none}#rCoin.drop,#rPot.wob{animation:none}}
+/* [v30] one-line logging, plan-ended note, sales proof */
+.t-fast{border:2px solid var(--ink);padding:10px;margin:0 0 14px}
+.t-fast-h{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.t-fast-r{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;border-bottom:2px solid var(--ink);margin-bottom:10px}
+.t-fast-r span{font-size:26px;font-weight:800}
+.t-fast-r input{font:inherit;font-size:30px;font-weight:800;font-stretch:80%;border:0;background:transparent;color:var(--ink);width:100%;min-width:0;padding:4px 0;outline:none}
+.t-fast-r input.bad{background:var(--surface)}
+.t-fast-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t-fast-b .btn{margin:0;width:100%}
+.t-plantop{display:block;margin-top:8px;font-weight:700}
+.pw-ended{border:2px solid var(--ink);background:var(--surface);padding:12px 14px;margin:0 0 18px;font-size:15px;line-height:1.4}
+.proof{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;margin:0 0 18px}
+.proof i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--save);margin-top:6px;box-shadow:0 0 0 4px rgba(46,125,50,.18)}
+.proof small{display:block;color:var(--muted);font-size:13px}
+[data-s="paywall"] .proof{margin:14px 0 0}
 .t-sec h3{font-size:20px;font-weight:800;font-stretch:75%;margin-bottom:6px}
 footer{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 30px;font-size:13px;color:var(--muted)}
 footer a{color:var(--muted)}
@@ -415,6 +430,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <h1 id="hWelcome" data-anim>EMI pressure&#8209;a?</h1>
   <p class="lede" data-anim>3 nimisham. Unga full picture, unga EMI-free date. <b id="wFree">Free.</b></p>
   <button type="button" class="btn" id="wStart" data-anim style="width:100%;margin:4px 0 18px">Start pannunga &rarr;</button>
+  <p class="proof" id="wProof" data-proof hidden data-anim></p>
   <ol class="steps" data-anim style="margin:0 0 22px"><li>EMI vs salary: neenga enga irukkeenga</li><li>Edhai cut panna, evlo save aagum</li><li>Unga EMI-free date + PDF plan</li></ol>
   <div id="resume" hidden class="callout" data-anim><b>Neenga paadhi-la vittu ponga.</b><br><button type="button" class="link" id="startFresh">Start fresh</button></div>
   <button type="button" class="link" id="loginLink" hidden data-anim>Already tracking? Login</button>
@@ -478,6 +494,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 
 <!-- 7b ₹99 paywall [v16] -->
 <section class="scr" data-s="paywall" aria-labelledby="hPay">
+  <div class="pw-ended" id="pwEnded" role="status" hidden></div>
   <p class="small pw-eyebrow" id="pwEyebrow">Unga EMI-free date</p>
   <h2 id="hPay">Ippo irukura maari pona, EMI mudiya romba naal aagum.</h2>
   <div class="pw-dates" id="pwDates">
@@ -504,6 +521,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <button type="button" class="btn" id="pwPay"><span class="p99">₹99</span> pay panni en EMI-free date paarunga</button>
     <p class="err" id="pwErr"></p>
     <div class="pw-trust"><span id="pwMethods">UPI · Card · Netbanking</span><span>Razorpay secure</span></div>
+    <p class="proof" data-proof hidden></p>
     <p class="small pw-num" id="pwNum" hidden></p>
     <p class="pw-proof" id="pwProof" hidden></p>
     <p class="small" id="pwConsent" hidden>Payment aanadhum unga plan link-um daily reminders-um WhatsApp-la varum.</p>
@@ -645,9 +663,11 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <div class="t-head"><span class="t-fire" id="tFire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.6 4.5 10.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.6c0-2 .9-3.4 2-4.5.2 1.6 1 2.6 2.1 3.1C11.2 8.5 11 5.3 12 2z" fill="currentColor"/><path d="M12 22c4 0 7-2.9 7-7 0-2.5-1.1-4.6-2.6-6.2.1 3.6-2 6.2-4.4 6.2-1.5 0-2.6-.8-3.1-2.2C7.6 14 7 15.2 7 16.5 7 19.6 9.2 22 12 22z" fill="currentColor" opacity=".55"/></svg></span>
     <div><div class="big" id="tStreak">0</div><span class="small" id="tStreakL">days on fire</span></div></div>
   <p class="t-nudge" id="tNudge" aria-live="polite"></p>
+  <div class="t-fast" id="tFast"><p class="t-fast-h">Inniku: amount podunga, oru tap</p><div class="t-fast-r"><span id="tFastCur">₹</span><input id="tFastAmt" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="Evlo?" aria-label="Evlo?"></div><div class="t-fast-b"><button type="button" class="btn green" data-fast="save">Save panninen</button><button type="button" class="btn" data-fast="spend">Selavu</button></div></div>
   <div class="t-road" id="tRoad" hidden>
     <div class="t-road-top"><div><span class="small">Unga EMI-free date</span><b id="rDate">—</b></div><div class="t-road-gain"><b id="rGain">0</b><span class="small" id="rGainL">naal closer</span></div></div>
     <p class="t-road-delta" id="rDelta" aria-live="polite"></p>
+    <button type="button" class="link t-plantop" id="tPlanTop">Full plan paarunga &rarr;</button>
     <div data-friend-cage id="rCage"></div>
     <p class="small t-cagel" id="rCageL" aria-live="polite"></p>
     <svg viewBox="0 0 400 200" role="img" aria-labelledby="rAlt"><title id="rAlt">Unga auto, EMI-free date veedu-kku pogum road-la. Ovvoru save-um auto-va munnadi thallum.</title>
@@ -758,6 +778,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <p class="small">Razorpay page-la potta <b>same WhatsApp number + email</b> podunga (payment receipt email-la irukum). Endha browser-la irundhaalum open aagum.</p>
     <input class="pw-in" id="rsPhone" inputmode="numeric" autocomplete="tel" placeholder="10-digit WhatsApp number" maxlength="14">
     <input class="pw-in" id="rsEmail" type="email" inputmode="email" autocomplete="email" placeholder="Email (Razorpay-la pottadhu)" maxlength="80">
+    <p class="small" style="margin-top:4px">Razorpay page-la potta email (small letters-la irundhaalum paravaala).</p>
     <button type="button" class="btn" id="rsGo">Plan open pannunga</button>
     <p class="err" id="rsErr"></p>
     <button type="button" class="link" id="rsSend">Payment panniteengala? Link-a WhatsApp-la anuppunga</button>
@@ -1127,7 +1148,7 @@ function leadDone(){ let g=false; try{ g = sessionStorage.getItem(GATE_KEY)==='1
 function uid(){ return 'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 let LEAD_ID = '';
 try{ LEAD_ID = localStorage.getItem('mentell_lead_id') || ''; if (!LEAD_ID){ LEAD_ID = uid(); localStorage.setItem('mentell_lead_id', LEAD_ID); } }catch(e){ LEAD_ID = uid(); }
-function track(name, params){ try{ if (typeof window.gtag==='function') window.gtag('event', name, Object.assign({page:'financial', flow:'v16'}, params||{})); }catch(e){} }
+function track(name, params){ try{ if (typeof window.gtag==='function') window.gtag('event', name, Object.assign({page:'financial', flow:'v16', lang:'ta'}, params||{})); }catch(e){} }
 function utm(){ const o={}; try{ const q=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_campaign'].forEach(k=>{ const v=q.get(k)||sessionStorage.getItem('mm_'+k); if(v){ o[k]=v.slice(0,60); try{ sessionStorage.setItem('mm_'+k,o[k]); }catch(e){} } }); }catch(e){} return o; }
 const UTM = utm();
 const DEVICE = /iPhone|iPad/i.test(navigator.userAgent) ? 'ios' : /Android/i.test(navigator.userAgent) ? 'android' : 'desktop';
@@ -1135,7 +1156,7 @@ function sendRow(data){
   try{
     if (!/^https:\/\//.test(SHEET_URL) || SHEET_URL.indexOf('PASTE')>=0) return;
     fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify(Object.assign({leadId:LEAD_ID, source:SOURCE, page:'financial', device:DEVICE, referrer:(document.referrer||'').slice(0,100), timestamp:new Date().toISOString()}, UTM, data))});
+      body:JSON.stringify(Object.assign({leadId:LEAD_ID, source:SOURCE, page:'financial', lang:'ta', device:DEVICE, referrer:(document.referrer||'').slice(0,100), timestamp:new Date().toISOString()}, UTM, data))});
   }catch(e){}
 }
 function band(n, cuts){ for (const c of cuts){ if (n < c[0]) return c[1]; } return cuts[cuts.length-1][1]; }
@@ -1262,6 +1283,7 @@ function go(i, opts){
   RENDER[name] && RENDER[name]();
   scr.classList.add('on');
   cur = i; if (i > S.at) S.at = i; if (name==='stand') S.sawStand = true; save();
+  if (name==='paywall') endedBanner();   // [v30]
   const real = SCREENS.filter(n=>n!=='welcome').length;
   $('#count').textContent = i===0 ? '' : `${i} / ${real}`;
   $('#prog').style.width = (i/(SCREENS.length-1)*100)+'%';
@@ -1460,6 +1482,7 @@ function setPrice(o){
   $('#pwWas').hidden = $('#pwOffer').hidden = !o.offer_percent;
   $('#pwPer').textContent = T25.per(o.period_days);
   $('#pwPay').textContent = T25.pay(rupees(o.amount, o.currency));
+  endedBanner();   // [v30]
 }
 async function payApi(fn, body){
   if (PAY_MOCK) return payMock(fn);
@@ -1539,6 +1562,7 @@ function openPayPage(){
 function markPaid(st){
   S.paid = {o:PAY.order_id, u:st.access_until||null, f:!!st.forever}; S.pendingPay = null; save();
   showPay('paid');
+  autoMember();   // [v30] their tracker is ready by the time they tap
   track('purchase', {currency:PAY.cur||'INR', value:PAY.amount/100, transaction_id:PAY.order_id, items:[{item_id:PAY.cur==='USD'?'money_plan_usd':'money_plan_99', item_name:'Mentell Money Plan', price:PAY.amount/100, quantity:1}]});
   sendRow({event:'paid', name:LEAD.name, phone:LEAD.phone, paid:1, item:`${money(PAY.amount, PAY.cur||'INR')} money plan paid (order ${PAY.order_id})`});
 }
@@ -1688,7 +1712,8 @@ async function restorePaid(){
   btn.disabled = true; btn.textContent = 'Checking…';
   try{
     const r = PAY_MOCK ? (em.toLowerCase() === 'paid@test.com' ? {found:true, status:'paid', order_id:'00000000-0000-4000-8000-000000000099', access_until:new Date(Date.now()+20*864e5).toISOString()} : {found:false})
-                       : await rpcAnon('restore_access', {p_phone:ph, p_email:em});
+                       : await restoreTry(ph, em);
+    if (r && r.found && r.status && r.status !== 'paid'){ track('restore_access', {ok:false, status:String(r.status).slice(0,20)}); err.innerHTML = V30.restOther + ' ' + waHelp(); return; }   // [v30]
     if (!(r && r.found && r.status === 'paid')){
       track('restore_access', {ok:false});
       err.innerHTML = `Indha number + email-oda ${PRICE().label} payment kidaikkala. Ippo dhaan pay pannirundhaa 1 nimisham kazhichu thirumba try pannunga. Illana payment screenshot-oda ${waHelp()}.`;
@@ -1705,6 +1730,7 @@ async function restorePaid(){
       let tok = null; try{ tok = await rpcAnon('my_access_link', {p_order:r.order_id}); }catch(e){}
       if (tok && /^[0-9a-f-]{36}$/i.test(String(tok)) && await openPersonalLink(String(tok), true)){ track('restore_plan', {from:'server'}); return; }
     }
+    if (planEnded()){ track('restore_access', {ok:true, ended:true}); go(PW, {replace:true}); $('#pwEnded').innerHTML = esc(V30.restEnded(endedOn())); $('#pwEnded').hidden = false; return; }   // [v30] paid, but the 30 days are over
     if (S.at >= PW){ go(PW, {replace:true}); return; }      // their answers are on this phone: the paywall shows Unlocked
     const u = r.forever ? '' : new Date(r.access_until).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
     $('#rsOkTxt').textContent = (u ? `Unga ${PRICE().label} plan ${u} varaikkum. ` : `Unga ${PRICE().label} plan ready. `) + 'Indha browser-la unga numbers illa: Start tap panni podunga (3 nimisham), plan full-a open aagum.';
@@ -1725,7 +1751,7 @@ $('#rsEmail').addEventListener('keydown', e=>{ if (e.key==='Enter') restorePaid(
 $('#rsClose').addEventListener('click', ()=>$('#rsModal').classList.remove('on'));
 $('#pwInappBtn').addEventListener('click', ()=>openOutside('paywall'));
 $('#pwPay').addEventListener('click', pay);
-$('#pwGo').addEventListener('click', ()=>{ track('paywall_continue'); go(!FREE_TIER && !S.sawStand ? SCREENS.indexOf('stand') : cur+1); });   // [v26] paid with the free tier off: show the skipped results first
+$('#pwGo').addEventListener('click', async ()=>{ track('paywall_continue'); if (await toTracker('paywall')) return; go(!FREE_TIER && !S.sawStand ? SCREENS.indexOf('stand') : cur+1); });   // [v26] paid with the free tier off: show the skipped results first
 
 /* ---------- 9 habits ---------- */
 function renderHabits(){
@@ -2883,7 +2909,7 @@ async function openPersonalLink(tok, quiet){   // [v28] → true when it opened 
     if (r.plan && r.plan.v === 15 && !S.salary){ const keep = {paid:S.paid, pendingPay:S.pendingPay}; S = Object.assign(loadState(r.plan), keep); }
     LEAD = {name:r.name || LEAD.name || '', phone:ph};
     try{ localStorage.setItem(LEAD_KEY, JSON.stringify(LEAD)); sessionStorage.setItem(GATE_KEY,'1'); }catch(e){}
-    S.paid = r.active && r.order ? {o:r.order.id, u:r.order.access_until || null, f:!!r.order.forever} : null;
+    S.paid = r.order ? {o:r.order.id, u:r.order.access_until || null, f:!!r.order.forever} : null;   // [v30] an ended order stays, so the page says 'ended'
     S.pendingPay = null; save();
     track('link_open', {result:r.active ? 'ok' : 'expired', login:!!r.session});
     $('#rsLink').hidden = true; $('#resume').hidden = true;
@@ -2900,6 +2926,102 @@ async function openPersonalLink(tok, quiet){   // [v28] → true when it opened 
     return false;
   } finally { c.remove(); }
 }
+
+/* ---------- [v30, 30 Nov 2026] paid → tracker in one tap (no password), plan-ended message, sales proof ----------
+   After paying, the tracker account is made from the payment's WhatsApp number with a random password nobody has to
+   remember: on another phone the personal link (?a=) signs them in. If they already have an account, the same link
+   signs them in here. The 30-day plan ending shows as "your plan ended, renew", never as a plain paywall. */
+const V30 = {lang:'ta', ended:d => `<b>Unga 30 naal plan ${d} anniku mudinjiduchu.</b> Unga numbers, plan, tracker ellam safe-a irukku. Renew panna, adhe plan innum 30 naal.`, renew:p => `${p} renew pannunga · 30 naal`, opening:'Unga tracker open aagudhu…', week:n => `Indha vaaram mattum ${n} per.`, cat:{save:'Quick save', spend:'Quick selavu'},
+  undo:(k, a) => k === 'save' ? `${a} save log aachu.` : `${a} selavu log aachu.`, restEnded:d => `Payment kidaichiduchu. Aana unga 30 naal ${d} anniku mudinjiduchu. Keezha renew pannunga, unga plan apdiye irukkum.`, restOther:'Indha number-ku payment irukku, aana adhu ippo active illa.'};
+function planEnded(){ const p = S.paid; return !!(p && p.o && !p.f && p.u && Date.parse(p.u) <= Date.now()); }
+function endedOn(){ try{ return new Date(S.paid.u).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return ''; } }
+let endedSeen = false;
+function endedBanner(){
+  const b = $('#pwEnded'); if (!b) return;
+  const on = !!(PAYWALL && planEnded() && !paidOk());
+  b.hidden = !on; if (!on) return;
+  b.innerHTML = V30.ended(esc(endedOn()));
+  const p = $('#pwPay'); if (p && !p.disabled) p.textContent = V30.renew(PRICE().label);
+  if (!endedSeen){ endedSeen = true; track('plan_ended_seen', {has_tracker: hasSession()}); }
+}
+async function restoreTry(ph, em){
+  let r = await rpcAnon('restore_access', {p_phone:ph, p_email:em});
+  const low = em.toLowerCase();
+  if (!(r && r.found) && low !== em) r = await rpcAnon('restore_access', {p_phone:ph, p_email:low});   // capital letters on the Razorpay page
+  return r;
+}
+function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') : ''; }
+function renderProof(){
+  const h = proofLine();
+  $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span>' + h + '</span>' : ''; el.hidden = !h; });
+  if (!h || PAY_MOCK) return;
+  rpcAnon('recent_buyers', {}).then(n => { n = +n || 0; if (n < 5) return;
+    $$('[data-proof] span').forEach(s => s.insertAdjacentHTML('beforeend', '<small>' + esc(V30.week(n)) + '</small>')); }).catch(()=>{});
+}
+function randPw(){
+  const a = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(a);
+  return Array.from(a, b => 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 56]).join('');
+}
+let autoBusy = null;
+function autoMember(){
+  if (hasSession()) return Promise.resolve(true);
+  if (!TRACKER_URL || !paidOk()) return Promise.resolve(false);
+  if (autoBusy) return autoBusy;
+  autoBusy = (async () => {
+    try{
+      // 1. they already have an account (paid before, renewing, new phone): the personal link signs them in
+      let tok = ''; try{ tok = String(await rpcAnon('my_access_link', {p_order:S.paid.o}) || ''); }catch(e){}
+      if (/^[0-9a-f-]{36}$/i.test(tok)){
+        let r = null; try{ r = (await sbFetch('/functions/v1/account', {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({action:'link', token:tok})})).json; }catch(e){}
+        if (r && r.ok && r.session){
+          const digits = String(r.phone || '').replace(/\D/g, '');
+          if (TRK && TRK.phone !== digits){ TD = null; try{ localStorage.removeItem(TRK_Q); }catch(e){} }
+          TRK = {phone:digits, name:r.name}; keepSession(r.session);
+          const st = await api({action:'me'});
+          applyServer(st && st.ok ? st : {ok:true, name:r.name, logs:[]});
+          track('trk_auto', {via:'link', result:'ok'}); return true;
+        }
+      }
+      // 2. first time: make the account with the number they paid with. No password to remember.
+      let ph = String(LEAD.phone || '').replace(/\D/g, '');
+      if (ph.length === 12 && ph.startsWith('91')) ph = ph.slice(2);
+      if (ph.length < 8){ track('trk_auto', {via:'signup', result:'no_phone'}); return false; }
+      const name = String(LEAD.name || '').trim().slice(0, 40) || 'Friend';
+      const r = await api({action:'signup', phone:ph, name, password:randPw(), leadId:LEAD_ID, plan: S.salary ? planSnapshot() : null});
+      if (!r || !r.ok){ track('trk_auto', {via:'signup', result:(r && r.err) || 'error'}); return false; }
+      TRK = {phone:(ph.length === 10 ? '91' + ph : ph), token:r.token, refresh:r.refresh, exp:r.exp, name:r.name}; trkSaveLocal();
+      if (r.recoveryCode){ try{ localStorage.setItem('mentell_trk_rc', String(r.recoveryCode)); }catch(e){} }
+      applyServer(r);
+      track('trk_auto', {via:'signup', result:'ok'});
+      sendRow({event:'tracker_signup', name:r.name || name, phone:LEAD.phone, item:'Tracker made automatically after payment'});
+      return true;
+    }catch(e){ track('trk_auto', {result:'error'}); return false; }
+    finally{ autoBusy = null; }
+  })();
+  return autoBusy;
+}
+async function toTracker(from){
+  const b = $('#pwGo'), was = b ? b.textContent : '';
+  if (b){ b.disabled = true; b.textContent = V30.opening; }
+  const ok = await autoMember();
+  if (b){ b.disabled = false; b.textContent = was; }
+  if (!ok) return false;
+  track('trk_auto_open', {from});
+  go(SCREENS.indexOf('tracker')); flush(); return true;
+}
+/* one line: type the amount, tap Saved or Spent. That's the whole log. */
+let fastT = null;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fast]'); if (!b || !hasSession()) return;
+  const inp = $('#tFastAmt'), amt = Math.round(+String(inp.value).replace(/[^\d.]/g, '') || 0);
+  if (!(amt > 0) || amt > 10000000){ inp.classList.add('bad'); inp.focus(); setTimeout(()=>inp.classList.remove('bad'), 900); return; }
+  const kind = b.dataset.fast; inp.value = ''; inp.blur();
+  const ent = commitEntry(kind, V30.cat[kind], amt, 0, '', 'fast');
+  $('#tUndoTxt').textContent = V30.undo(kind, inr(amt)); $('#tUndo').dataset.id = ent.id; $('#tUndoRow').hidden = false;
+  clearTimeout(fastT); fastT = setTimeout(()=>{ $('#tUndoRow').hidden = true; }, 8000);
+});
+$('#tFastAmt').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); document.querySelector('[data-fast="save"]').click(); } });
+$('#tPlanTop') && $('#tPlanTop').addEventListener('click', () => { track('cta_click', {location:'tracker_plan_top'}); go(SCREENS.indexOf(!FREE_TIER && !S.sawStand ? 'stand' : 'dashboard')); });
 
 /* boot */
 (function boot(){
@@ -2955,6 +3077,11 @@ async function openPersonalLink(tok, quiet){   // [v28] → true when it opened 
   if (PAGE_URL && S.pendingPay && !paidOk() && Date.now() - S.pendingPay.t < 864e5 && !hasSession()){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
   // [v16.3] the Payment Page sent them back to a browser that didn't start the payment (Instagram → Chrome): ask number + email
   if (PAGE_URL && target==='paywall' && !paidOk() && !hasSession()) openRestore('return');
+  renderProof();   // [v30]
+  // [v30] the 30 days are over (and no tracker account): straight to 'your plan ended, renew'
+  if (PAYWALL && planEnded() && !hasSession() && ti < 0){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
+  // [v30] paid on this phone but no tracker yet: make it quietly, then open on it
+  if (TRACKER_URL && paidOk() && !hasSession() && !acc) autoMember().then(ok => { if (ok && SCREENS[cur] === 'welcome') go(SCREENS.indexOf('tracker'), {replace:true}); });
   // Tracker members open straight on their tracker
   if (TRACKER_URL && hasSession() && (ti<0 || target==='tracker')){ go(SCREENS.indexOf('tracker'), {replace:true}); flush(); return; }
   if (canResume){
