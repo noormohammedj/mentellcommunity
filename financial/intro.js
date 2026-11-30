@@ -10,9 +10,9 @@
   var LANG = (me && me.dataset.lang) || 'ta';
   var M = '/financial/media/';
   var T = {
-    ta: { sub: 'Kuruvi maadhiri neengalum loan trap-la maatikiteengala? Veliya varalaam.', free: 'Click here to free me', tap: 'Sound-ku tap pannunga', skip: 'Skip', on: 'Sound on', off: 'Sound off', caged: 'Kuruvi loan trap-la maatikichu' },
-    en: { sub: 'Stuck in a loan trap like Kuruvi? Let\'s get you out.', free: 'Click here to free me', tap: 'Tap for sound', skip: 'Skip', on: 'Sound on', off: 'Sound off', caged: 'Kuruvi is stuck in the loan trap' },
-    hi: { sub: 'क्या आप भी कुरुवी की तरह लोन के जाल में फँसे हैं? चलिए बाहर निकलें।', free: 'क्लिक करें, मुझे आज़ाद करें', tap: 'आवाज़ के लिए टैप करें', skip: 'छोड़ें', on: 'Sound on', off: 'Sound off', caged: 'कुरुवी लोन के जाल में फँस गई' }
+    ta: { sub: 'Kuruvi maadhiri neengalum loan trap-la maatikiteengala? Veliya varalaam.', free: 'Click here to free me', tap: 'Sound-ku tap pannunga', skip: 'Skip', on: 'Sound on', off: 'Sound off', caged: 'Kuruvi loan trap-la maatikichu', paid: '\u20B999 already pay panniteengala? Plan open pannunga' },
+    en: { sub: 'Stuck in a loan trap like Kuruvi? Let\'s get you out.', free: 'Click here to free me', tap: 'Tap for sound', skip: 'Skip', on: 'Sound on', off: 'Sound off', caged: 'Kuruvi is stuck in the loan trap', paid: 'Already paid \u20B999? Open my plan' },
+    hi: { sub: 'क्या आप भी कुरुवी की तरह लोन के जाल में फँसे हैं? चलिए बाहर निकलें।', free: 'क्लिक करें, मुझे आज़ाद करें', tap: 'आवाज़ के लिए टैप करें', skip: 'छोड़ें', on: 'Sound on', off: 'Sound off', caged: 'कुरुवी लोन के जाल में फँस गई', paid: '\u20B999 दे चुके हैं? अपना प्लान खोलें' }
   }[LANG] || null;
   if (!T) return;
 
@@ -47,6 +47,8 @@
     '.ki.caged .ki-h,.ki.caged .ki-sub{opacity:1;transform:none}' +
     '.ki-free-btn{appearance:none;position:relative;overflow:hidden;width:100%;min-height:66px;padding:16px 18px;border:0;background:#2E6B4A;color:#fff;font:inherit;font-weight:800;font-stretch:100%;font-size:clamp(17px,5vw,22px);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .4s .25s,transform .45s .25s cubic-bezier(.2,1.5,.4,1)}' +
     '.ki.caged .ki-free-btn{opacity:1;transform:none;pointer-events:auto}' +
+    /* [v28] buyers on a new phone/browser: the way back to their plan is on the first screen, from the first second */
+    '.ki-paid{appearance:none;display:block;margin:14px auto 0;padding:10px 6px;border:0;background:none;color:#F4EEE3;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}' +
     '.ki-free-btn::before{content:"";position:absolute;inset:5px;border:2px solid rgba(255,255,255,.75);pointer-events:none;animation:kiRing 1.4s ease-out infinite}' +
     '.ki-free-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:kiShine 2.2s ease-in-out infinite}' +
     '.ki-free-btn svg{flex:none;width:34px;height:34px;padding:4px;background:#F4EEE3;color:#2E6B4A;animation:kiLock 2.2s ease-in-out infinite}' +
@@ -87,7 +89,8 @@
       '<div class="ki-topbar"><span class="ki-brand">mentell</span><div class="ki-tools"><button type="button" class="ki-chip ki-snd"></button><button type="button" class="ki-chip ki-skip">' + T.skip + '</button></div></div>' +
       '<button type="button" class="ki-tap" hidden>' + ICON_ON + '<span>' + T.tap + '</span></button>' +
       '<div class="ki-bot"><h2 class="ki-h">' + (h1 ? h1.textContent : 'EMI?') + '</h2><p class="ki-sub">' + T.sub + '</p>' +
-      '<button type="button" class="ki-free-btn">' + LOCK + '<span>' + T.free + '</span></button></div>';
+      '<button type="button" class="ki-free-btn">' + LOCK + '<span>' + T.free + '</span></button>' +
+      (document.getElementById('rsLink') ? '<button type="button" class="ki-paid">' + T.paid + '</button>' : '') + '</div>';
     document.body.appendChild(el);
     var root = document.documentElement, prevOv = root.style.overflow; root.style.overflow = 'hidden';
 
@@ -158,6 +161,12 @@
       window.removeEventListener('resize', layout);
       setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 500);
     }
+    var paidBtn = el.querySelector('.ki-paid');
+    if (paidBtn) paidBtn.addEventListener('click', function (e) {
+      e.stopPropagation(); if (busy) return;
+      track('mm_intro_paid'); close(false);
+      var rs = document.getElementById('rsLink'); if (rs) { rs.hidden = false; rs.click(); }
+    });
     skip.addEventListener('click', function (e) { e.stopPropagation(); track('mm_intro_skip', { at: Math.round(v.currentTime * 10) / 10 }); close(false); });
     btn.addEventListener('click', function (e) {
       e.stopPropagation(); if (busy) return; busy = true;

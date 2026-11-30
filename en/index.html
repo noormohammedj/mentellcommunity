@@ -23,7 +23,7 @@
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
 <script src="/friends/friends.js?v=3" defer></script>
-<script src="/financial/intro.js?v=1" data-lang="en" defer></script>
+<script src="/financial/intro.js?v=3" data-lang="en" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYPL2VHDKP');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1550,6 +1550,12 @@ async function restorePaid(){
     track('restore_access', {ok:true});
     $('#rsModal').classList.remove('on');
     const PW = SCREENS.indexOf('paywall');
+    // [v28, 30 Nov 2026] a new browser has none of their answers: bring the saved plan (and tracker) back from the server,
+    // the same as their personal link, instead of asking them to fill everything in again
+    if (!(S.at >= PW && S.salary) && !PAY_MOCK){
+      let tok = null; try{ tok = await rpcAnon('my_access_link', {p_order:r.order_id}); }catch(e){}
+      if (tok && /^[0-9a-f-]{36}$/i.test(String(tok)) && await openPersonalLink(String(tok), true)){ track('restore_plan', {from:'server'}); return; }
+    }
     if (S.at >= PW){ go(PW, {replace:true}); return; }      // their answers are on this phone: the paywall shows Unlocked
     const u = r.forever ? '' : new Date(r.access_until).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
     $('#rsOkTxt').textContent = (u ? `Your ${PRICE().label} plan is active until ${u}. ` : `Your ${PRICE().label} plan is ready. `) + 'This browser does not have your numbers: tap Start and enter them (3 minutes), and the full plan opens.';
@@ -2459,14 +2465,14 @@ async function sendMyLink(id, out){
 $('#rsSend') && $('#rsSend').addEventListener('click', ()=>sendMyLink('#rsPhone', $('#rsSendMsg')));
 $('#jSend') && $('#jSend').addEventListener('click', ()=>sendMyLink('#jPhone', $('#joinErr')));
 // opened from the personal link (?a=<token>, saved by mentell-config.js)
-async function openPersonalLink(tok){
+async function openPersonalLink(tok, quiet){   // [v28] → true when it opened their plan or tracker
   const c = document.createElement('div'); c.textContent = L24.opening;
   c.style.cssText = 'position:fixed;inset:0;background:#fff;color:#000;z-index:9999;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;padding:24px;text-align:center';
   document.body.appendChild(c);
   try{
     let r = null;
     try{ const x = await fetch(`${SB_URL}/functions/v1/account`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({action:'link', token:tok})}); r = await x.json().catch(()=>null); }catch(e){}
-    if (!r || !r.ok){ track('link_open', {result:(r && r.err) || 'error'}); openRestore('badlink'); $('#rsErr').textContent = L24.badlink; return; }
+    if (!r || !r.ok){ track('link_open', {result:(r && r.err) || 'error'}); if (quiet) return false; openRestore('badlink'); $('#rsErr').textContent = L24.badlink; return false; }
     const ph = /^\+91[6-9]\d{9}$/.test(String(r.phone)) ? String(r.phone).slice(1) : String(r.phone||'');
     if (r.plan && r.plan.v === 15 && !S.salary){ const keep = {paid:S.paid, pendingPay:S.pendingPay}; S = Object.assign(loadState(r.plan), keep); }
     LEAD = {name:r.name || LEAD.name || '', phone:ph};
@@ -2475,16 +2481,17 @@ async function openPersonalLink(tok){
     S.pendingPay = null; save();
     track('link_open', {result:r.active ? 'ok' : 'expired', login:!!r.session});
     $('#rsLink').hidden = true; $('#resume').hidden = true;
-    if (!r.active){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
+    if (!r.active){ go(SCREENS.indexOf('paywall'), {replace:true}); return true; }
     if (r.session){
       const digits = ph.replace(/^\+/, '');
       if (TRK && TRK.phone !== digits){ TD = null; try{ localStorage.removeItem(TRK_Q); }catch(e){} }
       TRK = {phone:digits, name:r.name}; keepSession(r.session);
       const st = await api({action:'me'});
       applyServer(st && st.ok ? st : {ok:true, name:r.name, logs:[]});
-      go(SCREENS.indexOf('tracker'), {replace:true}); flush(); return;
+      go(SCREENS.indexOf('tracker'), {replace:true}); flush(); return true;
     }
-    if (S.salary) go(SCREENS.indexOf('dashboard'), {replace:true});
+    if (S.salary){ go(SCREENS.indexOf('dashboard'), {replace:true}); return true; }
+    return false;
   } finally { c.remove(); }
 }
 
