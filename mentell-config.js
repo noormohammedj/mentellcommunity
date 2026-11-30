@@ -64,6 +64,18 @@ window.MENTELL_CONFIG = {
     hi: 'नवंबर में **150+ लोगों** ने यह ₹99 EMI-मुक्त प्लान लिया।'
   },
 
+  /* [v31, 30 Nov 2026] FLIP COUNTER (/companion/companion.js): the buyers count shown as flip-calendar digits
+     with "+" and one line under it, on the intro, welcome and Rs99 screens. TRUE number only: Razorpay showed
+     154 paid Rs99 plans in November 2026, so 150 + "+". n: 0 = hide the counter (the salesProof line shows instead). */
+  salesCount: {
+    n: 150,
+    words: {
+      ta: 'November maasam mattum **150+ per** nambi vaanginaanga.',
+      en: 'Trusted and bought by **150+ buyers** in November alone.',
+      hi: 'सिर्फ़ नवंबर में **150+ ख़रीदारों** ने भरोसा करके लिया।'
+    }
+  },
+
   /* Contact + community */
   whatsappNumber: '919629843122',
   communityLink: 'https://chat.whatsapp.com/Jqjs0nPE7RY7Rt5lJ3nIKo',
