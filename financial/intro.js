@@ -22,6 +22,8 @@
   // [v30] social proof from mentell-config.js (salesProof), the same line the welcome and the Rs99 screen show
   var SP = ((window.MENTELL_CONFIG || {}).salesProof || {})[LANG] || '';
   var PROOF = SP ? '<p class="ki-proof"><i></i><span>' + String(SP).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</span></p>' : '';
+  /* [v31] /companion/companion.js (loaded just before this file) draws the buyers count as flip digits */
+  var MC = window.MentellCompanion || null;
   var CSS = '' +
     '.ki{position:fixed;inset:0;z-index:100;background:#15110D;color:#F4EEE3;overflow:hidden;font-family:var(--f,Archivo,system-ui,sans-serif);-webkit-tap-highlight-color:transparent;opacity:1;transition:opacity .45s}' +
     '.ki.out{opacity:0;pointer-events:none}' +
@@ -48,6 +50,7 @@
     '.ki-h{font-weight:800;font-stretch:75%;letter-spacing:-.02em;line-height:.95;font-size:clamp(44px,13vw,84px);margin:0 0 8px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}' +
     '.ki-sub{font-size:clamp(16px,4.4vw,20px);line-height:1.35;color:rgba(244,238,227,.86);margin:0 0 18px;max-width:30ch;opacity:0;transform:translateY(16px);transition:opacity .5s .12s,transform .5s .12s}' +
     '.ki.caged .ki-h,.ki.caged .ki-sub{opacity:1;transform:none}' +
+    '.ki .mc-proof{margin:-4px 0 16px;opacity:0;transition:opacity .5s .2s}.ki.caged .mc-proof{opacity:1}.ki .mc-flip{font-size:34px}' +
     '.ki-proof{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;color:rgba(244,238,227,.9);margin:-8px 0 16px;max-width:34ch}.ki-proof b{color:#F4EEE3}.ki-proof i{flex:none;width:8px;height:8px;border-radius:50%;background:#3FB37F;box-shadow:0 0 0 4px rgba(63,179,127,.22)}' +
     '.ki-free-btn{appearance:none;position:relative;overflow:hidden;width:100%;min-height:66px;padding:16px 18px;border:0;background:#2E6B4A;color:#fff;font:inherit;font-weight:800;font-stretch:100%;font-size:clamp(17px,5vw,22px);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .4s .25s,transform .45s .25s cubic-bezier(.2,1.5,.4,1)}' +
     '.ki.caged .ki-free-btn{opacity:1;transform:none;pointer-events:auto}' +
@@ -92,7 +95,7 @@
       '<div class="ki-scrim"></div>' +
       '<div class="ki-topbar"><span class="ki-brand">mentell</span><div class="ki-tools"><button type="button" class="ki-chip ki-snd"></button><button type="button" class="ki-chip ki-skip">' + T.skip + '</button></div></div>' +
       '<button type="button" class="ki-tap" hidden>' + ICON_ON + '<span>' + T.tap + '</span></button>' +
-      '<div class="ki-bot"><h2 class="ki-h">' + (h1 ? h1.textContent : 'EMI?') + '</h2><p class="ki-sub">' + T.sub + '</p>' + PROOF +
+      '<div class="ki-bot"><h2 class="ki-h">' + (h1 ? h1.textContent : 'EMI?') + '</h2><p class="ki-sub">' + T.sub + '</p>' + ((MC && MC.proofHTML(true)) || PROOF) +
       '<button type="button" class="ki-free-btn">' + LOCK + '<span>' + T.free + '</span></button>' +
       (document.getElementById('rsLink') ? '<button type="button" class="ki-paid">' + T.paid + '</button>' : '') + '</div>';
     document.body.appendChild(el);
@@ -116,6 +119,7 @@
     function setCaged(why) {
       if (caged) return; caged = true; zoomOut = true; layout();
       el.classList.add('caged'); tap.hidden = true;
+      if (MC && MC.arm) setTimeout(function () { MC.arm(el); }, 500);   // [v31] the 150+ flip counter starts once the words are up
       track('mm_freeme_show', { why: why });
       if (!v.muted) sfx('clink');
     }

@@ -23,7 +23,8 @@
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
 <script src="/friends/friends.js?v=3" defer></script>
-<script src="/financial/intro.js?v=4" data-lang="hi" defer></script>
+<script src="/companion/companion.js?v=1" data-lang="hi" defer></script>
+<script src="/financial/intro.js?v=5" data-lang="hi" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=1" data-lang="hi" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
@@ -2545,6 +2546,10 @@ function renderKuruviToday(){
   if (window.MentellFriends && MentellFriends.cageMood) MentellFriends.cageMood(cg, free || today ? '' : 'sad');
   L.textContent = free ? 'कुरुवी आज़ाद! अब आपका पैसा आपके हाथ में।' : today ? 'कुरुवी खुश है। कल एक और बचत, पिंजरा और खुलेगा।' : 'कुरुवी आज की बचत का इंतज़ार कर रही है। एक टैप काफ़ी है।';
 }
+/* [v31] Kuruvi's freedom (/companion/companion.js): every day logged fills the 30-day bar that frees Kuruvi.
+   Saved + Spent in a day = full bar, one = half, a missed day costs half a bar. Calls before the file loads wait in MC_TRK. */
+function mcTracker(){ const a = {logs: myLogs(), today: istDay(0), mount: $('.t-head')}; window.MC_TRK = a; if (window.MentellCompanion) MentellCompanion.tracker(a); }
+document.addEventListener('mentell:log-yesterday', ()=>{ openEntry('save'); const y = document.querySelector('[data-tday="-1"]'); if (y) y.click(); });
 function renderTracker(){
   if (!hasSession()){ go(SCREENS.indexOf('join'), {replace:true}); return; }
   const st = localStreak(), ms = monthSaved(), q = (TD && TD.qualified) || ms >= SAVE_TARGET;
@@ -2552,6 +2557,7 @@ function renderTracker(){
   $('#tStreakL').textContent = 'दिन लगातार बचत';
   $('#tNudge').textContent = (CELEB && Date.now() < CELEB.until) ? CELEB.text : nudge();
   renderRoad();
+  mcTracker();   // [v31]
   renderKuruviToday();
   renderQuick();
   remindShow();
