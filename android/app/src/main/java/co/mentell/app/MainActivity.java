@@ -181,7 +181,7 @@ public class MainActivity extends BaseActivity {
         FrameLayout.LayoutParams ll = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
         ll.setMargins(0, 0, Ui.dp(this, 12), Ui.dp(this, 12));
         scene.addView(levelPill, ll);
-        p.addView(scene, new LinearLayout.LayoutParams(-1, Ui.dp(this, 300)) {{ topMargin = Ui.dp(MainActivity.this, 12); }});
+        p.addView(scene, new LinearLayout.LayoutParams(-1, Ui.dp(this, 322)) {{ topMargin = Ui.dp(MainActivity.this, 12); }});
 
         week = new Widgets.Week(this);
         p.addView(week, Ui.lpMargin(this, -1, -2, 14));
