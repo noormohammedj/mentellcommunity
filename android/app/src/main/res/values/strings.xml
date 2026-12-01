@@ -59,7 +59,7 @@
     <string name="loan_error" formatted="false">Fill the name, balance, EMI and interest (0 to 60%).</string>
     <string name="loan_line">Left %1$s · EMI %2$s · %3$s%% a year</string>
     <string name="loan_ends">Closes around %1$s</string>
-    <string name="loan_due">EMI on the %1$d of every month</string>
+    <string name="loan_due">EMI due on day %1$d of every month</string>
     <string name="loan_delete">Delete loan</string>
     <string name="loan_delete_q">Delete %1$s?</string>
     <string name="intro_title">Kuruvi is locked in your loan cage.</string>

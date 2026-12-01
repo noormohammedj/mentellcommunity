@@ -47,7 +47,7 @@ EN = {
  'loan_error': 'Fill the name, balance, EMI and interest (0 to 60%).',
  'loan_line': 'Left %1$s · EMI %2$s · %3$s%% a year',
  'loan_ends': 'Closes around %1$s',
- 'loan_due': 'EMI on the %1$d of every month',
+ 'loan_due': 'EMI due on day %1$d of every month',
  'loan_delete': 'Delete loan', 'loan_delete_q': 'Delete %1$s?',
  'intro_title': 'Kuruvi is locked in your loan cage.',
  'intro_add': 'Add my loans', 'intro_skip': 'Start without loans',
