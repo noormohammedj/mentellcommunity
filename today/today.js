@@ -12,7 +12,7 @@
    Rules: real numbers only, colours from /mentell-theme.css, no emoji, no shaming, no cash value
    on grains, reduced motion gets a still state. Rest days live in localStorage (td_rest), so they
    are per device for now.
-   Use: <link rel="stylesheet" href="/today/today.css?v=1">
+   Use: <link rel="stylesheet" href="/today/today.css?v=2">
         <script src="/today/today.js?v=1" data-lang="ta|en|hi" defer></script>
    ===================================================================== */
 (function () {
@@ -244,7 +244,7 @@
 
   function css() {
     if (document.querySelector('link[href*="/today/today.css"]')) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/today/today.css?v=1'; document.head.appendChild(l);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/today/today.css?v=2'; document.head.appendChild(l);
   }
 
   /* ---------- game state, all derived from the logs (so every device agrees) ---------- */
@@ -396,7 +396,7 @@
     pane.innerHTML =
       '<div class="td-chips"><span class="td-chip' + (G.streak ? ' on' : '') + '">' + FLAME + esc(T.streak(G.streak)) + '</span><span class="td-chip">' + GRAIN + '<b>' + G.grains + '</b> ' + esc(T.grains) + '</span></div>' +
       '<div class="td-scene sky-' + sky() + (G.todayState === 'empty' && !free ? ' sad' : '') + '">' +
-        '<span class="td-sun" aria-hidden="true"></span>' +
+        '<span class="td-sun" aria-hidden="true" style="top:' + Math.round(150 - Math.max(0, Math.min(100, G.pct || 0)) * 1.3) + 'px"></span>' +   // [v2] the sun climbs as freedom grows
         '<div class="td-pct"><span>' + Math.round(G.pct * 100) + '<small>%</small></span><em>' + esc(T.freedom) + '</em></div>' +
         cageSVG(G.pct, locksLeft(R), free) + birdHTML(free ? 'out' : '') +
         '<span class="td-lvl">' + esc(T.levelL(G.level, lvlName)) + '</span>' +

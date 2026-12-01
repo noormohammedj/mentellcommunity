@@ -25,7 +25,7 @@
   /* [v31] /companion/companion.js (loaded just before this file) draws the buyers count as flip digits */
   var MC = window.MentellCompanion || null;
   var CSS = '' +
-    '.ki{position:fixed;inset:0;z-index:100;background:var(--m-night,#2B1840);color:var(--m-cream,#F5E6CC);overflow:hidden;font-family:var(--f,Archivo,system-ui,sans-serif);-webkit-tap-highlight-color:transparent;opacity:1;transition:opacity .45s}' +
+    '.ki{position:fixed;inset:0;z-index:100;background:var(--m-night,#2B1840);color:var(--m-cream,#F5E6CC);overflow:hidden;font-family:var(--f,Hind,system-ui,sans-serif);-webkit-tap-highlight-color:transparent;opacity:1;transition:opacity .45s}' +
     '.ki.out{opacity:0;pointer-events:none}' +
     '.ki-bg{position:absolute;inset:-40px;background:url(' + M + 'kuruvi-trap.jpg) center/cover;filter:blur(22px) brightness(.55);transform:scale(1.1)}' +
     '.ki-frame{position:absolute;left:50%;top:50%;transform-origin:50% 50%;transition:transform 1.1s cubic-bezier(.65,0,.25,1);background:var(--m-night,#2B1840) url(' + M + 'kuruvi-trap.jpg) center/cover}' +
