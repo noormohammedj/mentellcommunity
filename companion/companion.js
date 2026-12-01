@@ -328,7 +328,8 @@
       o[l.kind === 'spend' ? 'spend' : 'save']++; o.n++;
       if (!first || d < first) first = d;
     });
-    var t = dnum(today);
+    var t = dnum(today), rest = {};
+    try { (JSON.parse(lsGet('td_rest')) || []).forEach(function (r) { rest[r] = 1; }); } catch (e) {}
     var st = lsGet('mc_start'); if (!/^\d{4}-\d{2}-\d{2}$/.test(st || '')) st = null;
     var start = first && (!st || first < st) ? first : (st || today);
     if (start > today) start = today;
@@ -340,6 +341,7 @@
       if (i > dayIdx) st2 = 'future';
       else if (o && (o.n >= 3 || (o.save && o.spend))) { st2 = 'full'; pts += 1; logged++; }
       else if (o) { st2 = 'half'; pts += .5; logged++; }
+      else if (i < dayIdx && rest[d]) st2 = 'rest';                          // [v3] a rest day (today.js) costs nothing
       else if (i < dayIdx) { st2 = 'miss'; pts -= .5; missed++; }
       else st2 = 'empty';
       cells.push(st2);

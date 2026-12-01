@@ -23,7 +23,8 @@
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
 <script src="/friends/friends.js?v=4" defer></script>
-<script src="/companion/companion.js?v=2" data-lang="hi" defer></script>
+<script src="/companion/companion.js?v=3" data-lang="hi" defer></script>
+<script src="/today/today.js?v=1" data-lang="hi" defer></script>
 <script src="/financial/intro.js?v=7" data-lang="hi" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=3" data-lang="hi" defer></script>
@@ -33,7 +34,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mentell-theme.css?v=1">
-<link rel="stylesheet" href="/companion/companion.css?v=2">
+<link rel="stylesheet" href="/companion/companion.css?v=3">
+<link rel="stylesheet" href="/today/today.css?v=1">
 <script defer src="https://cdn.jsdelivr.net/npm/motion@14.3.0/dist/motion.js"></script>
 <style>
 /* ===== Mentell Money page styles =====
@@ -2463,6 +2465,13 @@ function roadCelebrate(amt, gainBefore){
    Saved + Spent in a day = full bar, one = half, a missed day costs half a bar. Calls before the file loads wait in MC_TRK. */
 function mcTracker(){ const a = {logs: myLogs(), today: istDay(0), mount: $('.t-head')}; window.MC_TRK = a; if (window.MentellCompanion) MentellCompanion.tracker(a); }
 document.addEventListener('mentell:log-yesterday', ()=>{ openEntry('save'); const y = document.querySelector('[data-tday="-1"]'); if (y) y.click(); });
+/* [v32] Today screen (/today/today.js) reads the tracker through this bridge; lazy getters, so nothing runs early. */
+window.MENTELL_API = {
+  myLogs: ()=>myLogs(), istDay: o=>istDay(o), inr: n=>inr(n), plans: ()=>plans(), roadState: ()=>roadState(), roadDate: (s,m)=>roadDate(s,m),
+  dateIn: (m,c)=>dateIn(m,c), monthSaved: ()=>monthSaved(), chipsFor: k=>chipsFor(k), validEmis: ()=>validEmis(), AMT: (a,b)=>AMT(a,b),
+  commitEntry: (k,c,a,d,n,h)=>commitEntry(k,c,a,d,n,h), goTo: name=>go(SCREENS.indexOf(name)),
+  get LT(){ return LT; }, get SAVE_TARGET(){ return SAVE_TARGET; }, get cur(){ return RG.s; }, get name(){ return (TD&&TD.name) || (TRK&&TRK.name) || ''; }
+};
 function renderTracker(){
   if (!hasSession()){ go(SCREENS.indexOf('join'), {replace:true}); return; }
   const st = localStreak(), ms = monthSaved(), q = (TD && TD.qualified) || ms >= SAVE_TARGET;
@@ -2489,6 +2498,7 @@ function renderTracker(){
   $('#tLaunch').hidden = !!(TD && TD.launchDone);
   $('#tSync').textContent = pend.size ? `${pend.size} entr${pend.size===1?'y':'ies'} waiting for internet` : '';
   $('#tName').textContent = (TD&&TD.name) || TRK.name || '';
+  if (window.MentellToday) window.MentellToday.render();   // [v32]
 }
 /* ---------- [v28] daily habit: one-tap saves, a daily reminder ---------- */
 function renderQuick(){
@@ -2585,6 +2595,7 @@ async function addEntry(){
 function commitEntry(kind, cat, amt, dayOff, note, how){
   const entry = {id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), date:istDay(dayOff), kind, cat, amount:amt, note};
   const before = localStreak(), monthBefore = monthSaved();
+  const tdBefore = window.MentellToday ? window.MentellToday.before() : null;   // [v32] reward card
   const roadBefore = kind==='save' ? (roadState()||{}).gain : null;
   TD = TD || {logs:[]}; TD.logs = (TD.logs||[]).concat([entry]); trkSaveLocal();
   setQueue(queue().concat([{action:'log', entry}]));
@@ -2597,6 +2608,7 @@ function commitEntry(kind, cat, amt, dayOff, note, how){
   }
   track('trk_log', {kind, day: dayOff ? 'yesterday' : 'today', streak: localStreak(), how});
   flush();
+  if (tdBefore) window.MentellToday.after(tdBefore, entry);
   return entry;
 }
 async function removeEntry(id){
