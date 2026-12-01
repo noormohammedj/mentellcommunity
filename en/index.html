@@ -25,6 +25,7 @@
 <script src="/friends/friends.js?v=5" defer></script>
 <script src="/companion/companion.js?v=3" data-lang="en" defer></script>
 <script src="/today/today.js?v=2" data-lang="en" defer></script>
+<script src="/jodi/jodi.js?v=1" data-lang="en" defer></script>
 <script src="/financial/intro.js?v=7" data-lang="en" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=3" data-lang="en" defer></script>
@@ -2469,6 +2470,7 @@ window.MENTELL_API = {
   myLogs: ()=>myLogs(), istDay: o=>istDay(o), inr: n=>inr(n), plans: ()=>plans(), roadState: ()=>roadState(), roadDate: (s,m)=>roadDate(s,m),
   dateIn: (m,c)=>dateIn(m,c), monthSaved: ()=>monthSaved(), chipsFor: k=>chipsFor(k), validEmis: ()=>validEmis(), AMT: (a,b)=>AMT(a,b),
   commitEntry: (k,c,a,d,n,h)=>commitEntry(k,c,a,d,n,h), goTo: name=>go(SCREENS.indexOf(name)),
+  db: (fn,args)=>dbCall(fn,args), signedIn: ()=>!!(TRK && TRK.refresh),
   get LT(){ return LT; }, get SAVE_TARGET(){ return SAVE_TARGET; }, get cur(){ return RG.s; }, get name(){ return (TD&&TD.name) || (TRK&&TRK.name) || ''; }
 };
 function renderTracker(){
