@@ -36,7 +36,7 @@ public class KuruviView extends View {
     }
 
     private Sheet perch, takeoff, fly;
-    private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG), fill = new Paint(Paint.ANTI_ALIAS_FLAG), bmpPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG), brass = new Paint(Paint.ANTI_ALIAS_FLAG), brassFill = new Paint(Paint.ANTI_ALIAS_FLAG), fill = new Paint(Paint.ANTI_ALIAS_FLAG), bmpPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final TextPaint sayPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final Random rnd = new Random();
     private final float d;   // density
@@ -66,6 +66,9 @@ public class KuruviView extends View {
         ink.setColor(Ui.INK);
         ink.setStyle(Paint.Style.STROKE);
         ink.setStrokeCap(Paint.Cap.ROUND);
+        brass.setStyle(Paint.Style.STROKE);
+        brass.setStrokeCap(Paint.Cap.ROUND);
+        brassFill.setStyle(Paint.Style.FILL);
         sayPaint.setColor(Ui.CREAM);
         sayPaint.setTypeface(Ui.font(c, 600));
         sayPaint.setTextSize(14 * c.getResources().getDisplayMetrics().scaledDensity);
@@ -190,26 +193,29 @@ public class KuruviView extends View {
 
         // perch for when she is out: a twig on a stand to the right
         float perchX = Math.min(W - 40 * d, right + 62 * d), perchY = baseY - 70 * d;
+        // brass, like the cage on the website (one look on site and app, Dec 2026)
+        android.graphics.Shader sh = new android.graphics.LinearGradient(left - 8 * d, 0, right + 8 * d, 0,
+                new int[]{0xFFA8781F, 0xFFF3D27A, 0xFF8A5F14}, new float[]{0f, 0.45f, 1f}, android.graphics.Shader.TileMode.CLAMP);
+        brass.setShader(sh);
+        brassFill.setShader(sh);
         ink.setStrokeWidth(4 * d);
-        ink.setColor(Ui.INK);
+        ink.setColor(0xFF7A4E2A);
         c.drawLine(perchX, perchY, perchX, baseY + 6 * d, ink);
         c.drawLine(perchX - 30 * d, perchY, perchX + 26 * d, perchY - 4 * d, ink);
         c.drawLine(perchX - 18 * d, baseY + 6 * d, perchX + 18 * d, baseY + 6 * d, ink);
+        ink.setColor(Ui.INK);
 
         // cage back: dome, ring, rim
-        ink.setStrokeWidth(3 * d);
-        ink.setColor(Ui.INK);
+        brass.setStrokeWidth(3.5f * d);
         RectF dome = new RectF(left, top, right, top + domeH * 2);
-        c.drawArc(dome, 180, 180, false, ink);
-        c.drawCircle(cx, top - 9 * d, 8 * d, ink);
-        c.drawLine(cx, top - 1 * d, cx, top + 2 * d, ink);
+        c.drawArc(dome, 180, 180, false, brass);
+        c.drawCircle(cx, top - 9 * d, 8 * d, brass);
+        c.drawLine(cx, top - 1 * d, cx, top + 2 * d, brass);
 
         // floor
-        fill.setColor(Ui.PURPLE);
         fill.setStyle(Paint.Style.FILL);
         RectF floor = new RectF(left - 8 * d, baseY, right + 8 * d, baseY + 14 * d);
-        c.drawRoundRect(floor, 4 * d, 4 * d, fill);
-        c.drawRoundRect(floor, 4 * d, 4 * d, ink);
+        c.drawRoundRect(floor, 4 * d, 4 * d, brassFill);
 
         // where Kuruvi is
         float bx, by;
@@ -268,29 +274,30 @@ public class KuruviView extends View {
             }
             if (!standing) {
                 // a broken stub where the bar was
-                ink.setAlpha(70);
-                c.drawLine(x, baseY, x, baseY - 14 * d, ink);
-                c.drawLine(x, barTop, x, barTop + 10 * d, ink);
-                ink.setAlpha(255);
+                brass.setAlpha(80);
+                c.drawLine(x, baseY, x, baseY - 14 * d, brass);
+                c.drawLine(x, barTop, x, barTop + 10 * d, brass);
+                brass.setAlpha(255);
                 continue;
             }
-            ink.setAlpha((int) (255 * alpha));
+            brass.setAlpha((int) (255 * alpha));
             float yTop = barTop + (float) (domeH * 0.45f * (1 - Math.sin(Math.PI * (i + 0.5f) / Freedom.BARS))) + drop;
-            c.drawLine(x, yTop, x, baseY + drop, ink);
-            ink.setAlpha(255);
+            c.drawLine(x, yTop, x, baseY + drop, brass);
+            brass.setAlpha(255);
         }
         // middle hoop
-        c.drawLine(left, baseY - ch * 0.42f, right, baseY - ch * 0.42f, ink);
+        c.drawLine(left, baseY - ch * 0.42f, right, baseY - ch * 0.42f, brass);
 
         // door: front-centre panel that swings open
         float dw = 46 * d, dh = 62 * d, dl = cx - dw / 2, dt = baseY - dh;
         c.save();
         c.scale(1f - 1.3f * doorOpen, 1f, dl, 0);
-        fill.setColor(0x22A64AC9);
+        fill.setColor(0x22F3D27A);
         c.drawRect(dl, dt, dl + dw, baseY, fill);
-        ink.setStrokeWidth(2.5f * d);
-        c.drawRect(dl, dt, dl + dw, baseY, ink);
-        c.drawLine(dl + dw / 2, dt, dl + dw / 2, baseY, ink);
+        brass.setStrokeWidth(2.5f * d);
+        c.drawRect(dl, dt, dl + dw, baseY, brass);
+        c.drawLine(dl + dw / 2, dt, dl + dw / 2, baseY, brass);
+        brass.setStrokeWidth(3.5f * d);
         c.restore();
         ink.setStrokeWidth(3 * d);
 

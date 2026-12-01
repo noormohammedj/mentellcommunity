@@ -144,4 +144,96 @@
         <item quantity="one">%d naal kitta, neenga log panna save-aala</item>
         <item quantity="other">%d naal kitta, neenga log panna save-aala</item>
     </plurals>
+
+    <!-- Today / Way out / rewards (Dec 2026), same words as /today/today.js on the site -->
+    <string name="tab_today">Inniku</string>
+    <string name="tab_way">Veliya vara vazhi</string>
+    <string name="tab_progress">Progress</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d naal</item>
+        <item quantity="other">%d naal thodarchi</item>
+    </plurals>
+    <string name="grains_fmt">%d thaaniyam</string>
+    <string name="level_fmt">Level %1$d · %2$s</string>
+    <string-array name="level_names">
+        <item>Hop</item>
+        <item>Sirage asaivu</item>
+        <item>Chinna parappu</item>
+        <item>Jannal varai</item>
+        <item>Free</item>
+    </string-array>
+    <string-array name="week_short">
+        <item>Ny</item>
+        <item>Th</item>
+        <item>Se</item>
+        <item>Bu</item>
+        <item>Vi</item>
+        <item>Ve</item>
+        <item>Sa</item>
+    </string-array>
+    <string name="say_missed">Nethu miss aachu. Rest day use pannalaam, illa nethu-a ippo log pannalaam.</string>
+    <string name="log_today">Inniku log pannunga</string>
+    <string name="log_today_sub">Save illa selavu · innum %1$dh %2$dm</string>
+    <string name="log_more">Innoru entry podunga</string>
+    <string name="log_more_sub">Save + selavu rendum = full naal</string>
+    <string name="rest_hint">Udambu sari illa, travel, festival: rest day-la Kuruvi edhuvum izhakkaadhu.</string>
+    <string name="rest_btn">Nethu-ku rest day</string>
+    <string name="rest_cost">%d thaaniyam</string>
+    <string name="rest_free">Indha vaaram free</string>
+    <string name="rest_done">Rest day eduthaachu. Kuruvi bar izhakkala.</string>
+    <string name="next_step">Adutha step</string>
+    <string name="see_plan">Full plan</string>
+    <string name="way_title">Veliya vara unga vazhi</string>
+    <string name="way_none">Mudhalla unga loans add pannunga. Apram edha mudhalla kattanum, ovvonnum eppo mudiyum nu inga kaattuvom.</string>
+    <string name="way_now">Ippo irukura maari</string>
+    <string name="way_road">Unga savings-oda</string>
+    <string name="way_closer">Kitta vandhadhu</string>
+    <plurals name="days_n">
+        <item quantity="one">%d naal</item>
+        <item quantity="other">%d naal</item>
+    </plurals>
+    <string name="way_steps">Endha loan mudhalla</string>
+    <string name="way_loan_line">%1$s baaki · %2$s%% vatti</string>
+    <string name="way_first">Mudhalla idhai adinga. Save panna ovvoru rupaayum idhula part-prepayment.</string>
+    <string name="way_then">Ippo EMI-a correct-a time-ku kattunga podhum.</string>
+    <string name="way_closes">Mudiyum: %s</string>
+    <string name="way_roll">Oru loan mudinjadhum adhoda EMI-a selavu pannaadheenga. List-la adutha loan-ku serunga. Indha dates adha vechu dhaan.</string>
+    <string name="way_month">Indha maasam</string>
+    <string name="way_month_line">Indha maasam %s save aachu</string>
+    <string name="way_move">Indha maasa savings-a %s-la part-prepayment-a kattunga. Bank-kitta \"tenure kuraiyunga, EMI illa\" nu sollunga, adhu dhaan adhiga interest michham.</string>
+    <string name="way_move_card">Credit card-la minimum due mattum kattaadheenga. Save pannadhu ellam card bill-ku.</string>
+    <string name="way_tasks">Freedom tasks</string>
+    <string name="way_tasks_sub">Ovvonnum 50 thaaniyam. Oru thadavai pannaa podhum.</string>
+    <string-array name="task_texts">
+        <item>Ella loan, card, app EMI-um vatti-oda list pannunga</item>
+        <item>Loan-ku thaniya oru savings account illa RD open pannunga</item>
+        <item>Bank-kitta part-prepayment charge evlo nu ezhuthi kelunga</item>
+        <item>30 naal pudhu EMI, pay-later vaanga maatten</item>
+        <item>Credit card: minimum due mattum illa, full bill illa adhigama kattunga</item>
+        <item>Mudhal part-prepayment kattunga, adhai inga log pannunga</item>
+        <item>Stuck-a? Noor-kitta WhatsApp-la unga plan pathi pesunga</item>
+    </string-array>
+    <string name="way_ask">Noor-kitta WhatsApp</string>
+    <string name="way_note">Estimate mattum. Prepay pannumpodhu unga bank terms check pannunga. Mentell panam vaangaadhu, kadan kudukkaadhu.</string>
+    <string name="rew_mate">Kuruvi-yoda jodi paarka vandhuchu</string>
+    <string name="rew_saved">%s save aachu.</string>
+    <string name="rew_spent">%s selavu log aachu.</string>
+    <string name="rew_full">Inniku full naal.</string>
+    <string name="rew_half">Paadhi naal. Innoru entry full aakkum.</string>
+    <string name="rew_level_up">Level %d! Kuruvi-yoda sirage innum strong.</string>
+    <plurals name="rew_to_next">
+        <item quantity="one">Adutha level-ku innum %d naal</item>
+        <item quantity="other">Adutha level-ku innum %d naal</item>
+    </plurals>
+    <string name="rew_grains">+%d thaaniyam</string>
+    <plurals name="rew_closer_days">
+        <item quantity="one">EMI-free date %d naal kitta vandhuchu</item>
+        <item quantity="other">EMI-free date %d naal kitta vandhuchu</item>
+    </plurals>
+    <string name="rew_closer_hours">EMI-free date %d mani kitta vandhuchu</string>
+    <string name="rew_tell">Friend-kitta sollunga</string>
+    <string name="rew_done">Sari</string>
+    <string name="rew_share">Naan Mentell-la en loan cage-la irundhu Kuruvi-a free pannitu irukken. %1$d naal aachu. Neengalum try pannunga: %2$s</string>
+    <string name="sheet_q">Inniku enna aachu?</string>
+    <string name="sheet_log">Log pannunga</string>
 </resources>

@@ -144,4 +144,96 @@
         <item quantity="one">%d दिन पास, आपकी लिखी बचत से</item>
         <item quantity="other">%d दिन पास, आपकी लिखी बचत से</item>
     </plurals>
+
+    <!-- Today / Way out / rewards (Dec 2026), same words as /today/today.js on the site -->
+    <string name="tab_today">आज</string>
+    <string name="tab_way">कर्ज़ से निकलने का रास्ता</string>
+    <string name="tab_progress">प्रगति</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">लगातार %d दिन</item>
+    </plurals>
+    <string name="grains_fmt">%d दाने</string>
+    <string name="level_fmt">लेवल %1$d · %2$s</string>
+    <string-array name="level_names">
+        <item>फुदकना</item>
+        <item>पंख फड़फड़ाना</item>
+        <item>छोटी उड़ान</item>
+        <item>खिड़की तक</item>
+        <item>आज़ाद</item>
+    </string-array>
+    <string-array name="week_short">
+        <item>र</item>
+        <item>सो</item>
+        <item>मं</item>
+        <item>बु</item>
+        <item>गु</item>
+        <item>शु</item>
+        <item>श</item>
+    </string-array>
+    <string name="say_missed">कल छूट गया। रेस्ट डे लें, या कल की एंट्री अभी लिखें।</string>
+    <string name="log_today">आज लिखें</string>
+    <string name="log_today_sub">बचत या खर्च · %1$dघं %2$dमि बचे</string>
+    <string name="log_more">एक और एंट्री</string>
+    <string name="log_more_sub">बचत + खर्च = पूरा दिन</string>
+    <string name="rest_hint">बीमार, सफ़र, त्योहार: रेस्ट डे पर कुरुवी कुछ नहीं खोती।</string>
+    <string name="rest_btn">कल के लिए रेस्ट डे</string>
+    <string name="rest_cost">%d दाने</string>
+    <string name="rest_free">इस हफ़्ते मुफ़्त</string>
+    <string name="rest_done">रेस्ट डे लिया। कुरुवी की पट्टी बची रही।</string>
+    <string name="next_step">अगला कदम</string>
+    <string name="see_plan">पूरा प्लान</string>
+    <string name="way_title">कर्ज़ से निकलने का आपका रास्ता</string>
+    <string name="way_none">पहले अपने लोन जोड़ें। फिर यहाँ दिखेगा कि पहले कौन सा भरें और हर लोन कब खत्म होगा।</string>
+    <string name="way_now">अगर कुछ न बदले</string>
+    <string name="way_road">आपकी बचत के साथ</string>
+    <string name="way_closer">पास आई</string>
+    <plurals name="days_n">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <string name="way_steps">पहले कौन सा लोन</string>
+    <string name="way_loan_line">%1$s बाकी · %2$s%% सालाना</string>
+    <string name="way_first">पहले इसे खत्म करें। बचाया हर रुपया इसमें पार्ट-प्रीपेमेंट जाएगा।</string>
+    <string name="way_then">अभी बस EMI समय पर भरें।</string>
+    <string name="way_closes">खत्म: %s</string>
+    <string name="way_roll">कोई लोन खत्म हो तो उसकी EMI खर्च न करें: लिस्ट के अगले लोन में जोड़ें। ये तारीखें यही मानकर हैं।</string>
+    <string name="way_month">इस महीने</string>
+    <string name="way_month_line">इस महीने %s बचाए</string>
+    <string name="way_move">इस महीने की बचत %s में पार्ट-प्रीपेमेंट के रूप में भरें। बैंक से कहें कि EMI नहीं, अवधि (tenure) घटाएं: इसमें सबसे ज़्यादा ब्याज बचता है।</string>
+    <string name="way_move_card">क्रेडिट कार्ड पर सिर्फ़ मिनिमम ड्यू कभी न भरें। जो बचे, सब कार्ड बिल में।</string>
+    <string name="way_tasks">आज़ादी के काम</string>
+    <string name="way_tasks_sub">हर काम 50 दाने का। बस एक बार करना है।</string>
+    <string-array name="task_texts">
+        <item>हर लोन, कार्ड और ऐप EMI को ब्याज दर के साथ लिखें</item>
+        <item>लोन के पैसों के लिए अलग सेविंग्स खाता या RD खोलें</item>
+        <item>बैंक से लिखित में पूछें कि पार्ट-प्रीपेमेंट का कितना चार्ज है</item>
+        <item>30 दिन कोई नई EMI या पे-लेटर नहीं</item>
+        <item>क्रेडिट कार्ड: पूरा बिल, या कम से कम मिनिमम से ज़्यादा भरें</item>
+        <item>पहला पार्ट-प्रीपेमेंट करें और यहाँ लिखें</item>
+        <item>अटक गए? अपने प्लान पर Noor से WhatsApp पर बात करें</item>
+    </string-array>
+    <string name="way_ask">Noor को WhatsApp</string>
+    <string name="way_note">सिर्फ़ अनुमान। प्रीपे करने से पहले बैंक की शर्तें देखें। Mentell न आपका पैसा रखता है, न कर्ज़ देता है।</string>
+    <string name="rew_mate">कुरुवी का साथी मिलने आया</string>
+    <string name="rew_saved">%s बचाए।</string>
+    <string name="rew_spent">%s खर्च लिखा।</string>
+    <string name="rew_full">आज पूरा दिन।</string>
+    <string name="rew_half">आधा दिन। एक और एंट्री से पूरा।</string>
+    <string name="rew_level_up">लेवल %d! कुरुवी के पंख और मज़बूत।</string>
+    <plurals name="rew_to_next">
+        <item quantity="one">अगले लेवल तक %d दिन और</item>
+        <item quantity="other">अगले लेवल तक %d दिन और</item>
+    </plurals>
+    <string name="rew_grains">+%d दाने</string>
+    <plurals name="rew_closer_days">
+        <item quantity="one">EMI-मुक्त तारीख %d दिन पास आई</item>
+        <item quantity="other">EMI-मुक्त तारीख %d दिन पास आई</item>
+    </plurals>
+    <string name="rew_closer_hours">EMI-मुक्त तारीख %d घंटे पास आई</string>
+    <string name="rew_tell">दोस्त को बताएं</string>
+    <string name="rew_done">ठीक है</string>
+    <string name="rew_share">मैं Mentell के साथ कुरुवी को अपने लोन के पिंजरे से आज़ाद कर रहा/रही हूँ। दिन %1$d। आप भी आज़माएं: %2$s</string>
+    <string name="sheet_q">आज क्या हुआ?</string>
+    <string name="sheet_log">लिखें</string>
 </resources>

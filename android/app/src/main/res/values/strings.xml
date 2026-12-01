@@ -163,4 +163,105 @@
         <item>300</item>
         <item>100</item>
     </integer-array>
+
+    <!-- Today / Way out / rewards (Dec 2026), same words as /today/today.js on the site -->
+    <string name="tab_today">Today</string>
+    <string name="tab_way">Way out</string>
+    <string name="tab_progress">Progress</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
+    <string name="grains_fmt">%d grains</string>
+    <string name="level_fmt">Level %1$d · %2$s</string>
+    <string-array name="level_names">
+        <item>Hop</item>
+        <item>Flutter</item>
+        <item>Short flight</item>
+        <item>Window sill</item>
+        <item>Free</item>
+    </string-array>
+    <string-array name="week_short">
+        <item>Su</item>
+        <item>Mo</item>
+        <item>Tu</item>
+        <item>We</item>
+        <item>Th</item>
+        <item>Fr</item>
+        <item>Sa</item>
+    </string-array>
+    <string name="say_missed">Yesterday was missed. Use a rest day, or log yesterday now.</string>
+    <string name="log_today">Log today</string>
+    <string name="log_today_sub">A save or a spend · %1$dh %2$dm left</string>
+    <string name="log_more">Add another entry</string>
+    <string name="log_more_sub">A save and a spend make a full day</string>
+    <string name="rest_hint">Ill, travelling, a festival: on a rest day Kuruvi loses nothing.</string>
+    <string name="rest_btn">Rest day for yesterday</string>
+    <string name="rest_cost">%d grains</string>
+    <string name="rest_free">Free this week</string>
+    <string name="rest_done">Rest day taken. Kuruvi keeps her bar.</string>
+    <string name="next_step">Next step</string>
+    <string name="see_plan">Full plan</string>
+    <string name="way_title">Your way out</string>
+    <string name="way_none">Add your loans first. Then this page shows which one to pay first and when each one closes.</string>
+    <string name="way_now">If nothing changes</string>
+    <string name="way_road">With your savings</string>
+    <string name="way_closer">Moved closer</string>
+    <plurals name="days_n">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="way_steps">Which loan first</string>
+    <string name="way_loan_line">%1$s left · %2$s%% a year</string>
+    <string name="way_first">Attack this first. Every rupee you save goes here as a part-prepayment.</string>
+    <string name="way_then">For now, just pay the EMI on time.</string>
+    <string name="way_closes">Closes %s</string>
+    <string name="way_roll">When a loan closes, don’t spend its EMI: add it to the next loan on this list. These dates assume you do.</string>
+    <string name="way_month">This month</string>
+    <string name="way_month_line">%s saved this month</string>
+    <string name="way_move">Pay this month’s savings into %s as a part-prepayment. Ask the bank to cut the tenure, not the EMI: that saves the most interest.</string>
+    <string name="way_move_card">On the credit card, never pay only the minimum due. Everything you save goes to the card bill.</string>
+    <string name="way_tasks">Freedom tasks</string>
+    <string name="way_tasks_sub">Each one is worth 50 grains. You only do them once.</string>
+    <string-array name="task_texts">
+        <item>List every loan, card and app EMI with its interest rate</item>
+        <item>Open a separate savings account or RD just for loan money</item>
+        <item>Ask your bank in writing what part-prepayment costs</item>
+        <item>No new EMI or pay-later for 30 days</item>
+        <item>Credit card: pay the full bill, or at least more than the minimum</item>
+        <item>Make your first part-prepayment and log it here</item>
+        <item>Stuck? Talk to Noor on WhatsApp about your plan</item>
+    </string-array>
+    <string name="way_ask">WhatsApp Noor</string>
+    <string name="way_note">Estimates only. Check your bank’s terms before you prepay. Mentell never takes your money or lends money.</string>
+    <string name="rew_mate">Kuruvi’s mate came to visit</string>
+    <string name="rew_saved">Saved %s.</string>
+    <string name="rew_spent">Spend of %s logged.</string>
+    <string name="rew_full">Today is a full day.</string>
+    <string name="rew_half">Half a day. One more entry makes it full.</string>
+    <string name="rew_level_up">Level %d! Kuruvi’s wings are stronger.</string>
+    <plurals name="rew_to_next">
+        <item quantity="one">%d more day to the next level</item>
+        <item quantity="other">%d more days to the next level</item>
+    </plurals>
+    <string name="rew_grains">+%d grains</string>
+    <plurals name="rew_closer_days">
+        <item quantity="one">EMI-free date %d day closer</item>
+        <item quantity="other">EMI-free date %d days closer</item>
+    </plurals>
+    <string name="rew_closer_hours">EMI-free date %d hours closer</string>
+    <string name="rew_tell">Tell a friend</string>
+    <string name="rew_done">Done</string>
+    <string name="rew_share">I’m freeing Kuruvi from my loan cage with Mentell. Day %1$d. Try it: %2$s</string>
+    <string name="sheet_q">What happened today?</string>
+    <string name="sheet_log">Log it</string>
+    <string-array name="task_ids" translatable="false">
+        <item>list</item>
+        <item>pot</item>
+        <item>ask</item>
+        <item>nonew</item>
+        <item>card</item>
+        <item>prepay</item>
+        <item>noor</item>
+    </string-array>
 </resources>
