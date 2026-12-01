@@ -12,9 +12,10 @@ import java.util.UUID;
  *   adb shell am start -n in.co.mentell.app/co.mentell.app.MainActivity --es demo en
  */
 final class Demo {
-    static void seed(Context c, String lang) {
-        Store.wipe(c);
-        Store.setLang(c, lang);
+    static void seed(Context base, String lang) {
+        Store.wipe(base);
+        Store.setLang(base, lang);
+        Context c = Lang.wrap(base);   // category names in the chosen language
         Store.setOnboarded(c);
         List<Store.Loan> loans = new ArrayList<>();
         loans.add(loan("Bike loan", 120000, 5200, 11, 5));
