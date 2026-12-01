@@ -24,7 +24,7 @@
 <script src="/mentell-config.js"></script>
 <script src="/friends/friends.js?v=4" defer></script>
 <script src="/companion/companion.js?v=2" data-lang="ta" defer></script>
-<script src="/financial/intro.js?v=6" data-lang="ta" defer></script>
+<script src="/financial/intro.js?v=7" data-lang="ta" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=3" data-lang="ta" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
@@ -2936,6 +2936,11 @@ document.addEventListener('click', e => {
 $('#tFastAmt').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); document.querySelector('[data-fast="save"]').click(); } });
 $('#tPlanTop') && $('#tPlanTop').addEventListener('click', () => { track('cta_click', {location:'tracker_plan_top'}); go(SCREENS.indexOf(!FREE_TIER && !S.sawStand ? 'stand' : 'dashboard')); });
 
+function giftNote(html){   // [v32] a short note on top of the screen, then it goes by itself
+  const n = document.createElement('div'); n.setAttribute('role', 'status'); n.innerHTML = html;
+  n.style.cssText = 'position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:9998;background:var(--m-yellow,#FCCD04);color:var(--m-ink,#2B1840);font-weight:700;font-size:16px;line-height:1.35;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:560px;margin:0 auto;cursor:pointer';
+  n.addEventListener('click', () => n.remove()); document.body.appendChild(n); setTimeout(() => n.remove(), 9000);
+}
 /* boot */
 (function boot(){
   const target = (location.hash||'').slice(1);
@@ -2956,7 +2961,18 @@ $('#tPlanTop') && $('#tPlanTop').addEventListener('click', () => { track('cta_cl
     }
     if (r.name && !LEAD.name){ LEAD = {name:r.name, phone:LEAD.phone||''}; try{ localStorage.setItem(LEAD_KEY, JSON.stringify(LEAD)); }catch(e){} }
     $('#rsLink').hidden = true;
+    // [v32, 1 Dec 2026] say it out loud and open the plan: the gift opener never sees the Kuruvi intro's
+    // 'Rs99 already paid?' or the Login link, which ask for a number + email they don't have
+    const nm = r.name ? esc(String(r.name).trim().split(' ')[0]) + ', ' : '';
+    const till = r.access_until ? new Date(r.access_until).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) : '';
+    giftNote(r.forever || !till ? `Gift open aagiduchu! ${nm}unga full plan free. Login thevai illa.` : `Gift open aagiduchu! ${nm}unga full plan ${till} varai free. Login thevai illa.`);
+    $('#loginLink').hidden = true;
+    const ki = document.querySelector('#kIntro .ki-paid'); if (ki) ki.remove();
     if (SCREENS[cur] === 'paywall') go(cur + 1, {replace:true});
+    else if (SCREENS[cur] === 'welcome'){
+      const to = S.salary ? 'dashboard' : (S.at > 0 ? SCREENS[S.at] : 'emis');
+      track('gift_landed', {to}); go(SCREENS.indexOf(to));
+    }
   }).catch(()=>{});
   // [v21] opened from Noor's WhatsApp follow-up (?r=<token>, saved by mentell-config.js): bring that plan back, on the ₹99 screen
   let rt = null; try{ rt = sessionStorage.getItem('mm_rt'); sessionStorage.removeItem('mm_rt'); }catch(e){}

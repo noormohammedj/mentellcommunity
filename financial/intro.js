@@ -97,7 +97,7 @@
       '<button type="button" class="ki-tap" hidden>' + ICON_ON + '<span>' + T.tap + '</span></button>' +
       '<div class="ki-bot"><h2 class="ki-h">' + (h1 ? h1.textContent : 'EMI?') + '</h2><p class="ki-sub">' + T.sub + '</p>' + ((MC && MC.proofHTML(true)) || PROOF) +
       '<button type="button" class="ki-free-btn">' + LOCK + '<span>' + T.free + '</span></button>' +
-      (document.getElementById('rsLink') ? '<button type="button" class="ki-paid">' + T.paid + '</button>' : '') + '</div>';
+      (document.getElementById('rsLink') && !document.getElementById('rsLink').hidden ? '<button type="button" class="ki-paid">' + T.paid + '</button>' : '') + '</div>';
     document.body.appendChild(el);
     var root = document.documentElement, prevOv = root.style.overflow; root.style.overflow = 'hidden';
 
