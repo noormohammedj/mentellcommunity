@@ -46,6 +46,8 @@ public final class Widgets {
                 else if (s == Freedom.HALF) {
                     p.setColor(Ui.YELLOW); c.drawRoundRect(r, 2 * d, 2 * d, p);
                     p.setColor(Ui.PURPLE); c.drawRect(r.left, r.centerY(), r.right, r.bottom - 1 * d, p);
+                } else if (s == Freedom.REST) {
+                    p.setColor(Ui.PEACH); c.drawRoundRect(r, 2 * d, 2 * d, p);
                 } else if (s == Freedom.MISS) {
                     p.setColor(Ui.PEACH); c.drawRoundRect(r, 2 * d, 2 * d, p);
                     p.setColor(Ui.INK); p.setStrokeWidth(1.4f * d);
@@ -94,6 +96,69 @@ public final class Widgets {
                 v.layout(x, y, x + w, y + h);
                 x += w + gap;
                 rowH = Math.max(rowH, h);
+            }
+        }
+    }
+
+    /** The Today week strip: 7 circles (aqua = full, half aqua = half, peach dashed = rest, red slash = missed). */
+    public static class Week extends View {
+        private int[] st = new int[7];
+        private String[] labels = new String[7];
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.text.TextPaint tp = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final float d;
+
+        public Week(Context c) {
+            super(c);
+            d = c.getResources().getDisplayMetrics().density;
+            tp.setTypeface(Ui.font(c, 600));
+            tp.setTextSize(12 * c.getResources().getDisplayMetrics().scaledDensity);
+            tp.setColor(Ui.INK_SOFT);
+            tp.setTextAlign(Paint.Align.CENTER);
+        }
+
+        public void set(int[] states, String[] dayLabels) {
+            st = states;
+            labels = dayLabels;
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < 7; i++) sb.append(dayLabels[i]).append(' ').append(states[i] == Freedom.FULL ? "full" : states[i] == Freedom.HALF ? "half" : states[i] == Freedom.REST ? "rest" : states[i] == Freedom.MISS ? "missed" : "").append(", ");
+            setContentDescription(sb.toString());
+            invalidate();
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            setMeasuredDimension(MeasureSpec.getSize(w), Math.round(58 * d));
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            float cw = getWidth() / 7f, r = Math.min(16 * d, cw / 2 - 3 * d), cy = r + 3 * d;
+            for (int i = 0; i < 7; i++) {
+                float cx = cw * i + cw / 2;
+                int s = st[i];
+                p.setStyle(Paint.Style.FILL);
+                p.setColor(Ui.CARD);
+                if (s == Freedom.FULL) p.setColor(Ui.AQUA);
+                if (s == Freedom.REST) p.setColor(Ui.PEACH);
+                c.drawCircle(cx, cy, r, p);
+                if (s == Freedom.HALF) {
+                    p.setColor(Ui.AQUA);
+                    c.drawArc(new RectF(cx - r, cy - r, cx + r, cy + r), 90, 180, true, p);
+                }
+                p.setStyle(Paint.Style.STROKE);
+                boolean today = i == 6;
+                p.setStrokeWidth((today ? 2.6f : 1.5f) * d);
+                p.setColor(today ? Ui.PURPLE : s == Freedom.MISS ? Ui.LINE : Ui.INK);
+                if (s == Freedom.REST) p.setPathEffect(new android.graphics.DashPathEffect(new float[]{4 * d, 3 * d}, 0));
+                c.drawCircle(cx, cy, r - p.getStrokeWidth() / 2, p);
+                p.setPathEffect(null);
+                if (s == Freedom.MISS) {
+                    p.setColor(0xFFB0283A);
+                    p.setStrokeWidth(2 * d);
+                    c.drawLine(cx - r * 0.35f, cy + r * 0.45f, cx + r * 0.35f, cy - r * 0.45f, p);
+                }
+                if (labels[i] != null) c.drawText(labels[i], cx, cy + r + 18 * d, tp);
             }
         }
     }

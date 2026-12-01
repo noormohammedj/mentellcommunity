@@ -11,13 +11,13 @@ import java.util.Map;
 /**
  * Kuruvi's 30-day freedom bar, the same rules as /companion/companion.js on the website:
  * saved + spent in a day (or 3+ entries) = a full bar, one kind only = half a bar,
- * a missed day costs half a bar. 30 points = the cage opens and Kuruvi is free.
+ * a missed day costs half a bar, a rest day costs nothing. 30 points = the cage opens and Kuruvi is free.
  */
 public final class Freedom {
     public static final int DAYS = 30;
     public static final int BARS = 7;
 
-    public static final int FUTURE = 0, EMPTY = 1, HALF = 2, FULL = 3, MISS = 4;
+    public static final int FUTURE = 0, EMPTY = 1, HALF = 2, FULL = 3, MISS = 4, REST = 5;
 
     public int[] cells = new int[DAYS];
     public int day;            // 1..30, today's place in the cycle
@@ -54,6 +54,7 @@ public final class Freedom {
         int dayIdx = (int) ChronoUnit.DAYS.between(c0, t);
 
         Freedom f = new Freedom();
+        java.util.Set<String> rests = Store.rests(c);
         double pts = 0;
         for (int i = 0; i < DAYS; i++) {
             int[] o = by.get(c0.plusDays(i).toString());
@@ -61,6 +62,7 @@ public final class Freedom {
             if (i > dayIdx) state = FUTURE;
             else if (o != null && (o[0] + o[1] >= 3 || (o[0] > 0 && o[1] > 0))) { state = FULL; pts += 1; f.logged++; }
             else if (o != null) { state = HALF; pts += 0.5; f.logged++; }
+            else if (i < dayIdx && rests.contains(c0.plusDays(i).toString())) state = REST;   // a rest day costs nothing
             else if (i < dayIdx) { state = MISS; pts -= 0.5; f.missed++; }
             else state = EMPTY;
             f.cells[i] = state;

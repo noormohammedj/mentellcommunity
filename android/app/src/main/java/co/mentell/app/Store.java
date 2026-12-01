@@ -258,6 +258,46 @@ public final class Store {
         sp(c).edit().putString("cageStart", d).apply();
     }
 
+    /* ---------------- game: rest days, freedom tasks, grains spent (see Game.java) ---------------- */
+
+    public static java.util.Set<String> rests(Context c) {
+        return new java.util.HashSet<>(sp(c).getStringSet("rests", new java.util.HashSet<>()));
+    }
+
+    public static void addRest(Context c, String day, int cost) {
+        java.util.Set<String> r = rests(c);
+        r.add(day);
+        sp(c).edit().putStringSet("rests", r).putInt("grainsSpent", grainsSpent(c) + cost).apply();
+    }
+
+    public static int grainsSpent(Context c) {
+        return sp(c).getInt("grainsSpent", 0);
+    }
+
+    public static java.util.Set<String> tasks(Context c) {
+        return new java.util.HashSet<>(sp(c).getStringSet("tasks", new java.util.HashSet<>()));
+    }
+
+    public static void toggleTask(Context c, String id) {
+        java.util.Set<String> t = tasks(c);
+        if (!t.remove(id)) t.add(id);
+        sp(c).edit().putStringSet("tasks", t).apply();
+    }
+
+    public static boolean mateShownToday(Context c) {
+        boolean shown = today().equals(sp(c).getString("mateDay", ""));
+        if (!shown) sp(c).edit().putString("mateDay", today()).apply();
+        return shown;
+    }
+
+    public static String tab(Context c) {
+        return sp(c).getString("tab", "today");
+    }
+
+    public static void setTab(Context c, String t) {
+        sp(c).edit().putString("tab", t).apply();
+    }
+
     public static void wipe(Context c) {
         String lang = lang(c);
         sp(c).edit().clear().putString("lang", lang).apply();

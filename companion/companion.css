@@ -69,6 +69,7 @@
 .mc-seg.full::before{height:100%}
 .mc-seg.miss{background:var(--m-ink)}
 .mc-seg.miss::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--m-peach);transform:rotate(30deg)}
+.mc-seg.rest{background:var(--m-peach);border-style:dashed}
 .mc-seg.today{outline:2px solid var(--m-ink);outline-offset:1px}
 .mc-seg.today.empty{animation:mcBlink 1.2s steps(2) infinite}
 @keyframes mcBlink{50%{background:var(--m-purple)}}
