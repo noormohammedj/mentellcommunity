@@ -16,6 +16,10 @@
 
 update public.products set price_paise = 299, updated_at = now() where code = 'money_plan_usd';
 
+-- orders.channel only allowed 'checkout' and 'payment_page': PayPal orders need their own channel
+alter table public.orders drop constraint if exists orders_channel_check;
+alter table public.orders add constraint orders_channel_check check (channel = any (array['checkout'::text, 'payment_page'::text, 'paypal'::text]));
+
 create table if not exists private.paypal_ipn (
   txn_id        text primary key,
   received_at   timestamptz not null default now(),
@@ -35,7 +39,9 @@ create or replace function public.start_paypal_order(p_phone text, p_name text)
 returns jsonb language plpgsql security definer set search_path to '' as $$
 declare o jsonb; prod public.products;
 begin
-  o := public.prepare_order(p_phone, p_name, 'money_plan_usd');
+  -- the page sends foreign numbers as digits with the country code but no '+' (e.g. 819012345678); norm_phone needs the '+'
+  o := public.prepare_order(case when btrim(coalesce(p_phone, '')) ~ '^[1-9][0-9]{10,14}$' and btrim(p_phone) !~ '^91[6-9][0-9]{9}$' then '+' || btrim(p_phone) else p_phone end,
+                            p_name, 'money_plan_usd');
   select * into prod from public.products where code = 'money_plan_usd';
   update public.orders set channel = 'paypal', amount_paise = prod.price_paise, offer_id = null where id = (o ->> 'order_id')::uuid;
   return jsonb_build_object('order_id', o ->> 'order_id', 'amount_paise', prod.price_paise, 'currency', prod.currency, 'period_days', prod.period_days);
