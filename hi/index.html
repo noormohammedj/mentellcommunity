@@ -37,7 +37,7 @@
 <script src="/friends/friends.js?v=5" defer></script>
 <script src="/companion/companion.js?v=4" data-lang="hi" defer></script>
 <script src="/today/today.js?v=3" data-lang="hi" defer></script>
-<script src="/financial/intro.js?v=9" data-lang="hi" defer></script>
+<script src="/financial/intro.js?v=10" data-lang="hi" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=3" data-lang="hi" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
@@ -954,7 +954,7 @@ function PRICE(){
 }
 function money(minor, cur){ cur = cur || 'INR'; const v = minor/100, dec = minor % 100 ? 2 : 0;
   return cur === 'INR' ? '₹' + v.toLocaleString('en-IN', {minimumFractionDigits:dec, maximumFractionDigits:2}) : (cur === 'USD' ? '$' : cur + ' ') + v.toFixed(dec); }
-function showPrices(){ const p = PRICE(); $$('.p99').forEach(e=>e.textContent = p.label); window.MENTELL_MONEY = {price:p.label, cur:RG.s, demo:inr(AMT(50, 2)), india:INDIA}; const m = $('#pwMethods'); if (m) m.textContent = p.methods; }
+function showPrices(){ const p = PRICE(); $$('.p99').forEach(e=>e.textContent = p.label); window.MENTELL_MONEY = {price:p.label, cur:RG.s, demo:inr(AMT(50, 2)), india:INDIA, region:REGION, regions:Object.keys(REGIONS).map(k=>[k, REGIONS[k].n + ' (' + REGIONS[k].s.trim() + ')']), set:r=>{ track('region_change', {to:r, from:REGION, where:'intro'}); setRegion(r); }}; const m = $('#pwMethods'); if (m) m.textContent = p.methods; }
 
 /* adapt the lists and defaults to this country (India: unchanged) */
 function adaptRegion(){

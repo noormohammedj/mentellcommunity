@@ -36,6 +36,10 @@
   if (MM) SP = SP.replace('₹99', MM.price);
   var PROOF = SP ? '<p class="kr-proof">' + esc(SP).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</p>' : '';
   var MC = window.MentellCompanion || null;
+  // [v34] currency picker on the intro too (the welcome one sits under it, out of sight)
+  var MMA = window.MENTELL_MONEY || null;
+  var CURSEL = MMA && MMA.regions ? '<label class="kr-cur"><span>' + esc({ ta: 'Currency', en: 'Currency', hi: 'मुद्रा' }[LANG] || 'Currency') + '</span><select aria-label="Currency">' +
+    MMA.regions.map(function (r) { return '<option value="' + esc(r[0]) + '"' + (r[0] === MMA.region ? ' selected' : '') + '>' + esc(r[1]) + '</option>'; }).join('') + '</select></label>' : '';
 
   var CSS = '' +
     '.kr{position:fixed;inset:0;z-index:100;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:1;transition:opacity .45s;color:var(--m-ink,#0B2545);font-family:var(--m-font,Hind,system-ui,sans-serif);-webkit-tap-highlight-color:transparent;' +
@@ -95,6 +99,7 @@
     '.kr-proofbox{margin:0 0 18px}.kr-proofbox .mc-proof{margin:0}.kr-proof{font:500 15px/1.4 var(--m-font,Hind,sans-serif);margin:0}' +
     '.kr-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--m-sun,#FFC233);color:var(--m-ink,#0B2545);border:2.5px solid var(--m-ink,#0B2545);border-radius:16px;padding:15px 24px;font:700 20px/1.1 var(--m-font,Hind,sans-serif);cursor:pointer;transition:transform .15s;min-height:58px}' +
     '.kr-cta:hover{transform:translateY(-2px) rotate(-1deg)}.kr-cta svg{width:26px;height:26px}' +
+    '.kr-cur{position:absolute;top:22px;right:76px;z-index:6;display:block;font:600 14px/1.2 var(--m-font,Hind,sans-serif);color:var(--m-ink,#0B2545)}.kr-cur span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.kr-cur select{font:inherit;max-width:150px;border:2px solid var(--m-ink,#0B2545);border-radius:999px;background:#fff;color:inherit;padding:8px 10px;height:46px}' +
     '.kr-paid{display:block;margin:14px 0 0;padding:10px 0;border:0;background:none;color:var(--m-ink,#0B2545);font:600 15px/1.3 var(--m-font,Hind,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}' +
     '.kr-skip{position:absolute;right:16px;bottom:16px;z-index:6;background:#FFF6DE;color:var(--m-ink,#0B2545);border:2.5px solid var(--m-ink,#0B2545);border-radius:999px;padding:11px 18px;font:700 15px/1 var(--m-font,Hind,sans-serif);cursor:pointer}' +
     '@media (max-width:860px){' +
@@ -105,6 +110,7 @@
       '.kr-h{font-size:46px;margin-bottom:6px}.kr-sub{font-size:17px;margin-bottom:12px}.kr-proofbox{margin-bottom:12px}' +
       '.kr-cta{width:100%}.kr-paid{text-align:center;width:100%}.kr-skip{bottom:20px}' +
     '}' +
+    '.kr-cur-m{display:none}@media (max-width:860px){.kr-cur{display:none}.kr-cur.kr-cur-m{display:flex;position:static;align-items:center;gap:8px;margin:2px 0 10px}.kr-cur-m span{position:static;width:auto;height:auto;clip:auto}.kr-cur-m select{height:40px;padding:4px 10px;max-width:none}}' +
     '@media (prefers-reduced-motion:reduce){.kr *{animation:none !important;transition:none !important}}';
 
   var GEAR = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 80a48 48 0 1 0 48 48 48 48 0 0 0-48-48Zm0 80a32 32 0 1 1 32-32 32 32 0 0 1-32 32Zm109.94-52.79a8 8 0 0 0-3.89-5.4l-29.83-17-.12-33.62a8 8 0 0 0-2.83-6.08 111.91 111.91 0 0 0-36.72-20.67 8 8 0 0 0-6.46.59L128 41.85 97.88 25a8 8 0 0 0-6.47-.6 111.92 111.92 0 0 0-36.68 20.75 8 8 0 0 0-2.83 6.07l-.15 33.65-29.83 17a8 8 0 0 0-3.89 5.4 106.47 106.47 0 0 0 0 41.56 8 8 0 0 0 3.89 5.4l29.83 17 .12 33.63a8 8 0 0 0 2.83 6.08 111.91 111.91 0 0 0 36.72 20.67 8 8 0 0 0 6.46-.59L128 214.15 158.12 231a7.91 7.91 0 0 0 3.9 1 8.09 8.09 0 0 0 2.57-.42 112.1 112.1 0 0 0 36.68-20.73 8 8 0 0 0 2.83-6.07l.15-33.65 29.83-17a8 8 0 0 0 3.89-5.4 106.47 106.47 0 0 0-.03-41.52Zm-15 34.91-28.57 16.25a8 8 0 0 0-3 3c-.58 1-1.19 2.06-1.81 3.06a7.94 7.94 0 0 0-1.22 4.21l-.15 32.25a95.89 95.89 0 0 1-25.37 14.3L134 199.13a8 8 0 0 0-3.91-1h-.19c-1.21 0-2.43 0-3.64 0a8.1 8.1 0 0 0-4.1 1l-28.84 16.1A96 96 0 0 1 67.88 201l-.11-32.2a8 8 0 0 0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09 8.09 0 0 0-3-3.06l-28.6-16.29a90.49 90.49 0 0 1 0-28.26l28.52-16.28a8 8 0 0 0 3-3c.58-1 1.19-2.06 1.81-3.06a7.94 7.94 0 0 0 1.22-4.21l.15-32.25a95.89 95.89 0 0 1 25.37-14.3L122 56.87a8 8 0 0 0 4.1 1c1.21 0 2.43 0 3.64 0a8 8 0 0 0 4.1-1l28.84-16.1A96 96 0 0 1 188.12 55l.11 32.2a8 8 0 0 0 1.22 4.22c.62 1 1.23 2 1.8 3.06a8.09 8.09 0 0 0 3 3.06l28.6 16.29a90.49 90.49 0 0 1 .05 28.29Z"/></svg>';
@@ -134,6 +140,7 @@
       '<div class="kr-room">' +
         '<a class="kr-brand" href="/">mentell</a>' +
         '<button type="button" class="kr-gear" aria-label="Settings" aria-expanded="false">' + GEAR + '</button>' +
+        CURSEL +
         '<div class="kr-panel" hidden><h3>' + T.lang + '</h3><div class="kr-langs">' + langs + '</div><button type="button" class="kr-snd" aria-pressed="true"><span>' + T.sound + '</span> <b></b></button></div>' +
         '<div class="kr-floor" aria-hidden="true"></div>' +
         '<div class="kr-stage"><div class="kr-phone">' +
@@ -144,6 +151,7 @@
           '<div class="kr-art" data-s="intro" role="img" aria-label="' + esc(T.caged) + '">' + imgs + '</div>' +
         '</div></div>' +
         '<div class="kr-copy"><h2 class="kr-h">' + esc(h1 ? h1.textContent : 'EMI?') + '</h2><p class="kr-sub">' + T.sub + '</p>' +
+          CURSEL.replace('kr-cur', 'kr-cur kr-cur-m') +
           '<div class="kr-proofbox">' + ((MC && MC.proofHTML(false)) || PROOF) + '</div>' +
           '<button type="button" class="kr-cta">' + KEY + '<span>' + T.free + '</span></button>' +
           (rs && !rs.hidden ? '<button type="button" class="kr-paid">' + T.paid + '</button>' : '') + '</div>' +
@@ -237,6 +245,7 @@
     gear.addEventListener('click', function (e) { e.stopPropagation(); var o = panel.hidden; panel.hidden = !o; gear.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     el.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !gear.contains(e.target)) { panel.hidden = true; gear.setAttribute('aria-expanded', 'false'); } });
 
+    [].slice.call(el.querySelectorAll('.kr-cur select')).forEach(function (cs) { cs.addEventListener('click', function (e) { e.stopPropagation(); }); cs.addEventListener('change', function (e) { e.stopPropagation(); if (MMA && MMA.set) MMA.set(cs.value); }); });
     var paidBtn = el.querySelector('.kr-paid');
     if (paidBtn) paidBtn.addEventListener('click', function (e) {
       e.stopPropagation(); if (busy) return;
