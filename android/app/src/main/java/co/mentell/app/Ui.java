@@ -17,7 +17,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -177,10 +176,9 @@ public final class Ui {
         }
     }
 
-    /** ₹1,23,456 (Indian grouping). */
+    /** ₹1,23,456 in India, £1,234 in the UK: the person's own currency (Money). */
     public static String inr(double v) {
-        NumberFormat f = NumberFormat.getIntegerInstance(new Locale("en", "IN"));
-        return "₹" + f.format(Math.round(v));
+        return Money.fmt(v);
     }
 
     public static String plain(double v) {

@@ -123,6 +123,8 @@
     }
   };
   var T = W[LANG] || W.ta;
+  // [v34] money pages outside India: the page's own price and currency (window.MENTELL_MONEY) instead of ₹
+  (function () { var M = window.MENTELL_MONEY; if (!M || M.india) return; T = Object.assign({}, T, { storyH: String(T.storyH).replace('₹99', M.price), demoAmt: M.demo }); })();
 
   /* ---------- styles live in /companion/companion.css (colours from /mentell-theme.css) ---------- */
   var BASE = (me && me.src) ? me.src.replace(/companion\.js.*$/, '') : '/companion/';

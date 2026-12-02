@@ -66,6 +66,8 @@
     <string name="intro_skip">Loans illaama aarambi</string>
     <string name="intro_note">Free. Internet illaama-um velai seiyum. Unga panam data indha phone-a vittu pogaadhu.</string>
     <string name="set_language">MOZHI</string>
+    <string name="set_currency">CURRENCY</string>
+    <string name="set_currency_note">Neenga type panna numbers maaradhu, money sign mattum maarum.</string>
     <string name="set_reminders">REMINDERS</string>
     <string name="set_daily">Log pannalaena daily reminder</string>
     <string name="set_emi">EMI date, loan mudiyara alerts</string>
