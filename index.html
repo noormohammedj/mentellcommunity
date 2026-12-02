@@ -3,7 +3,6 @@
 <head>
 <!-- Mentell config + analytics layer: must load before the Google tag -->
 <script src="/mentell-config.js"></script>
-<script src="/friends/friends.js?v=5" defer></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
 <script>
@@ -34,125 +33,118 @@
 <meta property="og:image:alt" content="Mentell — Body. Mind. Money. Free tools for Tamil Nadu."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://mentell.co.in/og-home.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/home/scene.webp">
+<link rel="stylesheet" href="/mentell-theme.css?v=2">
+<link rel="stylesheet" href="/mentell-mono.css?v=20">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px}
-body{font-family:'Inter',sans-serif;color:var(--text);background:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{text-decoration:none;color:inherit}
+/* Home, 2 Dec 2026: one room, one phone, one line. Kuruvi flew into an EMI cage; Mentell has the key.
+   Layout follows Noor's marked reference: hand-drawn phone on the left, big name + one line + one button on the right,
+   gear top right, a wall and a floor behind, one small button bottom right. Art: /img/home (made by /tools/home-art). */
+*,*::before,*::after{box-sizing:border-box}
+html body{background:#D3EAFA;margin:0}
+.x-legal a{color:#fff}
+.room + .x-foot{margin-top:0}
+.room{--ph:min(80svh,760px);--pw:calc(var(--ph) * .475);--floor:calc(50% + var(--ph) * .14);
+  position:relative;min-height:max(100svh,640px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
+  background:#D3EAFA url(/img/home/wall.webp) repeat;background-size:640px 640px;color:var(--m-ink);font-family:var(--m-font)}
+.floor{position:absolute;left:0;right:0;top:var(--floor);bottom:0;z-index:0;
+  background:url(/img/home/floor-edge.webp) repeat-x 0 0/640px 36px,#C4552E url(/img/home/floor.webp) repeat 0 0/360px 270px}
+.brand-h{position:absolute;top:18px;left:22px;z-index:5;font:700 30px/1 var(--m-font-display);color:var(--m-ink);text-decoration:none;letter-spacing:.01em}
 
-:root{
-  --navy:#ffffff;
-  --navy-2:#f2f2f2;
-  --blue:#000000;
-  --blue-dark:#000000;
-  --blue-light:rgba(0,0,0,.10);
-  --blue-mid:#000000;
-  --teal:#000000;
-  --slate:#f2f2f2;
-  --white:#FFFFFF;
-  --text:#000000;
-  --text-muted:#635F78;
-  --text-light:#9793AA;
-  --border:rgba(26,19,48,.10);
-  --green:#16A34A;
-  --accent-gradient:#000000;
-  --radius-sm:8px;
-  --radius:14px;
-  --radius-lg:20px;
-  --shadow-lg:0 20px 60px rgba(0,0,0,.16);
-}
-.grad-text{background-image:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* gear, top right */
+.gear{position:absolute;top:16px;right:18px;z-index:6;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--m-ink);display:grid;place-items:center;cursor:pointer}
+.gear svg{width:26px;height:26px;transition:transform .5s ease}
+.gear[aria-expanded=true] svg{transform:rotate(90deg)}
+.panel{position:absolute;top:78px;right:18px;z-index:7;width:min(300px,calc(100vw - 36px));background:#FFFBF0;border:2.5px solid var(--m-ink);border-radius:22px;padding:16px 16px 12px;font-size:16px}
+.panel[hidden]{display:none}
+.panel h2{font:600 15px/1.2 var(--m-font) !important;color:var(--m-ink-soft);margin:2px 0 8px}
+.langs{display:flex;gap:6px;margin-bottom:14px}
+.langs button{flex:1;font:600 15px/1 var(--m-font);padding:10px 4px;border-radius:999px;border:2px solid var(--m-ink);background:#fff;color:var(--m-ink);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--m-ink);color:#fff}
+.snd{display:flex;align-items:center;justify-content:space-between;width:100%;font:600 16px/1 var(--m-font);padding:10px 2px;margin-bottom:8px;border:0;border-top:1.5px dashed #C9DDEF;border-bottom:1.5px dashed #C9DDEF;background:none;color:var(--m-ink);cursor:pointer}
+.snd b{font-weight:700;color:var(--m-paddy)}
+.snd[aria-pressed=false] b{color:var(--m-brick)}
+.panel nav a{display:block;padding:9px 2px;color:var(--m-ink);text-decoration:none;font-weight:600}
+.panel nav a:hover{color:var(--m-sky-deep)}
 
-/* NAV */
-.nav{position:sticky;top:0;z-index:100;height:68px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.5px;color:var(--text)}
-.nav-logo-badge{width:28px;height:28px;border-radius:8px;flex-shrink:0;background:var(--blue);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
-.nav-links{display:flex;gap:2rem;align-items:center;list-style:none}
-.nav-links a{font-size:.9rem;font-weight:500;color:var(--text-muted);transition:color .15s}
-.nav-links a:hover{color:var(--blue)}
-.nav-cta{background:var(--blue);color:#fff!important;padding:.5rem 1.25rem;border-radius:100px;font-size:.875rem;font-weight:600;transition:background .15s,transform .15s}
-.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px)}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;justify-content:center;gap:5px}
-.nav-toggle span{width:22px;height:2px;background:var(--text);display:block;transition:transform .2s ease,opacity .2s ease}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.nav-toggle.open span:nth-child(2){opacity:0}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* the phone */
+.stage{position:relative;z-index:2;display:flex;justify-content:center}
+.phone{position:relative;width:var(--pw);height:var(--ph);flex:none}
+.phone-frame{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.screen{position:absolute;left:6%;right:6%;top:10%;z-index:5;text-align:center}
+.big{font:700 calc(var(--pw) * .25)/.95 var(--m-font-display);color:transparent;-webkit-text-stroke:calc(var(--pw) * .0085) var(--m-paddy);letter-spacing:.02em;filter:url(#crayon);white-space:nowrap}
+.sub{font:500 calc(var(--pw) * .058)/1.3 var(--m-font);margin-top:calc(var(--pw) * .035);color:var(--m-ink);min-height:2.6em}
+.loop{position:relative;display:inline-grid;place-items:center;margin-top:calc(var(--pw) * .02);min-width:calc(var(--pw) * .5);height:calc(var(--pw) * .18);padding:0 calc(var(--pw) * .07);
+  font:700 calc(var(--pw) * .068)/1 var(--m-font);color:var(--m-ink);text-decoration:none;background:url(/img/home/loop.webp) center/100% 100% no-repeat;border:0;cursor:pointer;
+  transition:transform .2s ease,opacity .4s ease}
+.loop:hover{transform:rotate(-2deg) scale(1.04)}
+.loop[disabled]{opacity:.35;cursor:default}
+.loop[hidden]{display:none}
 
-/* HERO — the ONLY choice on this page */
-.home-hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5vw 80px;position:relative;overflow:hidden}
-.home-hero::after{content:'';position:absolute;top:-220px;right:-220px;width:700px;height:700px;background:none;pointer-events:none}
-.home-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,0,0,.15);border:1px solid rgba(0,0,0,.3);color:var(--teal);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.375rem 1rem;border-radius:100px;margin-bottom:1.75rem;position:relative;z-index:1}
-.home-eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:blink 2s infinite}
-.home-hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:800;color:var(--text);line-height:1.12;letter-spacing:-.03em;margin-bottom:1rem;max-width:900px;position:relative;z-index:1}
-.home-hero p{font-size:1.05rem;color:var(--text-muted);max-width:520px;font-weight:300;margin-bottom:3rem;position:relative;z-index:1}
+/* the art: every layer is the same 1000x1100 picture, stacked */
+.art{position:absolute;left:-14%;width:118%;top:37.1%;aspect-ratio:1000/1100;z-index:3;perspective:900px;cursor:pointer}
+.art img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.L-scene{z-index:1}.L-bird{z-index:2}.L-front{z-index:3}.L-door{z-index:4;transform-origin:45.2% 50%}.L-lock{z-index:5}.L-key{z-index:6}.L-fly{z-index:7}
+.L-fly{opacity:0}
+.L-bird,.L-fly,.L-door,.L-lock,.L-key{transition:transform .6s cubic-bezier(.3,.7,.3,1),opacity .35s ease}
+/* intro: door open, Kuruvi flying in from the top left */
+.art[data-s=intro] .L-bird{opacity:0}
+.art[data-s=intro] .L-fly{transform:translate(-95%,-80%) rotate(-8deg) scale(.8);opacity:0}
+.art[data-s=intro] .L-door{transform:rotateY(-78deg)}
+.art[data-s=intro] .L-lock{opacity:0;transform:translateY(-6%)}
+.art .L-key{opacity:0;transform:translateX(14%)}
+.art[data-s=flyin] .L-bird{opacity:0}
+.art[data-s=flyin] .L-fly{transition:transform 1.5s cubic-bezier(.25,.8,.35,1),opacity .2s;transform:none;opacity:1}
+.art[data-s=flyin] .L-door{transform:rotateY(-78deg)}
+.art[data-s=flyin] .L-lock{opacity:0;transform:translateY(-6%)}
+/* trapped: sitting on the perch, door shut, padlock on */
+.art[data-s=trapped] .L-fly{opacity:0;transition:none}
+.art[data-s=trapped] .L-bird{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-.5%) rotate(-1deg)}}
+/* freeing: the key goes in, the padlock drops, the door swings, Kuruvi flies out to the top */
+.art[data-s=key] .L-key{opacity:1;transform:none}
+.art[data-s=open] .L-key,.art[data-s=out] .L-key,.art[data-s=free] .L-key{opacity:0;transform:translate(0,40%) rotate(25deg);transition-duration:.9s}
+.art[data-s=open] .L-lock,.art[data-s=out] .L-lock,.art[data-s=free] .L-lock{opacity:0;transform:translate(2%,40%) rotate(35deg);transition-duration:.9s}
+.art[data-s=open] .L-door,.art[data-s=out] .L-door,.art[data-s=free] .L-door{transform:rotateY(-78deg)}
+.art[data-s=out] .L-bird,.art[data-s=free] .L-bird{opacity:0;transition:none}
+.art[data-s=out] .L-fly{opacity:1;transition:none;animation:out 1.5s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes out{0%{transform:none}28%{transform:translate(-5%,3%) scale(1.12)}62%{transform:translate(-24%,-28%) scale(1.04) rotate(-6deg)}100%{transform:translate(0,-37.5%) scale(1)}}
+.art[data-s=free] .L-fly{opacity:0;transition:none}
+.art[data-s=free] .L-top{opacity:1;animation:hop 1.8s ease-in-out infinite}
+.L-top{z-index:8;opacity:0;transform:translate(0,-37.5%)}
+@keyframes hop{0%,100%{transform:translate(0,-37.5%)}12%{transform:translate(0,-39.5%) rotate(-4deg)}24%{transform:translate(0,-37.5%)}}
+.art.wiggle .L-lock{animation:wig .4s ease 2}
+@keyframes wig{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}}
 
-/* PILLAR PICKER */
-.pillar-grid{width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative;z-index:1}
-.pillar-card{display:block;background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem 1.75rem;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;text-align:left}
-.pillar-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background-image:var(--accent-gradient);opacity:0;transition:opacity .25s ease}
-.pillar-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--blue)}
-.pillar-card:hover::before{opacity:1}
-.pillar-icon{width:56px;height:56px;border-radius:14px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;transition:background .25s ease,transform .25s ease}
-.pillar-card:hover .pillar-icon{background:var(--blue);transform:scale(1.06)}
-.pillar-icon svg{width:26px;height:26px;stroke:var(--blue);fill:none;transition:stroke .25s ease}
-.pillar-card:hover .pillar-icon svg{stroke:#fff}
-.pillar-name{font-size:1.2rem;font-weight:800;color:var(--text);letter-spacing:-.02em;margin-bottom:.5rem}
-.pillar-desc{font-size:.875rem;color:var(--text-muted);line-height:1.6;font-weight:300;margin-bottom:1.25rem}
-.pillar-link{font-size:.82rem;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:.4rem}
-.pillar-link .arrow{transition:transform .25s ease;display:inline-block}
-.pillar-card:hover .pillar-link .arrow{transform:translateX(4px)}
+/* the words on the right */
+.copy{position:relative;z-index:2;max-width:560px;padding:0 6vw 0 2vw;transform:translateY(-4%)}
+.copy h1{font:700 clamp(72px,9vw,132px)/.9 var(--m-font-display) !important;color:var(--m-ink);letter-spacing:.005em;margin:0 0 18px}
+.copy p{font:500 clamp(18px,1.5vw,21px)/1.55 var(--m-font);color:var(--m-ink);margin:0 0 26px;max-width:30em}
+:lang(hi) .copy p{line-height:1.7}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--m-sun);color:var(--m-ink);border:2.5px solid var(--m-ink);border-radius:16px;padding:14px 22px;font:700 19px/1.1 var(--m-font);text-decoration:none;transition:transform .15s ease}
+.cta:hover{transform:translateY(-2px) rotate(-1deg)}
+.cta small{display:block;font:600 13px/1.2 var(--m-font);opacity:.8}
+.pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:22px;background:#FFFBF0;border-radius:999px;padding:10px 18px;font:500 16px/1.2 var(--m-font)}
+.pill a{color:var(--m-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.pill i{font-style:normal;color:var(--m-ink-soft)}
+.chip{display:flex;width:max-content;align-items:center;gap:8px;margin-top:14px;background:#fff;border-radius:10px;padding:7px 12px;font:600 14px/1.2 var(--m-font);color:var(--m-ink)}
+.chip b{color:var(--m-paddy);font:700 18px/1 var(--m-font-display)}
+.talk{position:absolute;right:18px;bottom:18px;z-index:6;background:#FFF6DE;color:var(--m-ink);border:2.5px solid var(--m-ink);border-radius:999px;padding:11px 18px;font:700 15px/1 var(--m-font);text-decoration:none}
+.talk:hover{background:#fff}
+@media (prefers-reduced-motion:reduce){.art *,.gear svg{animation:none !important;transition:none !important}}
 
-.pillar-card{display:flex;flex-direction:column}
-.pillar-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem}
-.pillar-top .pillar-icon{margin-bottom:0}
-.pillar-chip{font-size:.7rem;font-weight:700;letter-spacing:.04em;color:var(--green);background:rgba(22,163,74,.10);border:1px solid rgba(22,163,74,.25);padding:.25rem .6rem;border-radius:100px;white-space:nowrap}
-.pillar-for-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:.5rem}
-.pillar-for{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.4rem}
-.pillar-for li{font-size:.85rem;color:var(--text);line-height:1.45;padding-left:1.4rem;position:relative}
-.pillar-for li::before{content:'✓';position:absolute;left:0;top:0;color:var(--blue);font-weight:800}
-.pillar-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--blue);color:#fff;font-weight:700;font-size:.92rem;padding:.8rem 1rem;border-radius:100px;transition:background .2s ease,box-shadow .2s ease}
-.pillar-btn .arrow{display:inline-block;transition:transform .25s ease}
-.pillar-card:hover .pillar-btn{background:var(--blue-dark);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.pillar-card:hover .pillar-btn .arrow{transform:translateX(4px)}
-.pillar-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-/* HOW IT WORKS */
-.how{width:100%;max-width:1100px;display:flex;align-items:center;gap:1rem;margin-top:2.5rem;position:relative;z-index:1}
-.how-step{display:flex;align-items:center;gap:.6rem;text-align:left;font-size:.88rem;color:var(--text-muted);flex:1}
-.how-step b{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.85rem}
-.how-line{flex:0 0 32px;height:1px;background:var(--border)}
-
-/* FOOTER */
-footer{background:var(--navy);border-top:1px solid var(--border);padding:2.5rem 5vw}
-.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
-.footer-logo{font-size:1.25rem;font-weight:800;color:var(--text);letter-spacing:-.025em}
-.footer-logo span{color:var(--blue-mid)}
-footer p{font-size:.85rem;color:var(--text-light)}
-.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
-.footer-links a{font-size:.85rem;color:var(--text-muted);transition:color .15s}
-.footer-links a:hover{color:var(--blue-mid)}
-
-/* WA STICKY */
-.wa-sticky{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:float 3s ease-in-out infinite}
-.wa-sticky:hover{animation:none;transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,.55)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.wa-sticky svg{width:28px;height:28px;fill:#fff}
-
-@media(max-width:900px){
-  .nav-toggle{display:flex}
-  .nav-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:fixed;top:68px;left:0;right:0;z-index:99;background:var(--navy);border-bottom:1px solid var(--border);max-height:0;overflow:hidden;opacity:0;padding:0 5vw;transition:max-height .25s ease,opacity .2s ease,padding .25s ease}
-  .nav-links.open{max-height:420px;opacity:1;padding:.5rem 5vw 1.5rem}
-  .nav-links li{width:100%}
-  .nav-links a{display:block;padding:.9rem 0;width:100%;border-bottom:1px solid var(--border)}
-  .nav-links .nav-cta{display:inline-block;margin-top:1rem;border-bottom:none;padding:.7rem 1.5rem}
-  .pillar-grid{grid-template-columns:1fr}
-  .how{flex-direction:column;align-items:flex-start;gap:.75rem}
-  .how-line{display:none}
-  .home-hero{padding:100px 6vw 60px;min-height:auto}
-  .footer-inner{flex-direction:column;text-align:center}
-  .footer-links{justify-content:center}
+/* phones and narrow windows: phone on top, words below on a paper note */
+@media (max-width:860px){
+  .room{--ph:min(66svh,560px);grid-template-columns:1fr;align-items:start;padding:76px 0 90px;min-height:0}
+  .floor{top:calc(76px + var(--ph) * .64)}
+  .copy{transform:none;margin:28px 16px 0;padding:22px 20px 20px;background:#FFFBF0;border:2.5px solid var(--m-ink);border-radius:22px;max-width:none}
+  .copy h1{font-size:64px !important;margin-bottom:10px}
+  .copy p{font-size:18px;margin-bottom:20px}
+  .cta{width:100%;justify-content:center}
+  .pill{background:none;padding:0;margin-top:18px}
+  .chip{background:var(--m-tint)}
+  .talk{bottom:24px;right:16px}
 }
 </style>
 <script type="application/ld+json">
@@ -163,99 +155,74 @@ footer p{font-size:.85rem;color:var(--text-light)}
  {"@type":"WebSite","@id":"https://mentell.co.in/#website","url":"https://mentell.co.in/","name":"Mentell","inLanguage":"en-IN","publisher":{"@id":"https://mentell.co.in/#org"}}
 ]}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/mentell-theme.css?v=2">
-<link rel="stylesheet" href="/mentell-mono.css?v=20">
 </head>
 <body>
-<header class="x-top"><div class="x-top-in"><a class="x-brand" href="/">mentell</a><nav aria-label="Mentell"><a href="/financial/">Money</a><a href="/physical/">Body</a><a href="/mental/">Mind</a><a href="/business/">Business</a><a href="/coaching/">Noor kooda</a></nav><a class="x-btn" href="/financial/">Free plan</a></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<!-- NAV -->
-<nav class="nav">
-  <a href="/" class="nav-logo" style="text-decoration:none">
-    <div class="nav-logo-badge">m</div>
-    mentell<span style="color:var(--blue)">.</span>community
-  </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span><span></span>
+<main class="room" id="room">
+  <a class="brand-h" href="/">mentell</a>
+  <button class="gear" id="gear" type="button" aria-label="Settings and menu" aria-expanded="false" aria-controls="panel">
+    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 80a48 48 0 1 0 48 48 48.05 48.05 0 0 0-48-48Zm0 80a32 32 0 1 1 32-32 32 32 0 0 1-32 32Zm88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06 107.6 107.6 0 0 0-10.88-26.25 8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6 107.29 107.29 0 0 0-26.25-10.86 8 8 0 0 0-7.06 1.48L130.16 40q-2.16-.06-4.32 0L107.2 25.11a8 8 0 0 0-7.06-1.48 107.6 107.6 0 0 0-26.25 10.88 8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94 107.71 107.71 0 0 0-10.87 26.25 8 8 0 0 0 1.49 7.06L40 125.84q-.06 2.16 0 4.32L25.11 148.8a8 8 0 0 0-1.48 7.06 107.6 107.6 0 0 0 10.88 26.25 8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6 107.71 107.71 0 0 0 26.25 10.87 8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48 107.21 107.21 0 0 0 26.25-10.88 8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94 107.71 107.71 0 0 0 10.87-26.25 8 8 0 0 0-1.49-7.06Zm-16.1-6.5a73.93 73.93 0 0 1 0 8.68 8 8 0 0 0 1.74 5.48l14.19 17.73a91.57 91.57 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64 74.11 74.11 0 0 1-6.14 6.14 8 8 0 0 0-2.64 5.1l-2.51 22.58a91.32 91.32 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a73.93 73.93 0 0 1-8.68 0 8 8 0 0 0-5.48 1.74l-17.78 14.2a91.57 91.57 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1 74.11 74.11 0 0 1-6.14-6.14 8 8 0 0 0-5.1-2.64l-22.58-2.52a91.32 91.32 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48 73.93 73.93 0 0 1 0-8.68 8 8 0 0 0-1.74-5.48L40.2 100.45a91.57 91.57 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64 74.11 74.11 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.32 91.32 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74 73.93 73.93 0 0 1 8.68 0 8 8 0 0 0 5.48-1.74l17.77-14.19a91.57 91.57 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1 74.11 74.11 0 0 1 6.14 6.14 8 8 0 0 0 5.1 2.64l22.58 2.51a91.32 91.32 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></svg>
   </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="/physical/">Physical</a></li>
-    <li><a href="/mental/">Mental</a></li>
-    <li><a href="/financial/">Financial</a></li>
-    <li><a href="/about/">About</a></li>
-    <li><a href="https://chat.whatsapp.com/Jqjs0nPE7RY7Rt5lJ3nIKo" target="_blank" class="nav-cta">Get Started →</a></li>
-  </ul>
-</nav>
-
-<!-- HERO: the one choice -->
-<section class="home-hero">
-  <div class="home-eyebrow"><span></span> <i data-paid-text="Tamil-first · 2 minutes to start" style="font-style:normal">Free tools · No signup · 2 minutes</i></div>
-  <h1>Body. Mind. Money.<br>Where do you want to <span class="grad-text">start today?</span></h1>
-  <p data-paid-text="Pick the one problem bothering you most right now. Tap that card and start in 2 minutes.">Pick the one problem bothering you most right now. Tap that card, get your free result in 2 minutes.</p>
-
-  <div data-friend="home" style="margin-left:auto;margin-right:auto"></div>
-  <div class="pillar-grid">
-    <a href="/physical/" class="pillar-card" data-pillar="physical">
-      <div class="pillar-top">
-        <div class="pillar-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M4 9l3-3 3 3-3 3-3-3zm10 10l3-3 3 3-3 3-3-3zM3 17l4 4M17 3l4 4"/></svg></div>
-        <span class="pillar-chip" data-paid-text="₹499 plan">Free · 1 min</span>
-      </div>
-      <div class="pillar-name">Physical Wellness</div>
-      <div class="pillar-desc">BMR calculator + 21-day Tamil Nadu diet plan. Real home food, no starving.</div>
-      <div class="pillar-for-label">Tap this if…</div>
-      <ul class="pillar-for">
-        <li>Weight is not moving, whatever you try</li>
-        <li>Confused what to eat — idli, rice, chapati?</li>
-        <li>No energy by evening</li>
-      </ul>
-      <div class="pillar-btn"><i data-paid-text="Get my diet plan" style="font-style:normal">Get my free diet plan</i> <span class="arrow">→</span></div>
-    </a>
-    <a href="/mental/" class="pillar-card" data-pillar="mental">
-      <div class="pillar-top">
-        <div class="pillar-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V16h8v-1.3A7 7 0 0012 2z"/></svg></div>
-        <span class="pillar-chip">Free · 2 min</span>
-      </div>
-      <div class="pillar-name">Mental Wellness</div>
-      <div class="pillar-desc">Burnout Risk Assessment. See what is driving your stress + one step to fix it today.</div>
-      <div class="pillar-for-label">Tap this if…</div>
-      <ul class="pillar-for">
-        <li>Always tired, even after sleeping</li>
-        <li>Sunday night-la Monday tension</li>
-        <li>Small things irritate you fast</li>
-      </ul>
-      <div class="pillar-btn">Check my burnout score <span class="arrow">→</span></div>
-    </a>
-    <a href="/financial/" class="pillar-card" data-pillar="financial">
-      <div class="pillar-top">
-        <div class="pillar-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h11l4 4v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M16 12a2 2 0 100 .01"/></svg></div>
-        <span class="pillar-chip" data-paid-text="₹99 plan">Free · 2 min</span>
-      </div>
-      <div class="pillar-name">Financial Wellness</div>
-      <div class="pillar-desc">Lifestyle Leak Calculator. Find where your salary leaks + what one change becomes in 10 years.</div>
-      <div class="pillar-for-label">Tap this if…</div>
-      <ul class="pillar-for">
-        <li>Salary gone by the 20th</li>
-        <li>Swiggy, chai, subscriptions add up</li>
-        <li>Want to save, but it never happens</li>
-      </ul>
-      <div class="pillar-btn">Find my money leaks <span class="arrow">→</span></div>
-    </a>
+  <div class="panel" id="panel" hidden>
+    <h2 data-t="langH">Language</h2>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ta" aria-pressed="false">Tanglish</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+    <button class="snd" id="snd" type="button" aria-pressed="true"><span data-t="sound">Kuruvi sound</span> <b data-t="on">On</b></button>
+    <nav aria-label="Mentell">
+      <a href="/financial/" data-money data-t="nMoney">Money: EMI-free plan</a>
+      <a href="/physical/" data-t="nBody">Body: 21-day diet plan</a>
+      <a href="/mental/" data-t="nMind">Mind: burnout check</a>
+      <a href="/business/" data-t="nBiz">Business: leak report</a>
+      <a href="/class/" data-t="nClass">Live class</a>
+      <a href="/coaching/" data-t="nCoach">3 months with Noor</a>
+      <a href="/about/" data-t="nAbout">About Noor</a>
+    </nav>
   </div>
 
-  <div class="how">
-    <div class="how-step"><b>1</b><span>Pick one card above</span></div>
-    <div class="how-line"></div>
-    <div class="how-step"><b>2</b><span data-paid-text="Get your plan in 2 min">Get your free result in 2 min</span></div>
-    <div class="how-line"></div>
-    <div class="how-step"><b>3</b><span>Want help sticking to it? Join our 90-day coaching</span></div>
-  </div>
-</section>
-<script>/* [v26] free tier off (mentell-config.js freeTier:false): swap the "Free" wording on Money and Body */
-(function(){ if ((window.MENTELL_CONFIG||{}).freeTier !== false) return; document.querySelectorAll('[data-paid-text]').forEach(function(e){ e.textContent = e.getAttribute('data-paid-text'); }); })();</script>
+  <div class="floor" aria-hidden="true"></div>
 
-<!-- FOOTER -->
-<p style="text-align:center;padding:18px 16px;font-size:15px">Money plan in: <a href="/financial/">Tamil</a> · <a href="/en/">English</a> · <a href="/hi/">हिन्दी</a></p>
+  <div class="stage">
+    <div class="phone">
+      <img class="phone-frame" src="/img/home/phone.webp" alt="" width="760" height="1600">
+      <div class="screen">
+        <div class="big" aria-hidden="true">₹0 EMI</div>
+        <div class="sub" id="sub" aria-live="polite" data-t="sub">Kuruvi's goal</div>
+        <button class="loop" id="freeBtn" type="button" disabled data-t="free">Free me</button>
+        <a class="loop" id="turnBtn" href="/financial/" data-money hidden data-t="turn">Your turn →</a>
+      </div>
+      <div class="art" id="art" data-s="intro" role="img" aria-label="A sparrow, Kuruvi, sits locked in a brass cage with an EMI tag. A yellow key opens the padlock and Kuruvi flies out.">
+        <img class="L-scene" src="/img/home/scene.webp" alt="" width="1000" height="1100">
+        <img class="L-bird" src="/img/home/bird.webp" alt="" width="1000" height="1100">
+        <img class="L-front" src="/img/home/front.webp" alt="" width="1000" height="1100">
+        <img class="L-door" src="/img/home/door.webp" alt="" width="1000" height="1100">
+        <img class="L-lock" src="/img/home/lock.webp" alt="" width="1000" height="1100">
+        <img class="L-key" src="/img/home/key.webp" alt="" width="1000" height="1100">
+        <img class="L-fly" src="/img/home/bird-fly.webp" alt="" width="1000" height="1100">
+        <img class="L-top" src="/img/home/bird.webp" alt="" width="1000" height="1100">
+      </div>
+    </div>
+  </div>
+
+  <div class="copy">
+    <h1>Mentell</h1>
+    <p data-t="line">Kuruvi flew into an EMI cage. Mentell finds your EMI-free date and opens the cage with one small saving a day.</p>
+    <a class="cta" id="cta" href="/financial/" data-money><span><span data-t="cta">Find my EMI-free date</span><small data-t="ctaSmall">3 minutes to start</small></span> <span aria-hidden="true">→</span></a>
+    <nav class="pill" aria-label="More from Mentell">
+      <a href="/physical/" data-pillar="physical" data-t="pBody">Body</a><i>·</i>
+      <a href="/mental/" data-pillar="mental" data-t="pMind">Mind</a><i>·</i>
+      <a href="/business/" data-pillar="business" data-t="pBiz">Business</a><i>·</i>
+      <a href="/coaching/" data-pillar="coaching" data-t="pNoor">Noor kooda</a>
+    </nav>
+    <span class="chip"><b>150+</b> <span data-t="chip">joined in November</span></span>
+  </div>
+
+  <a class="talk" id="talk" href="https://wa.me/919629843122?text=Would%20like%20to%20join%20mentell%20because%20i%20want%20to%20improve%20myself" target="_blank" rel="noopener" data-t="talk">Talk to Noor</a>
+</main>
+
 <footer class="x-foot"><div class="x-foot-in">
   <a class="x-brand" href="/">mentell</a>
   <div class="x-cols">
@@ -265,51 +232,98 @@ footer p{font-size:.85rem;color:var(--text-light)}
     <div><b>Community</b><a href="https://chat.whatsapp.com/Jqjs0nPE7RY7Rt5lJ3nIKo" target="_blank" rel="noopener">WhatsApp group</a><a href="https://www.instagram.com/mentell.community/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@Noormohammed.j" target="_blank" rel="noopener">YouTube</a></div>
     <div><b>Mentell</b><a href="/about/">About Noor</a><a href="https://wa.me/919629843122" target="_blank" rel="noopener">WhatsApp Noor</a></div>
   </div>
-  <p class="x-legal">© 2026 Mentell, Tamil Nadu. Estimates only, not financial or medical advice.</p>
+  <p class="x-legal">© 2026 Mentell, Tamil Nadu. Estimates only, not financial or medical advice. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a></p>
 </div></footer>
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">mentell<span>.</span>community</div>
-    <p>© 2026 Mentell Community. Reconstruct Body. Rebuild Mind.</p>
-    <div class="footer-links">
-      <a href="/about/">About</a>
-      <a href="https://www.instagram.com/mentell.community/" target="_blank">Instagram</a>
-      <a href="https://chat.whatsapp.com/Jqjs0nPE7RY7Rt5lJ3nIKo" target="_blank">WhatsApp</a>
-      <a href="https://www.youtube.com/@Noormohammed.j" target="_blank">YouTube</a>
-    </div>
-  </div>
-</footer>
 
-<!-- WA STICKY -->
-<a href="https://wa.me/919629843122?text=Would%20like%20to%20join%20mentell%20because%20i%20want%20to%20improve%20myself" target="_blank" class="wa-sticky" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
-
-<script>
-/* GA4: which pillar do visitors pick from the home page? (Reports → Events → pillar_select) */
-document.querySelectorAll('.pillar-card[data-pillar]').forEach(function(card){
-  card.addEventListener('click', function(){
-    if(typeof gtag === 'function'){ gtag('event','pillar_select',{pillar:card.dataset.pillar, from:'home'}); }
-  });
-});
-</script>
 <script>
 (function(){
-  var toggle = document.getElementById('navToggle');
-  var links = document.getElementById('navLinks');
-  if(!toggle || !links) return;
-  toggle.addEventListener('click', function(){
-    var isOpen = links.classList.toggle('open');
-    toggle.classList.toggle('open', isOpen);
-    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-  links.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      links.classList.remove('open');
-      toggle.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
-  });
+  var T = {
+    ta: { sub:"Kuruvi-yoda goal", free:"Free pannu", turn:"Ippo unga turn →", subFree:"Kuruvi free aachu!",
+      line:"Kuruvi EMI cage-la maatikichu. Mentell unga EMI-free date-a kaatum, dhinam oru chinna saving-la cage-a thirakkum.",
+      cta:"En EMI-free date paarunga", ctaSmall:"3 nimisham podhum", pBody:"Body", pMind:"Mind", pBiz:"Business", pNoor:"Noor kooda",
+      chip:"per November-la join pannanga", talk:"Noor kitta pesunga", langH:"Mozhi", sound:"Kuruvi sound", on:"On", off:"Off",
+      nMoney:"Money: EMI-free plan", nBody:"Body: 21-day diet plan", nMind:"Mind: burnout check", nBiz:"Business: leak report", nClass:"Live class", nCoach:"3 maasam Noor kooda", nAbout:"Noor pathi", money:"/financial/" },
+    en: { sub:"Kuruvi's goal", free:"Free me", turn:"Your turn →", subFree:"Kuruvi is free!",
+      line:"Kuruvi flew into an EMI cage. Mentell finds your EMI-free date and opens the cage with one small saving a day.",
+      cta:"Find my EMI-free date", ctaSmall:"3 minutes to start", pBody:"Body", pMind:"Mind", pBiz:"Business", pNoor:"3 months with Noor",
+      chip:"joined in November", talk:"Talk to Noor", langH:"Language", sound:"Kuruvi sound", on:"On", off:"Off",
+      nMoney:"Money: EMI-free plan", nBody:"Body: 21-day diet plan", nMind:"Mind: burnout check", nBiz:"Business: leak report", nClass:"Live class", nCoach:"3 months with Noor", nAbout:"About Noor", money:"/en/" },
+    hi: { sub:"कुरुवी का लक्ष्य", free:"आज़ाद करो", turn:"अब आपकी बारी →", subFree:"कुरुवी आज़ाद है!",
+      line:"हमारी कुरुवी EMI के पिंजरे में फँस गई। Mentell आपकी EMI-मुक्त तारीख दिखाता है और रोज़ की छोटी बचत से पिंजरा खोलता है।",
+      cta:"मेरी EMI-मुक्त तारीख देखें", ctaSmall:"शुरू करने में 3 मिनट", pBody:"शरीर", pMind:"मन", pBiz:"बिज़नेस", pNoor:"Noor के साथ 3 महीने",
+      chip:"लोग नवंबर में जुड़े", talk:"Noor से बात करें", langH:"भाषा", sound:"कुरुवी की आवाज़", on:"चालू", off:"बंद",
+      nMoney:"पैसा: EMI-मुक्त प्लान", nBody:"शरीर: 21 दिन का डाइट प्लान", nMind:"मन: बर्नआउट जाँच", nBiz:"बिज़नेस: लीक रिपोर्ट", nClass:"लाइव क्लास", nCoach:"Noor के साथ 3 महीने", nAbout:"Noor के बारे में", money:"/hi/" }
+  };
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function ga(n,p){ if (typeof gtag === 'function') gtag('event', n, p || {}); }
+  var art = document.getElementById('art'), sub = document.getElementById('sub');
+  var freeBtn = document.getElementById('freeBtn'), turnBtn = document.getElementById('turnBtn');
+  var gear = document.getElementById('gear'), panel = document.getElementById('panel'), snd = document.getElementById('snd');
+  var q = (location.search.match(/[?&]lang=(ta|en|hi)/) || [])[1];
+  var nav = (navigator.language || '').toLowerCase();
+  var lang = q || lsGet('mentell_lang') || (nav.indexOf('hi') === 0 ? 'hi' : 'ta');
+  if (!T[lang]) lang = 'ta';
+  var isFree = false;
+
+  function apply(l){
+    lang = l; var t = T[l];
+    document.documentElement.lang = l === 'hi' ? 'hi' : 'en-IN';
+    document.querySelectorAll('[data-t]').forEach(function(e){ var k = e.getAttribute('data-t'); if (t[k] != null) e.textContent = t[k]; });
+    if (isFree) sub.textContent = t.subFree;
+    document.querySelectorAll('[data-money]').forEach(function(a){ a.setAttribute('href', t.money); });
+    document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
+    paintSound();
+  }
+
+  /* sound: the same chirps as the money pages; shares their mute switch (mf_mute) */
+  var muted = lsGet('mf_mute') === '1';
+  function paintSound(){ snd.setAttribute('aria-pressed', muted ? 'false' : 'true'); snd.querySelector('b').textContent = T[lang][muted ? 'off' : 'on']; }
+  function chirp(n){ if (muted) return; try { var a = new Audio('/kuruvi/c' + n + '.mp3'); a.volume = .7; a.play().catch(function(){}); } catch(e){} }
+
+  /* the little story: Kuruvi flies in, gets locked in; "Free me" brings the key */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(s){ art.setAttribute('data-s', s); }
+  function trapped(){ set('trapped'); freeBtn.disabled = false; }
+  function intro(){
+    if (reduce) return trapped();
+    requestAnimationFrame(function(){ set('flyin'); });
+    setTimeout(trapped, 1650);
+  }
+  function release(){
+    if (isFree || freeBtn.disabled) return;
+    freeBtn.disabled = true; isFree = true;
+    ga('home_free_kuruvi', { lang: lang });
+    if (reduce){ set('free'); done(); return; }
+    set('key');
+    setTimeout(function(){ art.classList.add('wiggle'); }, 500);
+    setTimeout(function(){ art.classList.remove('wiggle'); set('open'); chirp(5); }, 1300);
+    setTimeout(function(){ set('out'); chirp(1); }, 2000);
+    setTimeout(function(){ set('free'); done(); chirp(3); }, 3500);
+  }
+  function done(){
+    sub.textContent = T[lang].subFree;
+    freeBtn.hidden = true; turnBtn.hidden = false;
+  }
+  freeBtn.addEventListener('click', release);
+  art.addEventListener('click', function(){ if (!isFree) release(); else chirp(2); });
+
+  /* gear menu */
+  function openPanel(o){ panel.hidden = !o; gear.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  gear.addEventListener('click', function(){ openPanel(panel.hidden); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') openPanel(false); });
+  document.addEventListener('click', function(e){ if (!panel.hidden && !panel.contains(e.target) && !gear.contains(e.target)) openPanel(false); });
+  document.querySelectorAll('.langs button').forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.lang); lsSet('mentell_lang', b.dataset.lang); ga('home_lang', { lang: b.dataset.lang }); }); });
+  snd.addEventListener('click', function(){ muted = !muted; lsSet('mf_mute', muted ? '1' : '0'); paintSound(); if (!muted) chirp(2); });
+
+  /* GA: what people pick from home */
+  document.getElementById('cta').addEventListener('click', function(){ ga('cta_click', { cta: 'home_main', lang: lang }); });
+  turnBtn.addEventListener('click', function(){ ga('cta_click', { cta: 'home_your_turn', lang: lang }); });
+  document.getElementById('talk').addEventListener('click', function(){ ga('cta_click', { cta: 'home_talk_noor', lang: lang }); });
+  document.querySelectorAll('[data-pillar]').forEach(function(a){ a.addEventListener('click', function(){ ga('pillar_select', { pillar: a.dataset.pillar, from: 'home' }); }); });
+
+  apply(lang);
+  if (document.readyState === 'complete') intro(); else window.addEventListener('load', intro);
 })();
 </script>
 </body>

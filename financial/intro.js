@@ -1,81 +1,112 @@
-/* Mentell money pages: full-screen Kuruvi intro on the welcome screen.
-   The sparrow flies into a "Loan trap" cage (with its sound), then "Click here to free me" plays the
-   clip backwards (it flies out) and opens the calculator.
-   Browsers never allow autoplay WITH sound until the visitor has touched the site, so it tries with
-   sound first and, if that is refused, plays muted with a big "Tap for sound" that restarts it with sound.
-   Used by /financial/ (ta), /en/ and /hi/: <script src="/financial/intro.js?v=1" data-lang="ta" defer></script> */
+/* Mentell money pages: the Kuruvi room on the welcome screen (v8, 2 Dec 2026).
+   Same look as the home page (Noor's marked reference): a hand-drawn phone on the left with Kuruvi
+   locked in a brass EMI cage, the words and one yellow button on the right, a gear top right
+   (language, sound), a wall and a red-oxide floor. Kuruvi chirps while caged. "Free me" brings the
+   Mentell key: the padlock drops, the door opens, Kuruvi flies out singing, and the calculator opens.
+   Art: /img/home (drawn by /tools/home-art). Chirps: /kuruvi/c1-c5.mp3 + MentellFriends.sfx.
+   Browsers block sound until the visitor touches the page, so the first tap anywhere turns it on.
+   Used by /financial/ (ta), /en/ and /hi/: <script src="/financial/intro.js?v=8" data-lang="ta" defer></script>
+   Keeps the old contract: fires 'kuruvi:intro-done', clicks #next when freed, paid link, Skip, GA names. */
 (function () {
   'use strict';
   var me = document.currentScript;
   var LANG = (me && me.dataset.lang) || 'ta';
-  var M = '/financial/media/';
+  var A = '/img/home/';
   var T = {
-    ta: { sub: 'Kuruvi maadhiri neengalum loan trap-la maatikiteengala? Veliya varalaam.', free: 'Click here to free me', tap: 'Sound-ku tap pannunga', skip: 'Skip', on: 'Sound on', off: 'Sound off', caged: 'Kuruvi loan trap-la maatikichu', paid: '\u20B999 already pay panniteengala? Plan open pannunga' },
-    en: { sub: 'Stuck in a loan trap like Kuruvi? Let\'s get you out.', free: 'Click here to free me', tap: 'Tap for sound', skip: 'Skip', on: 'Sound on', off: 'Sound off', caged: 'Kuruvi is stuck in the loan trap', paid: 'Already paid \u20B999? Open my plan' },
-    hi: { sub: 'क्या आप भी कुरुवी की तरह लोन के जाल में फँसे हैं? चलिए बाहर निकलें।', free: 'क्लिक करें, मुझे आज़ाद करें', tap: 'आवाज़ के लिए टैप करें', skip: 'छोड़ें', on: 'Sound on', off: 'Sound off', caged: 'कुरुवी लोन के जाल में फँस गई', paid: '\u20B999 दे चुके हैं? अपना प्लान खोलें' }
+    ta: { sub: 'Kuruvi maadhiri neengalum loan trap-la maatikiteengala? Veliya varalaam.', free: 'Kuruvi-a free pannunga', loop: 'Free pannu', goal: 'Kuruvi-yoda goal', freed: 'Kuruvi free aachu!',
+      tap: 'Sound-ku tap pannunga', skip: 'Skip', sound: 'Kuruvi sound', on: 'On', off: 'Off', lang: 'Mozhi', caged: 'Kuruvi loan trap-la maatikichu', paid: '₹99 already pay panniteengala? Plan open pannunga' },
+    en: { sub: 'Stuck in a loan trap like Kuruvi? Let\'s get you out.', free: 'Free Kuruvi', loop: 'Free me', goal: 'Kuruvi\'s goal', freed: 'Kuruvi is free!',
+      tap: 'Tap for sound', skip: 'Skip', sound: 'Kuruvi sound', on: 'On', off: 'Off', lang: 'Language', caged: 'Kuruvi is stuck in the loan trap', paid: 'Already paid ₹99? Open my plan' },
+    hi: { sub: 'क्या आप भी कुरुवी की तरह लोन के जाल में फँसे हैं? चलिए बाहर निकलें।', free: 'कुरुवी को आज़ाद करें', loop: 'आज़ाद करो', goal: 'कुरुवी का लक्ष्य', freed: 'कुरुवी आज़ाद है!',
+      tap: 'आवाज़ के लिए टैप करें', skip: 'छोड़ें', sound: 'कुरुवी की आवाज़', on: 'चालू', off: 'बंद', lang: 'भाषा', caged: 'कुरुवी लोन के जाल में फँस गई', paid: '₹99 दे चुके हैं? अपना प्लान खोलें' }
   }[LANG] || null;
   if (!T) return;
 
   function track(n, p) { try { if (typeof window.gtag === 'function') window.gtag('event', n, Object.assign({ page: 'financial', lang: LANG }, p || {})); } catch (e) {} }
   function sfx(n, a) { try { var F = window.MentellFriends; if (F && F.sfx) F.sfx(n, a); } catch (e) {} }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // [v30] social proof from mentell-config.js (salesProof), the same line the welcome and the Rs99 screen show
+  // [v30] social proof (mentell-config.js salesProof); [v31] /companion/companion.js draws it as flip digits
   var SP = ((window.MENTELL_CONFIG || {}).salesProof || {})[LANG] || '';
-  var PROOF = SP ? '<p class="ki-proof"><i></i><span>' + String(SP).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</span></p>' : '';
-  /* [v31] /companion/companion.js (loaded just before this file) draws the buyers count as flip digits */
+  var PROOF = SP ? '<p class="kr-proof">' + esc(SP).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</p>' : '';
   var MC = window.MentellCompanion || null;
+
   var CSS = '' +
-    '.ki{position:fixed;inset:0;z-index:100;background:var(--m-night,#2B1840);color:var(--m-cream,#F5E6CC);overflow:hidden;font-family:var(--f,Hind,system-ui,sans-serif);-webkit-tap-highlight-color:transparent;opacity:1;transition:opacity .45s}' +
-    '.ki.out{opacity:0;pointer-events:none}' +
-    '.ki-bg{position:absolute;inset:-40px;background:url(' + M + 'kuruvi-trap.jpg) center/cover;filter:blur(22px) brightness(.55);transform:scale(1.1)}' +
-    '.ki-frame{position:absolute;left:50%;top:50%;transform-origin:50% 50%;transition:transform 1.1s cubic-bezier(.65,0,.25,1);background:var(--m-night,#2B1840) url(' + M + 'kuruvi-trap.jpg) center/cover}' +
-    '.ki-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}' +
-    '.ki-free{opacity:0;transition:opacity .15s}.ki.freeing .ki-free{opacity:1}' +
-    '.ki-flash{position:absolute;inset:0;background:var(--m-cream,#F5E6CC);opacity:0;pointer-events:none}.ki.freeing .ki-flash{animation:kiFlash .5s ease-out}' +
-    '@keyframes kiFlash{0%{opacity:.8}100%{opacity:0}}' +
-    '.ki.shake .ki-frame video{animation:kiShake .45s}' +
-    '@keyframes kiShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}' +
-    '.ki-scrim{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(43,24,64,.94) 0,rgba(43,24,64,.78) 38%,rgba(43,24,64,0) 100%);pointer-events:none;opacity:.35;transition:opacity .6s}' +
-    '.ki.caged .ki-scrim{opacity:1}' +
-    '.ki-topbar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(to bottom,rgba(43,24,64,.6),rgba(43,24,64,0))}' +
-    '.ki-brand{font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:20px;color:var(--m-cream,#F5E6CC);text-decoration:none}' +
-    '.ki-tools{display:flex;gap:8px}' +
-    '.ki-chip{appearance:none;border:1.5px solid rgba(245,230,204,.7);background:rgba(43,24,64,.35);color:var(--m-cream,#F5E6CC);font:inherit;font-size:14px;font-weight:600;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}' +
-    '.ki-chip svg{width:18px;height:18px}' +
-    '.ki-tap{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);appearance:none;border:0;background:var(--m-cream,#F5E6CC);color:var(--m-ink,#2B1840);font:inherit;font-weight:800;font-size:17px;padding:14px 20px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 0 0 0 rgba(245,230,204,.6);animation:kiPulse 1.6s infinite;white-space:nowrap}' +
-    '.ki-tap svg{width:24px;height:24px}' +
-    '.ki-tap[hidden]{display:none}' +
-    '@keyframes kiPulse{0%{box-shadow:0 0 0 0 rgba(245,230,204,.55)}100%{box-shadow:0 0 0 22px rgba(245,230,204,0)}}' +
-    '.ki-bot{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(22px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}' +
-    '.ki-h{font-weight:800;font-stretch:75%;letter-spacing:-.02em;line-height:.95;font-size:clamp(44px,13vw,84px);margin:0 0 8px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}' +
-    '.ki-sub{font-size:clamp(16px,4.4vw,20px);line-height:1.35;color:rgba(245,230,204,.86);margin:0 0 18px;max-width:30ch;opacity:0;transform:translateY(16px);transition:opacity .5s .12s,transform .5s .12s}' +
-    '.ki.caged .ki-h,.ki.caged .ki-sub{opacity:1;transform:none}' +
-    '.ki .mc-proof{margin:-4px 0 16px;opacity:0;transition:opacity .5s .2s}.ki.caged .mc-proof{opacity:1}.ki .mc-flip{font-size:34px}' +
-    '.ki-proof{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;color:rgba(245,230,204,.9);margin:-8px 0 16px;max-width:34ch}.ki-proof b{color:var(--m-cream,#F5E6CC)}.ki-proof > i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--m-yellow,#FCCD04);box-shadow:0 0 0 4px rgba(252,205,4,.25)}' +
-    '.ki-free-btn{appearance:none;position:relative;overflow:hidden;width:100%;min-height:66px;padding:16px 18px;border:0;background:var(--m-yellow,#FCCD04);color:var(--m-ink,#2B1840);font:inherit;font-weight:800;font-stretch:100%;font-size:clamp(17px,5vw,22px);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;opacity:0;transform:translateY(24px) scale(.96);pointer-events:none;transition:opacity .4s .25s,transform .45s .25s cubic-bezier(.2,1.5,.4,1)}' +
-    '.ki.caged .ki-free-btn{opacity:1;transform:none;pointer-events:auto}' +
-    /* [v28] buyers on a new phone/browser: the way back to their plan is on the first screen, from the first second */
-    '.ki-paid{appearance:none;display:block;margin:14px auto 0;padding:10px 6px;border:0;background:none;color:var(--m-cream,#F5E6CC);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}' +
-    '.ki-free-btn::before{content:"";position:absolute;inset:5px;border:2px solid rgba(43,24,64,.55);pointer-events:none;animation:kiRing 1.4s ease-out infinite}' +
-    '.ki-free-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:kiShine 2.2s ease-in-out infinite}' +
-    '.ki-free-btn svg{flex:none;width:34px;height:34px;padding:4px;background:var(--m-ink,#2B1840);color:var(--m-yellow,#FCCD04);animation:kiLock 2.2s ease-in-out infinite}' +
-    '.ki-free-btn.go .ki-shackle{transform:translate(0,-34px) rotate(-14deg);transform-origin:165px 80px;transition:transform .25s}' +
-    '.ki-free-btn.go::before,.ki-free-btn.go::after,.ki-free-btn.go svg{animation:none}' +
-    '@keyframes kiRing{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.03,1.25)}}' +
-    '@keyframes kiShine{0%,55%{left:-60%}100%{left:130%}}' +
-    '@keyframes kiLock{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-12deg)}78%{transform:rotate(10deg)}82%{transform:rotate(-8deg)}86%{transform:rotate(6deg)}90%{transform:rotate(0)}}' +
-    '@media (min-width:900px) and (min-aspect-ratio:5/4){.ki-bot{left:6vw;right:auto;margin:0;padding-bottom:7vh;max-width:520px}.ki-scrim{height:100%;width:62%;right:auto;background:linear-gradient(to right,rgba(43,24,64,.9),rgba(43,24,64,0))}}' +
-    '@media (prefers-reduced-motion:reduce){.ki-tap,.ki-free-btn::before,.ki-free-btn::after,.ki-free-btn svg{animation:none}.ki-frame{transition:none}}';
+    '.kr{position:fixed;inset:0;z-index:100;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:1;transition:opacity .45s;color:var(--m-ink,#0B2545);font-family:var(--m-font,Hind,system-ui,sans-serif);-webkit-tap-highlight-color:transparent;' +
+      '--ph:min(80svh,760px);--pw:calc(var(--ph)*.475);background:#D3EAFA url(' + A + 'wall.webp) repeat;background-size:640px 640px}' +
+    '.kr *{box-sizing:border-box}.kr.out{opacity:0;pointer-events:none}' +
+    '.kr-room{position:relative;min-height:max(100svh,600px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden}' +
+    '.kr-floor{position:absolute;left:0;right:0;top:calc(50% + var(--ph)*.14);bottom:0;background:url(' + A + 'floor-edge.webp) repeat-x 0 0/640px 36px,#C4552E url(' + A + 'floor.webp) repeat 0 0/360px 270px}' +
+    '.kr-brand{position:absolute;top:16px;left:20px;z-index:5;font:700 28px/1 var(--m-font-display,Khand,sans-serif);color:var(--m-ink,#0B2545);text-decoration:none}' +
+    '.kr-gear{position:absolute;top:14px;right:16px;z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--m-ink,#0B2545);display:grid;place-items:center;cursor:pointer;padding:0}' +
+    '.kr-gear svg{width:25px;height:25px;transition:transform .5s}.kr-gear[aria-expanded=true] svg{transform:rotate(90deg)}' +
+    '.kr-panel{position:absolute;top:74px;right:16px;z-index:7;width:min(290px,calc(100vw - 32px));background:#FFFBF0;border:2.5px solid var(--m-ink,#0B2545);border-radius:22px;padding:14px 14px 10px;font-size:16px}' +
+    '.kr-panel[hidden]{display:none}.kr-panel h3{font:600 14px/1.2 var(--m-font,Hind,sans-serif);color:var(--m-ink-soft,#3D5878);margin:0 0 8px}' +
+    '.kr-langs{display:flex;gap:6px;margin-bottom:12px}.kr-langs a{flex:1;text-align:center;font:600 15px/1 var(--m-font,Hind,sans-serif);padding:10px 4px;border-radius:999px;border:2px solid var(--m-ink,#0B2545);background:#fff;color:var(--m-ink,#0B2545);text-decoration:none}' +
+    '.kr-langs a[aria-current=page]{background:var(--m-ink,#0B2545);color:#fff}' +
+    '.kr-snd{display:flex;align-items:center;justify-content:space-between;width:100%;font:600 16px/1 var(--m-font,Hind,sans-serif);padding:12px 2px;border:0;border-top:1.5px dashed #C9DDEF;background:none;color:var(--m-ink,#0B2545);cursor:pointer}' +
+    '.kr-snd b{color:var(--m-paddy,#1E7F48)}.kr-snd[aria-pressed=false] b{color:var(--m-brick,#B93C12)}' +
+    '.kr-stage{position:relative;z-index:2;display:flex;justify-content:center}' +
+    '.kr-phone{position:relative;width:var(--pw);height:var(--ph);flex:none}' +
+    '.kr-frame{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}' +
+    '.kr-screen{position:absolute;left:6%;right:6%;top:10%;z-index:5;text-align:center}' +
+    '.kr-big{font:700 calc(var(--pw)*.25)/.95 var(--m-font-display,Khand,sans-serif);color:transparent;-webkit-text-stroke:calc(var(--pw)*.0085) var(--m-paddy,#1E7F48);letter-spacing:.02em;filter:url(#krCrayon);white-space:nowrap}' +
+    '.kr-goal{font:500 calc(var(--pw)*.058)/1.3 var(--m-font,Hind,sans-serif);margin-top:calc(var(--pw)*.035);min-height:1.4em}' +
+    '.kr-loop{display:inline-grid;place-items:center;margin-top:calc(var(--pw)*.03);min-width:calc(var(--pw)*.5);height:calc(var(--pw)*.18);padding:0 calc(var(--pw)*.07);font:700 calc(var(--pw)*.068)/1 var(--m-font,Hind,sans-serif);color:var(--m-ink,#0B2545);background:url(' + A + 'loop.webp) center/100% 100% no-repeat;border:0;cursor:pointer;transition:transform .2s,opacity .4s}' +
+    '.kr-loop:hover{transform:rotate(-2deg) scale(1.04)}.kr-loop[disabled]{opacity:.35;cursor:default}' +
+    '.kr-tap{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);z-index:9;white-space:nowrap;border:2px solid var(--m-ink,#0B2545);background:#fff;color:var(--m-ink,#0B2545);border-radius:999px;padding:8px 14px;font:700 14px/1 var(--m-font,Hind,sans-serif);display:flex;gap:6px;align-items:center;cursor:pointer;animation:krPulse 1.6s infinite}' +
+    '.kr-tap svg{width:18px;height:18px}.kr-tap[hidden]{display:none}' +
+    '@keyframes krPulse{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-100%) scale(1.06)}}' +
+    '.kr-art{position:absolute;left:-14%;width:118%;top:37.1%;aspect-ratio:1000/1100;z-index:3;perspective:900px;cursor:pointer}' +
+    '.kr-art img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}' +
+    '.L-scene{z-index:1}.L-bird{z-index:2}.L-front{z-index:3}.L-door{z-index:4;transform-origin:45.2% 50%}.L-lock{z-index:5}.L-key{z-index:6}.L-fly{z-index:7;opacity:0}' +
+    '.L-bird,.L-fly,.L-door,.L-lock,.L-key{transition:transform .6s cubic-bezier(.3,.7,.3,1),opacity .35s ease}' +
+    '.kr-art[data-s=intro] .L-bird,.kr-art[data-s=flyin] .L-bird{opacity:0}' +
+    '.kr-art[data-s=intro] .L-fly{transform:translate(-95%,-80%) rotate(-8deg) scale(.8)}' +
+    '.kr-art[data-s=intro] .L-door,.kr-art[data-s=flyin] .L-door{transform:rotateY(-78deg)}' +
+    '.kr-art[data-s=intro] .L-lock,.kr-art[data-s=flyin] .L-lock{opacity:0;transform:translateY(-6%)}' +
+    '.kr-art .L-key{opacity:0;transform:translateX(14%)}' +
+    '.kr-art[data-s=flyin] .L-fly{transition:transform 1.5s cubic-bezier(.25,.8,.35,1),opacity .2s;transform:none;opacity:1}' +
+    '.kr-art[data-s=trapped] .L-bird{animation:krBob 2.6s ease-in-out infinite}' +
+    '.kr-art.rattle .L-bird{animation:krRattle .45s ease}' +
+    '@keyframes krBob{0%,100%{transform:none}50%{transform:translateY(-.5%) rotate(-1deg)}}' +
+    '@keyframes krRattle{0%,100%{transform:none}20%{transform:translateX(-1.5%) rotate(-4deg)}50%{transform:translateX(1.5%) rotate(4deg)}80%{transform:translateX(-1%)}}' +
+    '.kr-art[data-s=key] .L-key{opacity:1;transform:none}' +
+    '.kr-art.wiggle .L-lock{animation:krWig .4s ease 2}@keyframes krWig{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}}' +
+    '.kr-art[data-s=open] .L-key,.kr-art[data-s=out] .L-key,.kr-art[data-s=free] .L-key{opacity:0;transform:translate(0,40%) rotate(25deg);transition-duration:.9s}' +
+    '.kr-art[data-s=open] .L-lock,.kr-art[data-s=out] .L-lock,.kr-art[data-s=free] .L-lock{opacity:0;transform:translate(2%,40%) rotate(35deg);transition-duration:.9s}' +
+    '.kr-art[data-s=open] .L-door,.kr-art[data-s=out] .L-door,.kr-art[data-s=free] .L-door{transform:rotateY(-78deg)}' +
+    '.kr-art[data-s=out] .L-bird,.kr-art[data-s=free] .L-bird{opacity:0;transition:none}' +
+    '.kr-art[data-s=out] .L-fly{opacity:1;transition:none;animation:krOut 1.5s cubic-bezier(.3,.6,.3,1) forwards}' +
+    '@keyframes krOut{0%{transform:none}28%{transform:translate(-5%,3%) scale(1.12)}62%{transform:translate(-24%,-28%) scale(1.04) rotate(-6deg)}100%{transform:translate(0,-37.5%)}}' +
+    '.L-top{z-index:8;opacity:0;transform:translate(0,-37.5%)}' +
+    '.kr-art[data-s=free] .L-top{opacity:1;animation:krHop 1.8s ease-in-out infinite}' +
+    '@keyframes krHop{0%,100%{transform:translate(0,-37.5%)}12%{transform:translate(0,-39.5%) rotate(-4deg)}24%{transform:translate(0,-37.5%)}}' +
+    '.kr-copy{position:relative;z-index:2;max-width:560px;padding:0 6vw 0 2vw;transform:translateY(-4%)}' +
+    '.kr-h{font:700 clamp(56px,6.4vw,96px)/.92 var(--m-font-display,Khand,sans-serif);margin:0 0 14px;color:var(--m-ink,#0B2545)}' +
+    ':lang(hi) .kr-h{line-height:1.15}' +
+    '.kr-sub{font:500 clamp(18px,1.5vw,21px)/1.5 var(--m-font,Hind,sans-serif);margin:0 0 18px;max-width:30em}' +
+    '.kr-proofbox{margin:0 0 18px}.kr-proofbox .mc-proof{margin:0}.kr-proof{font:500 15px/1.4 var(--m-font,Hind,sans-serif);margin:0}' +
+    '.kr-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--m-sun,#FFC233);color:var(--m-ink,#0B2545);border:2.5px solid var(--m-ink,#0B2545);border-radius:16px;padding:15px 24px;font:700 20px/1.1 var(--m-font,Hind,sans-serif);cursor:pointer;transition:transform .15s;min-height:58px}' +
+    '.kr-cta:hover{transform:translateY(-2px) rotate(-1deg)}.kr-cta svg{width:26px;height:26px}' +
+    '.kr-paid{display:block;margin:14px 0 0;padding:10px 0;border:0;background:none;color:var(--m-ink,#0B2545);font:600 15px/1.3 var(--m-font,Hind,sans-serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}' +
+    '.kr-skip{position:absolute;right:16px;bottom:16px;z-index:6;background:#FFF6DE;color:var(--m-ink,#0B2545);border:2.5px solid var(--m-ink,#0B2545);border-radius:999px;padding:11px 18px;font:700 15px/1 var(--m-font,Hind,sans-serif);cursor:pointer}' +
+    '@media (max-width:860px){' +
+      '.kr{--ph:min(54svh,520px)}' +
+      '.kr-room{grid-template-columns:1fr;align-items:start;padding:70px 0 84px;min-height:100svh}' +
+      '.kr-floor{top:calc(70px + var(--ph)*.64)}' +
+      '.kr-copy{transform:none;margin:18px 14px 0;padding:18px 18px 14px;background:#FFFBF0;border:2.5px solid var(--m-ink,#0B2545);border-radius:22px;max-width:none}' +
+      '.kr-h{font-size:46px;margin-bottom:6px}.kr-sub{font-size:17px;margin-bottom:12px}.kr-proofbox{margin-bottom:12px}' +
+      '.kr-cta{width:100%}.kr-paid{text-align:center;width:100%}.kr-skip{bottom:20px}' +
+    '}' +
+    '@media (prefers-reduced-motion:reduce){.kr *{animation:none !important;transition:none !important}}';
 
-  var ICON_ON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M48 96h40l56-48v160l-56-48H48z" fill="currentColor"/><path d="M184 96a48 48 0 0 1 0 64M208 72a80 80 0 0 1 0 112" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="square"/></svg>';
-  var ICON_OFF = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M48 96h40l56-48v160l-56-48H48z" fill="currentColor"/><path d="M176 104l48 48M224 104l-48 48" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="square"/></svg>';
-  var LOCK = '<svg viewBox="0 0 256 256" aria-hidden="true"><path class="ki-shackle" d="M88 112V80a40 40 0 0 1 77.5-14" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="square"/><rect x="40" y="112" width="176" height="112" fill="none" stroke="currentColor" stroke-width="20"/><rect x="118" y="148" width="20" height="40" fill="currentColor"/></svg>';
-
-  function srcs(name) {
-    var t = document.createElement('video');
-    var av1 = t.canPlayType && t.canPlayType('video/webm; codecs="av01.0.04M.08, opus"');
-    return M + name + (av1 ? '.webm' : '.mp4');
-  }
+  var GEAR = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 80a48 48 0 1 0 48 48 48 48 0 0 0-48-48Zm0 80a32 32 0 1 1 32-32 32 32 0 0 1-32 32Zm109.94-52.79a8 8 0 0 0-3.89-5.4l-29.83-17-.12-33.62a8 8 0 0 0-2.83-6.08 111.91 111.91 0 0 0-36.72-20.67 8 8 0 0 0-6.46.59L128 41.85 97.88 25a8 8 0 0 0-6.47-.6 111.92 111.92 0 0 0-36.68 20.75 8 8 0 0 0-2.83 6.07l-.15 33.65-29.83 17a8 8 0 0 0-3.89 5.4 106.47 106.47 0 0 0 0 41.56 8 8 0 0 0 3.89 5.4l29.83 17 .12 33.63a8 8 0 0 0 2.83 6.08 111.91 111.91 0 0 0 36.72 20.67 8 8 0 0 0 6.46-.59L128 214.15 158.12 231a7.91 7.91 0 0 0 3.9 1 8.09 8.09 0 0 0 2.57-.42 112.1 112.1 0 0 0 36.68-20.73 8 8 0 0 0 2.83-6.07l.15-33.65 29.83-17a8 8 0 0 0 3.89-5.4 106.47 106.47 0 0 0-.03-41.52Zm-15 34.91-28.57 16.25a8 8 0 0 0-3 3c-.58 1-1.19 2.06-1.81 3.06a7.94 7.94 0 0 0-1.22 4.21l-.15 32.25a95.89 95.89 0 0 1-25.37 14.3L134 199.13a8 8 0 0 0-3.91-1h-.19c-1.21 0-2.43 0-3.64 0a8.1 8.1 0 0 0-4.1 1l-28.84 16.1A96 96 0 0 1 67.88 201l-.11-32.2a8 8 0 0 0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09 8.09 0 0 0-3-3.06l-28.6-16.29a90.49 90.49 0 0 1 0-28.26l28.52-16.28a8 8 0 0 0 3-3c.58-1 1.19-2.06 1.81-3.06a7.94 7.94 0 0 0 1.22-4.21l.15-32.25a95.89 95.89 0 0 1 25.37-14.3L122 56.87a8 8 0 0 0 4.1 1c1.21 0 2.43 0 3.64 0a8 8 0 0 0 4.1-1l28.84-16.1A96 96 0 0 1 188.12 55l.11 32.2a8 8 0 0 0 1.22 4.22c.62 1 1.23 2 1.8 3.06a8.09 8.09 0 0 0 3 3.06l28.6 16.29a90.49 90.49 0 0 1 .05 28.29Z"/></svg>';
+  var SOUND = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M48 96h40l56-48v160l-56-48H48z" fill="currentColor"/><path d="M184 96a48 48 0 0 1 0 64M208 72a80 80 0 0 1 0 112" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></svg>';
+  var KEY = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216.57 39.43a80 80 0 0 0-132.66 81.35L28.69 176A15.86 15.86 0 0 0 24 187.31V216a16 16 0 0 0 16 16h32a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 8-8v-16h16a8 8 0 0 0 5.66-2.34l9.56-9.57A79.73 79.73 0 0 0 160 176h.1a80 80 0 0 0 56.47-136.57ZM180 92a16 16 0 1 1 16-16 16 16 0 0 1-16 16Z"/></svg>';
+  var LAYERS = ['scene', 'bird', 'front', 'door', 'lock', 'key'];
 
   var started = false;
   function start() {
@@ -83,111 +114,132 @@
     var wl = document.querySelector('.scr[data-s="welcome"]');
     var h1 = document.getElementById('hWelcome');
     var cn = navigator.connection || {};
-    var lite = !!(cn.saveData || /(^|-)2g$/.test(cn.effectiveType || '') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
+    var lite = !!(cn.saveData || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var el = document.createElement('div');
-    el.className = 'ki'; el.id = 'kIntro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', T.caged);
+    el.className = 'kr'; el.id = 'kIntro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', T.caged);
+    var langs = [['ta', '/financial/', 'Tanglish'], ['en', '/en/', 'English'], ['hi', '/hi/', 'हिन्दी']].map(function (l) {
+      return '<a href="' + l[1] + '" hreflang="' + l[0] + '"' + (l[0] === LANG ? ' aria-current="page"' : '') + '>' + l[2] + '</a>';
+    }).join('');
+    var imgs = LAYERS.map(function (n) { return '<img class="L-' + n + '" src="' + A + n + '.webp" alt="" width="1000" height="1100">'; }).join('') +
+      '<img class="L-fly" src="' + A + 'bird-fly.webp" alt="" width="1000" height="1100"><img class="L-top" src="' + A + 'bird.webp" alt="" width="1000" height="1100">';
+    var rs = document.getElementById('rsLink');
     el.innerHTML =
-      '<div class="ki-bg"></div>' +
-      '<div class="ki-frame"><video class="ki-v" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="' + M + 'kuruvi-trap.jpg"></video>' +
-      '<video class="ki-free" muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><i class="ki-flash"></i></div>' +
-      '<div class="ki-scrim"></div>' +
-      '<div class="ki-topbar"><span class="ki-brand">mentell</span><div class="ki-tools"><button type="button" class="ki-chip ki-snd"></button><button type="button" class="ki-chip ki-skip">' + T.skip + '</button></div></div>' +
-      '<button type="button" class="ki-tap" hidden>' + ICON_ON + '<span>' + T.tap + '</span></button>' +
-      '<div class="ki-bot"><h2 class="ki-h">' + (h1 ? h1.textContent : 'EMI?') + '</h2><p class="ki-sub">' + T.sub + '</p>' + ((MC && MC.proofHTML(true)) || PROOF) +
-      '<button type="button" class="ki-free-btn">' + LOCK + '<span>' + T.free + '</span></button>' +
-      (document.getElementById('rsLink') && !document.getElementById('rsLink').hidden ? '<button type="button" class="ki-paid">' + T.paid + '</button>' : '') + '</div>';
+      '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krCrayon"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>' +
+      '<div class="kr-room">' +
+        '<a class="kr-brand" href="/">mentell</a>' +
+        '<button type="button" class="kr-gear" aria-label="Settings" aria-expanded="false">' + GEAR + '</button>' +
+        '<div class="kr-panel" hidden><h3>' + T.lang + '</h3><div class="kr-langs">' + langs + '</div><button type="button" class="kr-snd" aria-pressed="true"><span>' + T.sound + '</span> <b></b></button></div>' +
+        '<div class="kr-floor" aria-hidden="true"></div>' +
+        '<div class="kr-stage"><div class="kr-phone">' +
+          '<button type="button" class="kr-tap" hidden>' + SOUND + '<span>' + T.tap + '</span></button>' +
+          '<img class="kr-frame" src="' + A + 'phone.webp" alt="" width="760" height="1600">' +
+          '<div class="kr-screen"><div class="kr-big" aria-hidden="true">₹0 EMI</div><div class="kr-goal" aria-live="polite">' + T.goal + '</div>' +
+          '<button type="button" class="kr-loop" disabled>' + T.loop + '</button></div>' +
+          '<div class="kr-art" data-s="intro" role="img" aria-label="' + esc(T.caged) + '">' + imgs + '</div>' +
+        '</div></div>' +
+        '<div class="kr-copy"><h2 class="kr-h">' + esc(h1 ? h1.textContent : 'EMI?') + '</h2><p class="kr-sub">' + T.sub + '</p>' +
+          '<div class="kr-proofbox">' + ((MC && MC.proofHTML(false)) || PROOF) + '</div>' +
+          '<button type="button" class="kr-cta">' + KEY + '<span>' + T.free + '</span></button>' +
+          (rs && !rs.hidden ? '<button type="button" class="kr-paid">' + T.paid + '</button>' : '') + '</div>' +
+        '<button type="button" class="kr-skip">' + T.skip + '</button>' +
+      '</div>';
     document.body.appendChild(el);
     var root = document.documentElement, prevOv = root.style.overflow; root.style.overflow = 'hidden';
 
-    var frame = el.querySelector('.ki-frame'), v = el.querySelector('.ki-v'), fv = el.querySelector('.ki-free');
-    var snd = el.querySelector('.ki-snd'), tap = el.querySelector('.ki-tap'), btn = el.querySelector('.ki-free-btn'), skip = el.querySelector('.ki-skip');
-    var caged = false, zoomOut = false, busy = false, closed = false, played = false;
+    var art = el.querySelector('.kr-art'), goal = el.querySelector('.kr-goal'), loop = el.querySelector('.kr-loop'), cta = el.querySelector('.kr-cta');
+    var gear = el.querySelector('.kr-gear'), panel = el.querySelector('.kr-panel'), snd = el.querySelector('.kr-snd'), tap = el.querySelector('.kr-tap'), skip = el.querySelector('.kr-skip');
+    var caged = false, busy = false, closed = false, timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function set(s) { art.setAttribute('data-s', s); }
 
-    /* the frame is sized to cover the screen; on tall screens it zooms out once the bird is caged so the whole cage shows */
-    function layout() {
-      var W = window.innerWidth, H = window.innerHeight, w = Math.max(W, H * 16 / 9), h = w * 9 / 16;
-      frame.style.width = w + 'px'; frame.style.height = h + 'px';
-      var tall = W / H < 1.25, s = 1, dy = 0;
-      if (zoomOut && tall) { s = W / w; dy = -H * 0.1; }
-      frame.style.transform = 'translate(-50%,-50%) translateY(' + dy + 'px) scale(' + s + ')';
+    /* ---- sound: real chirps (mp3) + the Web Audio key/flap from friends.js; shares the mute switch with kuruvi.js ---- */
+    var muted = lsGet('mf_mute') === '1', unlocked = false, chirpT = null;
+    var clips = [1, 2, 3, 4, 5].map(function (n) { var a = new Audio(); a.preload = 'auto'; a.src = '/kuruvi/c' + n + '.mp3'; return a; });
+    function paintSound() { snd.setAttribute('aria-pressed', muted ? 'false' : 'true'); snd.querySelector('b').textContent = muted ? T.off : T.on; }
+    function chirp(n) {
+      if (muted || !unlocked) return;
+      var a = clips[(n || (1 + Math.floor(Math.random() * 4))) - 1]; if (!a) return;
+      try { a.currentTime = 0; a.volume = .8; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
     }
-    layout(); window.addEventListener('resize', layout);
-
-    function sndLabel() { snd.innerHTML = (v.muted ? ICON_OFF + T.off : ICON_ON + T.on); snd.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); }
-    function setCaged(why) {
-      if (caged) return; caged = true; zoomOut = true; layout();
-      el.classList.add('caged'); tap.hidden = true;
-      if (MC && MC.arm) setTimeout(function () { MC.arm(el); }, 500);   // [v31] the 150+ flip counter starts once the words are up
-      track('mm_freeme_show', { why: why });
-      if (!v.muted) sfx('clink');
+    /* while caged, Kuruvi calls out every few seconds */
+    function callLoop() { clearTimeout(chirpT); if (closed || !caged || busy) return; chirp(); chirpT = setTimeout(callLoop, 3200 + Math.random() * 2600); }
+    function unlock(fromTap) {
+      if (unlocked) return;
+      unlocked = true; tap.hidden = true;
+      if (fromTap) track('mm_intro_sound', { at: caged ? 'caged' : 'flying' });
+      if (caged) callLoop(); else chirp(3);
     }
-    function loadFree() { if (fv.src || lite) return; fv.src = srcs('kuruvi-free'); fv.preload = 'auto'; try { fv.load(); } catch (e) {} }
-    function onPlay() { if (played) return; played = true; track('mm_intro_play', { sound: v.muted ? 'muted' : 'on' }); loadFree(); }
-
-    if (lite) { v.removeAttribute('preload'); setCaged('lite'); sndLabel(); }
-    else {
-      v.src = srcs('kuruvi-trap');
-      v.addEventListener('playing', onPlay);
-      v.addEventListener('timeupdate', function () { if (v.currentTime >= 4.3) setCaged('caged'); });
-      v.addEventListener('ended', function () { setCaged('ended'); });
-      v.addEventListener('error', function () { setCaged('error'); });
-      setTimeout(function () { if (!played) setCaged('slow'); }, 4000);   // weak signal: never hold them on a frozen frame
-      setTimeout(function () { setCaged('timer'); }, 9500);
-      v.muted = false;
-      var p = v.play();
-      var muteAndPlay = function () { v.muted = true; tap.hidden = false; sndLabel(); var q = v.play(); if (q && q.catch) q.catch(function () { setCaged('blocked'); }); };
-      if (p && p.then) p.then(function () { sndLabel(); }, muteAndPlay); else sndLabel();
+    /* try sound straight away; browsers usually say no until the first touch */
+    if (!muted) {
+      try {
+        var probe = clips[2]; probe.volume = .8;
+        var pr = probe.play();
+        if (pr && pr.then) pr.then(function () { unlocked = true; if (caged) callLoop(); }, function () { tap.hidden = false; });
+      } catch (e) { tap.hidden = false; }
     }
-
-    function soundOn() {
-      if (!v.muted) return;
-      v.muted = false; tap.hidden = true; sndLabel(); track('mm_intro_sound', { at: Math.round(v.currentTime * 10) / 10 });
-      if (!caged || v.ended) { try { v.currentTime = 0; } catch (e) {} if (caged) { caged = false; zoomOut = false; el.classList.remove('caged'); layout(); } }
-      var q = v.play(); if (q && q.catch) q.catch(function () {});
-    }
-    tap.addEventListener('click', function (e) { e.stopPropagation(); soundOn(); });
+    paintSound();
     snd.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (v.muted) { soundOn(); return; }
-      v.muted = true; sndLabel();
+      e.stopPropagation(); muted = !muted; lsSet('mf_mute', muted ? '1' : '0'); paintSound();
+      if (!muted) { tap.hidden = true; unlocked = true; chirp(2); if (caged) callLoop(); } else clearTimeout(chirpT);
     });
-    /* tap anywhere on the picture: first tap turns the sound on; once caged, Kuruvi rattles the cage */
-    el.addEventListener('click', function (e) {
-      if (busy || e.target.closest('button')) return;
-      if (v.muted && !lite) { soundOn(); return; }
-      if (caged) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); sfx('clink'); sfx('chirp', 3); track('mm_intro_rattle'); }
-    });
+    tap.addEventListener('click', function (e) { e.stopPropagation(); muted = false; lsSet('mf_mute', '0'); paintSound(); unlock(true); });
+
+    /* ---- the story ---- */
+    function setCaged(why) {
+      if (caged || busy) return; caged = true; set('trapped'); loop.disabled = false;
+      if (MC && MC.arm) later(function () { MC.arm(el); }, 300);
+      track('mm_freeme_show', { why: why });
+      sfx('clink'); callLoop();
+    }
+    if (lite) setCaged('lite');
+    else {
+      var go = function () { requestAnimationFrame(function () { set('flyin'); later(function () { chirp(1); }, 300); }); later(function () { setCaged('caged'); }, 1650); };
+      var first = art.querySelector('.L-scene');
+      if (first.complete) later(go, 250); else { first.addEventListener('load', function () { later(go, 150); }, { once: true }); later(function () { setCaged('slow'); }, 4000); }
+    }
 
     function close(toCalc) {
-      if (closed) return; closed = true;
+      if (closed) return; closed = true; clearTimeout(chirpT); timers.forEach(clearTimeout);
       try { document.dispatchEvent(new CustomEvent('kuruvi:intro-done', { detail: { freed: !!toCalc } })); } catch (e) {}
       if (toCalc) { var nx = document.getElementById('next'); if (nx) nx.click(); }
       el.classList.add('out'); root.style.overflow = prevOv;
-      try { v.pause(); fv.pause(); } catch (e) {}
-      window.removeEventListener('resize', layout);
       setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 500);
     }
-    var paidBtn = el.querySelector('.ki-paid');
+    function free(from) {
+      if (busy || closed) return;
+      busy = true; caged = false; clearTimeout(chirpT); loop.disabled = true; unlocked = unlocked || !muted;
+      track('cta_click', { location: 'welcome_freeme', from: from });
+      if (lite) { sfx('unlock'); chirp(3); later(function () { close(true); }, 500); return; }
+      set('key');
+      later(function () { art.classList.add('wiggle'); sfx('unlock'); }, 450);
+      later(function () { art.classList.remove('wiggle'); set('open'); sfx('clink'); }, 1200);
+      later(function () { set('out'); sfx('flap', 700); chirp(1); }, 1800);
+      later(function () { set('free'); goal.textContent = T.freed; sfx('song'); chirp(3); }, 3300);
+      later(function () { close(true); }, 4600);
+    }
+    loop.addEventListener('click', function (e) { e.stopPropagation(); unlock(false); free('phone'); });
+    cta.addEventListener('click', function (e) { e.stopPropagation(); unlock(false); free('button'); });
+    /* tapping Kuruvi: turns the sound on; while caged it rattles the cage and chirps */
+    art.addEventListener('click', function (e) {
+      e.stopPropagation(); if (busy) return;
+      if (!unlocked && !muted) { unlock(true); }
+      if (caged) { art.classList.remove('rattle'); void art.offsetWidth; art.classList.add('rattle'); sfx('clink'); chirp(); track('mm_intro_rattle'); }
+    });
+    /* the first touch anywhere turns the sound on */
+    el.addEventListener('pointerdown', function () { if (!muted) unlock(true); }, { once: true });
+
+    gear.addEventListener('click', function (e) { e.stopPropagation(); var o = panel.hidden; panel.hidden = !o; gear.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    el.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !gear.contains(e.target)) { panel.hidden = true; gear.setAttribute('aria-expanded', 'false'); } });
+
+    var paidBtn = el.querySelector('.kr-paid');
     if (paidBtn) paidBtn.addEventListener('click', function (e) {
       e.stopPropagation(); if (busy) return;
       track('mm_intro_paid'); close(false);
-      var rs = document.getElementById('rsLink'); if (rs) { rs.hidden = false; rs.click(); }
+      var r = document.getElementById('rsLink'); if (r) { r.hidden = false; r.click(); }
     });
-    skip.addEventListener('click', function (e) { e.stopPropagation(); track('mm_intro_skip', { at: Math.round(v.currentTime * 10) / 10 }); close(false); });
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation(); if (busy) return; busy = true;
-      track('cta_click', { location: 'welcome_freeme' });
-      btn.classList.add('go'); sfx('unlock'); setTimeout(function () { sfx('flap', 500); sfx('song'); }, 350);
-      try { v.pause(); } catch (x) {}
-      if (lite || fv.readyState < 2) { setTimeout(function () { close(true); }, 500); return; }
-      el.classList.add('freeing'); fv.currentTime = 0; fv.playbackRate = 1.3;
-      zoomOut = false; layout();   // zoom back in as it flies free
-      var fin = function () { close(true); };
-      fv.addEventListener('ended', fin, { once: true }); setTimeout(fin, 3800);
-      var q = fv.play(); if (q && q.catch) q.catch(fin);
-    });
+    skip.addEventListener('click', function (e) { e.stopPropagation(); track('mm_intro_skip', { at: caged ? 'caged' : 'flying' }); close(false); });
     window.addEventListener('popstate', function () { if (!closed && !(wl && wl.classList.contains('on'))) close(false); });
     // something else took over the screen (resume jump, tracker login): get out of the way
     if (wl && window.MutationObserver) new MutationObserver(function () { if (!wl.classList.contains('on') && !busy) close(false); }).observe(wl, { attributes: true, attributeFilter: ['class'] });
