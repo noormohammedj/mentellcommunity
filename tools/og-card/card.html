@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Link-preview card (1200x630) for WhatsApp, Instagram, Facebook, X, LinkedIn.
+     Same crayon art as the home page (/img/home, PR #22): Kuruvi locked in the brass EMI cage,
+     the Mentell key waiting beside the padlock = "free soon".
+     Render all languages with:  node tools/og-card/make.js   (serves the repo root itself) -->
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Hind:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;font-family:Hind,sans-serif;color:#0B2545;
+  background:url(/img/home/wall.webp) repeat;background-size:640px 640px;background-color:#D3EAFA}
+.floor{position:absolute;left:0;right:0;top:420px;bottom:0;background:url(/img/home/floor.webp) repeat;background-size:480px 360px}
+.floor:before{content:"";position:absolute;left:0;right:0;top:-18px;height:36px;background:url(/img/home/floor-edge.webp) repeat-x;background-size:640px 36px}
+.art{position:absolute;right:28px;top:22px;width:609px;height:580px;overflow:hidden}
+.art img{position:absolute;left:-87px;top:-120px;width:725px;height:797.5px}
+.tag{position:absolute;right:22px;top:34px;width:250px;height:92px;display:flex;align-items:center;justify-content:center;
+  background:url(/img/home/loop.webp) center/100% 100% no-repeat;font:700 34px/1 Hind,sans-serif;transform:rotate(5deg);white-space:nowrap;background-color:transparent}
+.brand{position:absolute;left:48px;top:36px;font:700 44px/1 Khand,sans-serif;letter-spacing:.01em}
+.card{position:absolute;left:44px;top:112px;width:610px;background:#FFFBF0;border:3px solid #0B2545;border-radius:26px;padding:30px 34px 28px}
+h1{font:700 76px/.98 Khand,sans-serif;letter-spacing:.005em}
+p{font:500 29px/1.32 Hind,sans-serif;margin-top:16px}
+.row{display:flex;gap:12px;align-items:center;margin-top:22px}
+.cta{font:700 26px/1 Hind,sans-serif;background:#FFC53D;border:3px solid #0B2545;border-radius:16px;padding:14px 20px 10px}
+.chip{font:600 21px/1.15 Hind,sans-serif;color:#33475B}
+.chip b{color:#1E7A3C;font-weight:700}
+html[lang=hi] h1{font-size:66px;line-height:1.12}
+html[lang=hi] p{font-size:27px}
+</style></head>
+<body>
+<div class="floor"></div>
+<div class="brand">mentell</div>
+<div class="art">
+  <img src="/img/home/scene.webp"><img src="/img/home/bird.webp"><img src="/img/home/front.webp">
+  <img src="/img/home/door.webp"><img src="/img/home/lock.webp">
+  <img src="/img/home/key.webp" style="transform:translateX(5.5%)">
+</div>
+<div class="tag" id="tag"></div>
+<div class="card">
+  <h1 id="h"></h1>
+  <p id="p"></p>
+  <div class="row"><span class="cta" id="cta"></span><span class="chip" id="chip"></span></div>
+</div>
+<script>
+var T = {
+  ta: {h:'EMI cage-la<br>maatikiteengala?', p:'Kuruvi seekiram free aaga pogudhu. Neengalum. Unga EMI-free date, 3 nimishathula.',
+       cta:'mentell.co.in', chip:'<b>150+</b> per November-la<br>join pannanga', tag:'Free soon!'},
+  en: {h:'Stuck in the<br>EMI cage?', p:'Kuruvi will be free soon. So can you. Get your debt-free date and payoff plan in 3 minutes.',
+       cta:'mentell.co.in', chip:'<b>150+</b> people joined<br>in November', tag:'Free soon!'},
+  hi: {h:'EMI के पिंजरे में<br>फँसे हैं?', p:'कुरुवी जल्द आज़ाद होगी। आप भी। 3 मिनट में जानिए, आप किस तारीख को EMI से आज़ाद होंगे।',
+       cta:'mentell.co.in', chip:'नवंबर में <b>150+</b><br>लोग जुड़े', tag:'जल्द आज़ाद!'}
+};
+var lang = (location.hash.slice(1) || 'ta'), t = T[lang];
+document.documentElement.lang = lang;
+['h','p','cta','chip','tag'].forEach(function(k){ document.getElementById(k).innerHTML = t[k]; });
+</script>
+</body></html>

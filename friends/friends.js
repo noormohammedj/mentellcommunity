@@ -10,9 +10,7 @@
    on a person's first visit (pictures and captions; the voice starts once they tap),
    and the "15s" button replays it.
 
-   Money tracker (/financial/): <div data-friend-cage></div>, then
-     MentellFriends.cageSet(el, {frac: 0..1 of the loan paid, locks: n, open: n})
-     MentellFriends.cageCheer(el)   // after a saving is logged
+   Sounds for other scripts: MentellFriends.sfx('chirp'|'song'|'peep'|'clink'|'unlock'|'chime'|'flap')
    ===================================================================== */
 (function () {
   'use strict';
@@ -67,18 +65,18 @@
 
   /* ---------------- style ---------------- */
   var CSS = [
-    '.mf{position:relative;margin:18px 0 22px;border:1.5px solid var(--mf-line,#DDD1BF);background:var(--mf-card,#FBF8F2);padding:10px 10px 8px;max-width:560px;font-family:Archivo,system-ui,sans-serif;color:#2A231D}',
+    '.mf{position:relative;margin:18px 0 22px;border:1px solid var(--m-line,#C9DDEF);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--m-morning,#CDEBFF) 0%,var(--m-card,#fff) 85%);padding:10px 10px 8px;max-width:560px;font-family:Hind,system-ui,sans-serif;color:var(--m-ink,#0B2545)}',
     '.mf svg.mf-sc{display:block;width:100%;height:auto;overflow:visible}',
     '.mf.mf-sm{max-width:340px;margin:6px auto 14px;padding:6px 8px 6px}.mf.mf-sm .mf-cap{font-size:13px;padding:8px 10px}.mf.mf-sm .mf-bar button{padding:6px 9px;font-size:12px}',
-    '.mf-cap{position:absolute;left:12px;right:12px;top:10px;background:rgba(30,24,19,.92);color:#FBF3E6;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}',
+    '.mf-cap{position:absolute;left:12px;right:12px;top:10px;background:rgba(11,37,69,.92);color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}',
     '.mf-cap.on{opacity:1;transform:none}',
     '.mf-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}',
-    '.mf-bar button{font:700 13px/1 Archivo,system-ui,sans-serif;border:1.5px solid #2A231D;background:transparent;color:#2A231D;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}',
-    '.mf-bar button.mf-play{background:#2A231D;color:#FBF3E6}',
+    '.mf-bar button{font:700 13px/1 Hind,system-ui,sans-serif;border:1.5px solid var(--m-ink,#0B2545);border-radius:999px;background:transparent;color:var(--m-ink,#0B2545);padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}',
+    '.mf-bar button.mf-play{background:var(--m-ink,#0B2545);color:#fff}',
     '.mf-bar .mf-sp{margin-left:auto}',
-    '.mf-bar button[aria-pressed="true"]{background:#2A231D;color:#FBF3E6}',
+    '.mf-bar button[aria-pressed="true"]{background:var(--m-ink,#0B2545);color:#fff}',
     '.mf-bar button[hidden]{display:none}',
-    '.mf-prog{height:3px;background:#E4DACB;margin-top:6px;overflow:hidden}.mf-prog i{display:block;height:100%;width:0;background:#2E6B4A}',
+    '.mf-prog{height:4px;border-radius:2px;background:var(--m-line,#C9DDEF);margin-top:6px;overflow:hidden}.mf-prog i{display:block;height:100%;width:0;background:var(--m-paddy,#1E7F48)}',
     '.mf .chr .wingF{transform-box:fill-box;transform-origin:0% 10%}',
     '.mf .chr .wingB{transform-box:fill-box;transform-origin:100% 10%}',
     '.mf .chr.flying .wingF{animation:mfFlapR .1s ease-in-out infinite alternate}',
@@ -108,7 +106,6 @@
     '.mf .rain line{animation:mfRain .9s linear infinite}@keyframes mfRain{from{transform:translateY(-6px);opacity:0}30%{opacity:.8}to{transform:translateY(26px);opacity:0}}',
     '.mf .sun{transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.8,.2,1)}',
     '.mf .ring{transform-box:fill-box;transform-origin:50% 50%;opacity:0}.mf.breathing .ring{opacity:1;animation:mfRing 8s ease-in-out infinite}@keyframes mfRing{0%,100%{transform:scale(.6)}50%{transform:scale(1.25)}}',
-    '.mf-cage{margin:4px 0 0}.mf-cage.mf{border:0;padding:0;background:none;margin:6px 0 0}',
     '@media (prefers-reduced-motion:reduce){.mf *{animation:none!important;transition:none!important}}'
   ].join('\n');
 
@@ -171,8 +168,8 @@
       '<ellipse cx="-10" cy="-41" rx="10.5" ry="10" fill="#F6EEE3" ' + FUR + '/><ellipse cx="10" cy="-41" rx="10.5" ry="10" fill="#F6EEE3" ' + FUR + '/>' +
       eyes(10, -41, 5.6, '#E9A23B') + '<path class="beak" d="M-3 -36 Q0 -38 3 -36 Q1 -29 0 -28.5 Q-1 -29 -3 -36 Z" fill="#B88A55"/></g></g>' + feet('#B89A6E');
   }
-  var GROUND = '<rect x="0" y="206" width="360" height="24" fill="#D9CBB4" opacity=".45"/>';
-  var GLOW = '<circle cx="180" cy="124" r="92" fill="#EADFCC"/>';
+  var GROUND = '<rect x="0" y="206" width="360" height="24" fill="#9CC6E6" opacity=".55"/>';
+  var GLOW = '<circle cx="180" cy="124" r="92" fill="#FFE7A6" opacity=".75"/>';
   function cageScene() {
     return GLOW + GROUND +
       '<path class="flight" d="M180 156 C214 128 236 70 206 44 C186 28 160 60 200 70 C240 80 290 70 316 143" fill="none"/>' +
@@ -322,24 +319,22 @@
   /* ---------------- a stage ---------------- */
   function mount(el) {
     if (el.__mf) return; el.__mf = 1;
-    var kind = el.getAttribute('data-friend'), isCage = el.hasAttribute('data-friend-cage');
-    if (isCage) kind = 'kuruvi';
+    var kind = el.getAttribute('data-friend');
     if (!SCENES[kind]) return;
     var langs = Object.keys(VO[kind]);
     var lang = el.getAttribute('data-lang') || lsGet('mf_lang') || 'ta';
     if (langs.indexOf(lang) < 0) lang = langs.indexOf('en') >= 0 ? 'en' : langs[0];
-    el.classList.add('mf'); if (isCage) el.classList.add('mf-cage');
+    el.classList.add('mf');
     var label = { kuruvi: 'Kuruvi, a sparrow in a cage. Every saving takes a bar away.', mayil: 'Mayil, a peacock chick. Every healthy habit grows a feather.', aandhai: 'Aandhai, an owl chick under a rain cloud. Every calm breath clears the sky.', home: 'Kuruvi, Mayil and Aandhai, your money, body and mind friends.' }[kind];
     el.innerHTML = '<svg class="mf-sc" viewBox="0 0 360 230" role="img" aria-label="' + label + '">' + SCENES[kind]() + '</svg>' +
-      (isCage ? '' : '<div class="mf-cap" aria-live="polite"></div><div class="mf-prog"><i></i></div><div class="mf-bar">' +
+      '<div class="mf-cap" aria-live="polite"></div><div class="mf-prog"><i></i></div><div class="mf-bar">' +
         '<button type="button" class="mf-play"></button><button type="button" class="mf-skip" hidden></button>' +
         (el.hasAttribute('data-lang') ? '' : langs.map(function (l) { return '<button type="button" class="mf-l" data-l="' + l + '" aria-pressed="false">' + ({ ta: 'தமிழ்', en: 'EN', hi: 'हिं' })[l] + '</button>'; }).join('')) +
-        '<button type="button" class="mf-sp mf-mute"></button></div>');
+        '<button type="button" class="mf-sp mf-mute"></button></div>';
     var chars = qa(el, '.chr');
     if (kind === 'kuruvi') drawCage(el, 0, 3, 0);
     if (kind === 'mayil') feathers(el, 2);
     if (kind === 'home') feathers(el, 5);
-    if (isCage) { el.__chr = chars[0]; return; }
 
     var cap = q(el, '.mf-cap'), prog = q(el, '.mf-prog i'), play = q(el, '.mf-play'), skip = q(el, '.mf-skip'), mute = q(el, '.mf-mute');
     var tok = 0, running = false;
@@ -417,27 +412,14 @@
   function init() {
     if (!document.getElementById('mf-css')) { var st = document.createElement('style'); st.id = 'mf-css'; st.textContent = CSS; document.head.appendChild(st); }
     if (!document.getElementById('mfFur')) document.body.insertAdjacentHTML('afterbegin', DEFS);
-    qa(document, '[data-friend],[data-friend-cage]').forEach(mount);
+    qa(document, '[data-friend]').forEach(mount);
   }
 
   window.MentellFriends = {
     init: init,
     /* play one named sound (chirp, song, flap, clink, unlock, chime...) if sound is on */
     sfx: function (n, a) { if (SFX[n]) SFX[n](a); },
-    mount: function (el) { init(); mount(el); },
-    /* tracker cage: frac = share of the way to EMI-free (0..1), locks = loans, open = loans closed */
-    cageSet: function (el, s) {
-      if (!el) return; init(); mount(el);
-      var locks = Math.max(1, Math.min(6, s.locks || 1)), open = Math.max(0, Math.min(locks, s.open || 0)), free = open >= locks || s.frac >= .999;
-      drawCage(el, free ? 1 : s.frac, locks, open);
-      el.classList.toggle('free', free);
-      var c = el.__chr; if (c && !c.classList.contains('flying')) { if (free) place(c, 316, 143); else place(c, 150, 168); }
-    },
-    cageCheer: function (el) {
-      if (!el || !el.__chr) return; var c = el.__chr;
-      if (el.classList.contains('free')) { mood(c, 'sing', 1600); SFX.song(); return; }
-      SFX.clink(); SFX.chirp(3); hop(c, 206, 168).then(function () { mood(c, 'sing', 1400); return wait(1200); }).then(function () { return hop(c, 150, 168); });
-    }
+    mount: function (el) { init(); mount(el); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

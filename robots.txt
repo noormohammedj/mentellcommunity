@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /whatsapp-redirect.html
 Disallow: /admin/
+Disallow: /tools/
 
 Sitemap: https://mentell.co.in/sitemap.xml

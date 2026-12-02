@@ -7,12 +7,12 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Follow-ups | Mentell</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#fff;--ink:#000;--surface:#f2f2f2;--muted:#6b6b6b;--line:#d9d9d9;--save:#0f6b3e;--out:#b42318}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.45}
+body{background:var(--paper);color:var(--ink);font-family:'Hind',system-ui,sans-serif;font-size:16px;line-height:1.45}
 .top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px}
 .brand{font-weight:800;font-stretch:125%;font-size:20px;color:var(--ink);text-decoration:none}
 main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
@@ -75,6 +75,9 @@ button:disabled{opacity:.5;cursor:default}
     <div id="waList"></div>
     </section>
 
+    <h2 id="ppH">PayPal (outside India, $2.99)</h2>
+    <p class="muted small">Most PayPal buyers open on their own. Here: PayPal orders still waiting (last 7 days) and PayPal payments we could not match to anyone (last 14 days). Check the payment in your PayPal app first, then tap <b>Mark paid</b>: their plan opens on their phone within seconds.</p>
+    <div id="ppList"><p class="muted small">…</p></div>
     <h2 id="giftH">Free access link</h2>
     <p class="muted small">For someone who can't pay here (abroad, no UPI), goodwill, or a creator. The link opens the full money plan on their phone. No Indian number needed. Days count from the first time they open it. (The daily tracker login still needs an Indian number.)</p>
     <input id="gName" maxlength="60" placeholder="Name">
@@ -358,13 +361,40 @@ async function loadGifts(){
     });
   }catch(e){ $('#gList').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
+/* [v35, 2 Dec 2026] PayPal buyers the server could not match by itself */
+async function loadPaypal(){
+  const box = $('#ppList');
+  try{
+    const r = await rpc('admin_paypal_pending', {}) || {};
+    const orders = r.orders || [], pays = r.payments || [];
+    box.innerHTML = (!orders.length && !pays.length) ? '<p class="muted small">Ellaam clear. Waiting PayPal orders illa.</p>' : '';
+    if (pays.length){ const h = document.createElement('p'); h.className = 'small'; h.innerHTML = '<b>Paid on PayPal, not matched yet</b>'; box.appendChild(h); }
+    pays.forEach(p => { const c = document.createElement('div'); c.className = 'card';
+      c.innerHTML = `<div class="row"><span class="name">${esc(p.name || p.email || 'PayPal buyer')}</span><span class="muted small">${esc(p.currency)} ${esc((p.amount_cents/100).toFixed(2))} · ${esc(ago(p.at))}</span></div>
+        <div class="facts">${esc(['Txn ' + p.txn, p.email, p.phone, p.status].filter(Boolean).join(' · '))}</div>`; box.appendChild(c); });
+    if (orders.length){ const h = document.createElement('p'); h.className = 'small'; h.innerHTML = '<b>Started PayPal, waiting</b>'; box.appendChild(h); }
+    orders.forEach(o => { const c = document.createElement('div'); c.className = 'card';
+      c.innerHTML = `<div class="row"><span class="name">${esc(o.name || '')}</span><span class="muted small">${esc(ago(o.created_at))}</span></div>
+        <div class="facts">${esc(o.phone || '')}</div>
+        <input class="ppTxn" maxlength="24" placeholder="PayPal Transaction ID (if you have it)">
+        <div class="acts"><button data-a="mark">Mark paid</button></div>`;
+      c.querySelector('[data-a="mark"]').addEventListener('click', async e => {
+        const t = c.querySelector('.ppTxn').value.trim();
+        if (!confirm((t ? 'Give ' : 'No Transaction ID. Did you check the $2.99 in PayPal? Give ') + (o.name || 'this person') + ' 30 days?')) return;
+        e.currentTarget.disabled = true;
+        try{ const x = await rpc('admin_paypal_mark', {p_order:o.order_id, p_txn:t || null}); if (x && x.ok === false){ alert('Not done: ' + x.why); e.currentTarget.disabled = false; return; } loadPaypal(); }
+        catch(x){ alert(x.message); e.currentTarget.disabled = false; }
+      });
+      box.appendChild(c); });
+  }catch(e){ box.innerHTML = /admin_paypal_pending|function/.test(e.message) ? '<p class="muted small">PayPal database step not run yet.</p>' : `<p class="err">${esc(e.message)}</p>`; }
+}
 async function start(){
   try{
     const ok = await rpc('am_admin', {});
     $('#login').hidden = true; $('#app').hidden = false; $('#out').hidden = false;
     if (!ok){ $('#list').innerHTML = '<p class="tip">Indha login admin illa. Supabase SQL Editor-la indha login number-oda admin line-a run pannunga (UPLOAD-STEPS.md paarunga).</p>'; $('#stats').innerHTML = ''; return; }
     if (CAMPAIGN) $('#sheet').hidden = false;
-    load(); loadGifts();
+    load(); loadGifts(); loadPaypal();
   }catch(e){ T = null; keep(); $('#login').hidden = false; $('#app').hidden = true; }
 }
 if (T) start();

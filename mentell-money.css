@@ -1,0 +1,94 @@
+/* =====================================================================
+   Mentell Money pages (/financial/ ta, /en/, /hi/): the Vaanam look, 1 Dec 2026.
+   Loaded LAST in the head of all three pages, after their own <style>, so the three languages always match.
+   It only restyles: no layout, flow, payment or tracker logic lives here. Colours and fonts from /mentell-theme.css.
+   ===================================================================== */
+
+/* page: morning air, with the sky starting behind the header */
+body{background:var(--m-bg) linear-gradient(180deg,#A9DAFA 0,var(--m-morning) 110px,var(--m-bg) 340px) no-repeat;font-family:var(--m-font)}
+:lang(hi) body,:lang(hi) button,:lang(hi) input,:lang(hi) select{font-family:var(--m-font)}
+header.top{background:linear-gradient(180deg,var(--m-sky) 0%,#A9DAFA 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
+.brand{font-family:var(--m-font-display);font-weight:700;font-size:26px;letter-spacing:.01em}
+.prog{height:3px;background:rgba(255,255,255,.6);border-radius:2px}
+.prog i{background:var(--m-ink);border-radius:2px}
+.langs{text-transform:none;letter-spacing:0;font-size:13px}
+.langs a{border-radius:999px;padding:6px 10px;color:var(--m-ink)}
+.langs a[aria-current]{background:var(--m-ink);color:#fff}
+
+/* headlines and big numbers: Khand */
+h1,h2,h3,.big,.jar-n,.pw-dates .d,.pw-price .now,.t-today b,.t-road-top b,.t-health>b,.t-entry h3,.sheet h3,.t-sec h3,.amt input,.t-fast-r input{font-family:var(--m-font-display);font-stretch:100%;font-weight:700;letter-spacing:0}
+h1{line-height:1}
+h2{line-height:1.02}
+:lang(hi) :is(h1,h2,h3){line-height:1.2}
+.lede b{color:var(--m-ink)}
+
+/* buttons: round. Main = night ink, the pay button = sun */
+.btn{border-radius:999px;font-weight:700;min-height:56px}
+.btn.ghost{border-color:var(--m-ink);background:var(--m-card)}
+#pwPay,#pwRetry,#pwGo{background:var(--m-sun);border-color:var(--m-sun);color:var(--m-ink);box-shadow:0 10px 22px -12px rgba(138,92,0,.65)}
+.btn[disabled]{background:var(--m-tint);border-color:var(--m-tint);color:var(--m-muted)}
+.btn.green{background:var(--m-save);border-color:var(--m-save)}
+.bar{background:rgba(243,249,255,.95);border-top:1px solid var(--m-line)}
+
+/* cards, tiles, chips, inputs: white on the sky, soft round corners */
+:root{--shadow:0 1px 0 rgba(11,37,69,.05),0 10px 24px -16px rgba(11,37,69,.35)}
+.tile,.card,.callout{border-radius:var(--m-r);background:var(--m-card);border:1px solid var(--m-line)}
+.tile[aria-pressed="true"]{background:var(--m-ink);border-color:var(--m-ink);color:#fff}
+.chip{border-radius:999px;border:1px solid var(--m-line);background:var(--m-card)}
+.chip[aria-pressed="true"]{background:var(--m-ink);border-color:var(--m-ink);color:#fff}
+.seg,.tabs{border:1px solid var(--m-line);border-radius:999px;overflow:hidden;background:var(--m-card);padding:3px}
+.seg button,.tabs button{border:0 !important;border-radius:999px;background:transparent}
+.seg button[aria-pressed="true"],.tabs button[aria-pressed="true"]{background:var(--m-ink);color:#fff}
+.val{border-bottom:2px solid var(--m-sky-deep)}
+.txt{border:1.5px solid var(--m-line);border-radius:var(--m-r-sm);background:var(--m-card);padding:10px 12px}
+.txt:focus,.val input:focus{background:var(--m-tint)}
+.pw-in,.copyrow input{border:1.5px solid var(--m-line);border-radius:var(--m-r-sm);background:var(--m-card)}
+.ccwrap select.cc{border:1.5px solid var(--m-line);border-radius:var(--m-r-sm)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--m-morning)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--m-morning)}
+input[type=range]::-webkit-slider-thumb{background:var(--m-sun);border:3px solid var(--m-ink);box-shadow:none;margin-top:-11px}
+input[type=range]::-moz-range-thumb{background:var(--m-sun);border:3px solid var(--m-ink);box-shadow:none}
+
+/* rows, steps, meters */
+.row.total{border-bottom:2px solid var(--m-ink)}
+.steps li::before,.td-steps li::before{border-radius:50%}
+.steps li::before{border:0;background:var(--m-sun);color:var(--m-ink)}
+.strip-bar,.meter,.path-line{border-radius:999px}
+.sb-emi{background:var(--m-ink)} .sb-exp{background:var(--m-sky)} .sb-left{background:var(--m-paddy)}
+.path-line i{background:var(--m-sky-deep);border-radius:999px}
+.jar-glass{border:2px solid var(--m-ink);border-top-width:6px;border-radius:0 0 18px 18px;background:var(--m-card)}
+.win{border-left:0;border-radius:var(--m-r);background:#E3F4EA}
+.breath{border-color:var(--m-sky-deep)} .breath::before{background:var(--m-sky)}
+.modal,.ia-modal{background:rgba(11,37,69,.6)}
+.sheet{border-radius:24px 24px 0 0}
+.ia{border-radius:var(--m-r-sm);background:var(--m-tint)}
+.ia-b button{border-radius:999px}
+.ia-steps li:before{border-radius:50%;background:var(--m-ink)}
+.pw-ended,.pw-done,.pw-keep,.offer,.t-entry,.t-road,.t-fast,.t-health,.t-remind{border-radius:var(--m-r);border-width:1.5px;background:var(--m-card)}
+.t-today div,.day{border-radius:var(--m-r-sm)}
+.t-quick button{border-radius:999px}
+.proof > i{background:var(--m-paddy);box-shadow:0 0 0 4px rgba(30,127,72,.18)}
+
+/* the ₹99 screen: two date cards (now / with the plan), sun-dot list, big price */
+.pw-eyebrow{letter-spacing:0;text-transform:none;font-weight:600;color:var(--m-muted)}
+.pw-dates{border:0;gap:8px;margin:18px 0 6px}
+.pw-dates>div{border-radius:18px;background:var(--m-card);border:1px solid var(--m-line)}
+.pw-dates>div+div{border-left:1px solid var(--m-ink);background:var(--m-ink);color:#fff}
+.pw-dates small{letter-spacing:0;text-transform:none;font-size:13px;font-weight:600}
+.pw-dates .d{font-size:30px}
+.pw-list{border-top:0}
+.pw-list li{border-bottom:0;padding-left:28px}
+.pw-list li::before{width:14px;height:14px;border-radius:50%;background:var(--m-sun);border:2px solid var(--m-sun-deep);top:14px}
+.pw-list.top li::before{top:9px}
+.pw-price .now{font-size:56px}
+.pw-offer{border-radius:999px;letter-spacing:0;text-transform:none;padding:4px 10px}
+.pw-num{border-radius:var(--m-r-sm);background:var(--m-tint)}
+.t-fast-h,.ia-eye{letter-spacing:0;text-transform:none}
+
+/* Kuruvi companion boxes (companion.css): round like the rest */
+.mc-story,.mc-free{border-radius:20px;border:1px solid var(--m-line);background:var(--m-card)}
+.mc-story{background:linear-gradient(180deg,var(--m-morning) 0%,var(--m-card) 70%)}
+.mc-phone{border-radius:18px;border:1.5px solid var(--m-ink);background:var(--m-card)}
+.mc-phone .b{border-radius:999px}
+.mc-fix{border-radius:999px;border-color:var(--m-sun);background:var(--m-sun)}
+.mc-alarm{border-radius:var(--m-r)}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A padlock: one per loan on Kuruvi's cage. Used for notifications and the themed icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.5a5,5 0,0 0,-5 5V10H6a1.5,1.5 0,0 0,-1.5 1.5v8A1.5,1.5 0,0 0,6 21h12a1.5,1.5 0,0 0,1.5 -1.5v-8A1.5,1.5 0,0 0,18 10h-1V7.5a5,5 0,0 0,-5 -5zM9,7.5a3,3 0,0 1,6 0V10H9zM12,13.2a1.6,1.6 0,0 1,0.8 3V18h-1.6v-1.8a1.6,1.6 0,0 1,0.8 -3z" />
+</vector>

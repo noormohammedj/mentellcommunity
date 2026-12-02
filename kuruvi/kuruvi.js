@@ -57,7 +57,8 @@
           free: 'आज आपने बचाया! मैं बाहर!', home: 'सारे लोन खत्म! मैं घर चली!',
           snd: 'Sound', mute: 'Mute' }
   };
-  var T = W[LANG] || W.ta;
+  var I18N = window.MENTELL_I18N || {};
+  var T = W[LANG] || I18N.kuruvi || W.en;   // [v35] other languages: /i18n/<lang>.js
 
   /* ---------- styles ---------- */
   var css = '' +
@@ -75,12 +76,12 @@
     '.kv-lock.fall{transform:translateY(90px) rotate(40deg);opacity:0}' +
     '.kv-lock.new{animation:kvLock .5s cubic-bezier(.3,1.6,.5,1)}' +
     '@keyframes kvLock{from{transform:translateY(-30px);opacity:0}}' +
-    '.kv-say{position:absolute;max-width:210px;background:#2A231D;color:#F4EEE3;font:600 14px/1.3 Archivo,system-ui,sans-serif;padding:9px 12px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;white-space:normal}' +
+    '.kv-say{position:absolute;max-width:210px;background:var(--m-ink,#2B1840);color:var(--m-cream,#F5E6CC);font:600 14px/1.3 Hind,system-ui,sans-serif;padding:9px 12px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;white-space:normal}' +
     '.kv-say.on{opacity:1;transform:none}' +
-    '.kv-say:after{content:"";position:absolute;bottom:-6px;left:var(--tail,24px);border:6px solid transparent;border-bottom:0;border-top-color:#2A231D}' +
-    '.kv-snd{position:absolute;left:0;top:0;pointer-events:auto;appearance:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #2A231D;background:#F4EEE3;color:#2A231D;display:grid;place-items:center;padding:0;cursor:pointer;z-index:6}' +
+    '.kv-say:after{content:"";position:absolute;bottom:-6px;left:var(--tail,24px);border:6px solid transparent;border-bottom:0;border-top-color:var(--m-ink,#2B1840)}' +
+    '.kv-snd{position:absolute;left:0;top:0;pointer-events:auto;appearance:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--m-ink,#2B1840);background:var(--m-cream,#F5E6CC);color:var(--m-ink,#2B1840);display:grid;place-items:center;padding:0;cursor:pointer;z-index:6}' +
     '.kv-snd svg{width:15px;height:15px}' +
-    '.kv-snd[aria-pressed="false"]{background:#2A231D;color:#F4EEE3}' +
+    '.kv-snd[aria-pressed="false"]{background:var(--m-ink,#2B1840);color:var(--m-cream,#F5E6CC)}' +
     '@media (prefers-reduced-motion:reduce){.kv-door,.kv-lock{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -529,7 +530,7 @@
       tween(380, function (k) { draw(MATE.hop[0], x0, k); mateCv.style.transform += ' translateY(' + ((1 - k) * -40).toFixed(1) + 'px)'; })
         .then(function () { SND.chirp(2); return tween(1200, function (k) { var f = MATE.hop[0] + Math.min(MATE.hop[1] - MATE.hop[0], Math.floor(k * (MATE.hop[1] - MATE.hop[0] + 1))); draw(f, x0 + (x1 - x0) * ease(k), 1); }); })
         .then(function () {
-          say(LANG === 'en' ? 'She came to see you saving!' : LANG === 'hi' ? 'वो आपकी बचत देखने आई!' : 'Ava-um vandhuta! Neenga save pannadhu paathu.', true);
+          say(T.mate || (LANG === 'hi' ? 'वो आपकी बचत देखने आई!' : LANG === 'ta' ? 'Ava-um vandhuta! Neenga save pannadhu paathu.' : 'She came to see you saving!'), true);
           if (!state.inCage) fly({ x: x1 - 56, y: y }).then(function () { state.at = 'mate'; state.perch = null; state.busy = true; setTimeout(function () { state.busy = false; goRoof(); }, 6500); });
           setTimeout(function () { SND.chirp(3); }, 600); setTimeout(function () { chirp(2); }, 1500);
           var n = MATE.idle[1] - MATE.idle[0] + 1;

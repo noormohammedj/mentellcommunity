@@ -1,0 +1,127 @@
+/* =====================================================================
+   Mentell companion styles (/companion/companion.js draws the markup).
+   Colours come only from /mentell-theme.css tokens.
+   Sections: 1 flip counter · 2 cage + bird · 3 30-day bar · 4 ₹99 story · 5 tracker panel
+   ===================================================================== */
+:root{ --mc-brass:#A8823E; --mc-brass-dark:#7E6230; }
+
+/* ---------- 1. flip counter: "150+" as split-flap calendar digits ---------- */
+.mc-proof{display:flex;align-items:center;gap:12px;margin:0 0 18px;text-align:left}
+.mc-proof[hidden]{display:none}
+.mc-flip{display:flex;gap:3px;flex:none;font-family:var(--m-font);font-weight:800;font-stretch:75%;font-size:40px;line-height:1}
+.mc-d{position:relative;display:block;width:.66em;height:1.12em;perspective:240px;color:var(--m-yellow);background:var(--m-purple-deep)}
+.mc-d>i{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--m-purple-deep);backface-visibility:hidden;
+  /* undo any page rule for <i> (e.g. the old proof dot) */
+  width:auto;margin:0;border-radius:0;box-shadow:none}
+.mc-d>i>s{display:block;height:1.12em;line-height:1.12em;text-align:center;text-decoration:none;font-style:normal}
+.mc-d .u,.mc-d .fu{top:0;transform-origin:50% 100%}
+.mc-d .l,.mc-d .fl{bottom:0;transform-origin:50% 0}
+.mc-d .l>s,.mc-d .fl>s{margin-top:-.56em}
+.mc-d .fu{z-index:2}
+.mc-d .fl{z-index:2;transform:rotateX(90deg)}
+.mc-d::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.45);z-index:3}
+.mc-plus{display:block;align-self:center;margin-left:2px;color:var(--m-purple);font-size:.9em;transform:scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.mc-proof.done .mc-plus{transform:scale(1)}
+.mc-proof.done.tick .mc-plus{animation:mcTick 3.2s ease-in-out infinite}
+@keyframes mcTick{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.35)}}
+.mc-words{margin:0;min-width:0;font-size:15px;line-height:1.35;max-width:28ch;color:var(--m-text)}
+.mc-words b{font-weight:800}
+.mc-words small{display:block;color:var(--m-muted);font-size:13px;margin-top:2px}
+/* on the dark intro */
+.mc-dark .mc-d,.mc-dark .mc-d>i{background:var(--m-yellow);color:var(--m-night)}
+.mc-dark .mc-plus{color:var(--m-yellow)}
+.mc-dark .mc-words,.mc-dark .mc-words b{color:var(--m-cream)}
+/* inside the page's [data-proof] line */
+.mc-host{display:block}
+
+/* ---------- 2. the cage and Kuruvi (story + tracker) ---------- */
+.mc-cage{position:relative;width:132px;height:156px;flex:none;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.mc-cage .mc-ring{position:absolute;left:50%;top:-12px;width:14px;height:14px;margin-left:-7px;border:3px solid var(--mc-brass);border-radius:50%}
+.mc-cage .mc-dome{position:absolute;left:6px;right:6px;top:0;height:46px;border:3px solid var(--mc-brass);border-bottom:0;border-radius:60px 60px 0 0}
+.mc-cage .mc-rim{position:absolute;left:6px;right:6px;top:44px;height:4px;background:var(--mc-brass)}
+.mc-cage .mc-base{position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--mc-brass)}
+.mc-cage .mc-bars{position:absolute;left:10px;right:10px;top:46px;bottom:12px;z-index:3}
+.mc-cage .mc-k{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--mc-brass);transition:transform .7s cubic-bezier(.5,0,.75,.4),opacity .7s,width .4s}
+.mc-cage .mc-k.gone{transform:translate(18px,80px) rotate(38deg);opacity:0}
+.mc-cage .mc-door{position:absolute;left:14px;bottom:12px;width:30px;height:46px;border:3px solid var(--mc-brass);border-bottom:0;transform-origin:0 50%;transition:transform .8s cubic-bezier(.3,1.4,.5,1);z-index:1}
+.mc-cage.open .mc-door{transform:perspective(200px) rotateY(-70deg)}
+.mc-cage.tight{transform:scaleX(.84)}
+.mc-cage.tight .mc-k{width:5px;background:var(--mc-brass-dark)}
+/* Kuruvi: frames of /kuruvi/perch.webp (33 x 140x225) and fly.webp (18 x 230x230), scaled down */
+.mc-bird{position:absolute;left:50%;bottom:12px;width:56px;height:90px;margin-left:-28px;z-index:2;background:url(/kuruvi/perch.webp) 0 0/1848px 90px no-repeat;transition:filter .6s,transform .6s}
+.mc-bird.live{animation:mcPerch 3.6s steps(32) infinite alternate}
+@keyframes mcPerch{to{background-position:-1792px 0}}
+.mc-cage.sad .mc-bird{filter:grayscale(.75) brightness(.85);transform:translateY(6px) scale(.94)}
+.mc-bird.top{transform:translate(34px,-112px)}
+.mc-bird.fly{width:80px;height:80px;margin-left:-40px;background:url(/kuruvi/fly.webp) 0 0/1440px 80px no-repeat;animation:mcFly .6s steps(17) infinite}
+@keyframes mcFly{to{background-position:-1360px 0}}
+.mc-bird.out{transition:transform 1.6s cubic-bezier(.4,0,.2,1),opacity 1.6s;transform:translate(150px,-170px) scale(.7);opacity:0}
+.mc-pop{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-weight:800;font-size:15px;white-space:nowrap;color:var(--m-save);pointer-events:none;opacity:0;z-index:4}
+.mc-pop.bad{color:var(--m-out)}
+.mc-pop.on{animation:mcPop 1.4s ease-out}
+@keyframes mcPop{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-22px)}}
+
+/* ---------- 3. the 30-day bar ---------- */
+.mc-segs{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;height:22px;margin:0}
+.mc-seg{position:relative;background:var(--m-card);box-shadow:inset 0 0 0 1px var(--m-line);overflow:hidden}
+.mc-seg::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:var(--m-progress);transition:height .5s cubic-bezier(.3,1.4,.5,1)}
+.mc-seg.half::before{height:50%}
+.mc-seg.full::before{height:100%}
+.mc-seg.miss{background:var(--m-ink)}
+.mc-seg.miss::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--m-peach);transform:rotate(30deg)}
+.mc-seg.rest{background:var(--m-peach);border-style:dashed}
+.mc-seg.today{outline:2px solid var(--m-ink);outline-offset:1px}
+.mc-seg.today.empty{animation:mcBlink 1.2s steps(2) infinite}
+@keyframes mcBlink{50%{background:var(--m-purple)}}
+.mc-seg.pop{animation:mcSegPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mcSegPop{40%{transform:scaleY(1.5)}}
+.mc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:12px;color:var(--m-muted)}
+.mc-legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;background:var(--m-progress);box-shadow:inset 0 0 0 1px var(--m-ink)}
+.mc-legend i.h{background:linear-gradient(to top,var(--m-progress) 50%,var(--m-card) 50%)}
+.mc-legend i.m{background:var(--m-ink)}
+
+/* ---------- 4. ₹99 screen: "How ₹99 frees Kuruvi" ---------- */
+.mc-story{margin:6px 0 20px;padding:16px 14px 14px;background:var(--m-peach);border:2px solid var(--m-ink)}
+.mc-story h3{margin:0 0 12px;font-weight:800;font-stretch:75%;font-size:26px;line-height:1;letter-spacing:-.01em;color:var(--m-ink)}
+.mc-scene{display:flex;align-items:flex-end;gap:14px;justify-content:center;margin:0 0 14px}
+.mc-phone{position:relative;width:132px;padding:10px;background:var(--m-cream);border:2px solid var(--m-ink)}
+.mc-phone .mc-amt{font-weight:800;font-size:22px;padding:6px 8px;border:1.5px solid var(--m-ink);margin:0 0 8px;background:var(--m-card);color:var(--m-ink)}
+.mc-phone .b{display:block;width:100%;text-align:center;padding:8px 0;margin:0 0 6px;font-weight:800;font-size:14px;color:#fff;background:var(--m-save);transition:transform .15s}
+.mc-phone .b.sp{background:var(--m-ink);margin:0}
+.mc-phone .b.press{transform:scale(.92)}
+.mc-phone .finger{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(166,74,201,.35);border:2px solid var(--m-purple-deep);left:80%;top:120%;opacity:0;transition:left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),opacity .3s,transform .15s;z-index:3}
+.mc-phone .finger.tap{transform:scale(.7)}
+.mc-phone.off{opacity:.45;transition:opacity .4s}
+.mc-story .mc-seg{background:var(--m-cream)}
+.mc-cap{min-height:3.9em;margin:10px 0 8px;font-size:16px;line-height:1.3;font-weight:600;color:var(--m-ink)}
+.mc-story .mc-legend{color:var(--m-ink)}
+.mc-dots{display:flex;gap:6px}
+.mc-dots button{appearance:none;border:0;padding:0;width:28px;height:6px;background:rgba(43,24,64,.25);cursor:pointer;position:relative}
+.mc-dots button::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.mc-dots button[aria-current="true"]{background:var(--m-ink)}
+
+/* ---------- 5. tracker: "Kuruvi's freedom" ---------- */
+.mc-free{margin:4px 0 18px;padding:14px 14px 12px;border:2px solid var(--m-ink);background:var(--m-card)}
+.mc-free-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 4px}
+.mc-free-top h3{margin:0;font-size:15px;font-weight:700}
+.mc-pct{font-weight:800;font-stretch:75%;font-size:52px;line-height:.9;letter-spacing:-.02em;color:var(--m-purple-deep)}
+.mc-pct small{font-size:24px}
+.mc-free-mid{display:flex;align-items:center;gap:14px;margin:20px 0 12px}
+.mc-free-mid .mc-cage{transform-origin:50% 100%}
+.mc-free-say{flex:1;min-width:0}
+.mc-free-say p{margin:0 0 6px;font-size:15px;line-height:1.35;font-weight:600}
+.mc-free-say .mc-meta{font-size:13px;font-weight:500;color:var(--m-muted)}
+.mc-free .t-fast{margin:12px 0 0}
+.mc-alarm{display:flex;gap:10px;align-items:center;margin:12px 0 0;padding:12px;background:var(--m-purple-deep);color:#fff}
+.mc-alarm svg{flex:none;width:26px;height:26px;color:var(--m-yellow)}
+.mc-alarm b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.mc-alarm span{font-size:14px;line-height:1.3}
+.mc-alarm.late{background:var(--m-out);animation:mcShake 4s ease-in-out infinite}
+@keyframes mcShake{0%,90%,100%{transform:none}92%{transform:translateX(-5px)}94%{transform:translateX(5px)}96%{transform:translateX(-3px)}98%{transform:translateX(2px)}}
+.mc-fix{display:block;width:100%;margin:10px 0 0;padding:12px;border:2px solid var(--m-ink);background:var(--m-yellow);color:var(--m-ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}
+.mc-rule{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--m-muted)}
+
+@media (prefers-reduced-motion:reduce){
+  .mc-bird.live,.mc-bird.fly,.mc-alarm.late,.mc-seg.today.empty,.mc-proof.done.tick .mc-plus{animation:none}
+  .mc-cage,.mc-cage .mc-k,.mc-seg::before{transition:none}
+}

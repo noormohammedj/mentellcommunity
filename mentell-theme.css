@@ -1,0 +1,68 @@
+/* =====================================================================
+   Mentell brand: "Vaanam" (the open sky Kuruvi is flying to), v2, 1 Dec 2026.
+   THE one place colours and fonts live. Every page loads this file first; page CSS only uses these tokens.
+   Chosen by Noor from three directions (https://claude.ai/artifact/Bb4PmBDxAU76iKiTTyQ733).
+   Sky blue for the scene, night ink for text and main buttons, sun yellow for the one pay button,
+   paddy green for money saved and days logged, brick red for money going out.
+   Type: Khand for headlines and big numbers, Hind for text. Both have Hindi letters built in.
+   The old token names (--m-purple, --m-cream, ...) are kept as aliases so every page re-skins
+   from here; new code should use the role names at the bottom.
+   ===================================================================== */
+:root{
+  /* the Vaanam palette */
+  --m-sky:#7CC4F4;          /* the sky behind Kuruvi */
+  --m-sky-deep:#1F6FB2;     /* sky blue that is readable as text or a line: 5.3:1 on white */
+  --m-morning:#CDEBFF;      /* the pale end of the sky, highlighted blocks */
+  --m-sun:#FFC233;          /* the one pay button, the rising sun */
+  --m-sun-deep:#8A5C00;     /* sun shade for text and edges: 5.6:1 on white */
+  --m-paddy:#1E7F48;        /* money saved, days logged: 5.2:1 on white */
+  --m-brick:#B93C12;        /* money going out, errors: 5.6:1 on white */
+  --m-ink:#0B2545;          /* night ink: body text, main buttons. 15:1 on --m-bg */
+  --m-ink-soft:#3D5878;     /* secondary text: 6.9:1 on --m-bg */
+  --m-bg-sky:#F3F9FF;       /* page background, the morning air */
+  --m-roof:#9CC6E6;         /* terrace skyline in scenes */
+
+  /* old names, now pointing at the sky palette (so older page CSS keeps working) */
+  --m-purple:var(--m-sky-deep);
+  --m-yellow:var(--m-sun);
+  --m-peach:var(--m-morning);
+  --m-cream:var(--m-bg-sky);
+  --m-aqua:var(--m-paddy);
+
+  /* text and lines */
+  --m-line:#C9DDEF;         /* hairlines and input borders */
+
+  /* surfaces */
+  --m-card:#FFFFFF;         /* raised card on the sky background */
+  --m-tint:#E4F2FD;         /* pale sky wash for highlighted blocks */
+  --m-night:#0B2545;        /* dark scenes (the Kuruvi intro, the reward card) */
+
+  /* readable shades */
+  --m-purple-deep:var(--m-ink);   /* main buttons with white text */
+  --m-aqua-deep:var(--m-paddy);   /* money saved, as text or as a button with white text */
+  --m-out:var(--m-brick);
+
+  /* shapes: round and friendly */
+  --m-r:16px;               /* cards, inputs, tiles */
+  --m-r-sm:12px;
+  --m-r-pill:999px;         /* buttons, chips */
+
+  /* roles: pages use these names, so a later re-brand changes only this block */
+  --m-bg:var(--m-bg-sky);
+  --m-text:var(--m-ink);
+  --m-muted:var(--m-ink-soft);
+  --m-primary:var(--m-ink);            /* main buttons */
+  --m-on-primary:#FFFFFF;
+  --m-cta:var(--m-sun);                /* the one "pay" button per screen */
+  --m-on-cta:var(--m-ink);
+  --m-save:var(--m-paddy);
+  --m-progress:var(--m-paddy);         /* bars and meters */
+  --m-focus:var(--m-sky-deep);
+  --m-font:'Hind', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --m-font-display:'Khand', 'Hind', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+::selection{background:var(--m-sun);color:var(--m-ink)}
+/* headlines and big numbers in Khand everywhere (Khand is already narrow, so no width tricks) */
+h1,h2,h3,.big,.brand,.x-brand{font-family:var(--m-font-display);font-stretch:100%}
+/* Devanagari needs more room above and below than Latin */
+:lang(hi) :is(h1,h2,h3,.big){line-height:1.18}
