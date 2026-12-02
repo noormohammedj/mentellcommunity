@@ -6,27 +6,48 @@
   </url>
   <url>
     <loc>https://mentell.co.in/financial/</loc>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
-    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mentell.co.in/en/</loc>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
-    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mentell.co.in/hi/</loc>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
-    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mentell.co.in/guides/</loc>
@@ -77,4 +98,94 @@
     <lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.2</priority>
   </url>
   <url><loc>https://mentell.co.in/shipping/</loc></url>
+  <url>
+    <loc>https://mentell.co.in/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
