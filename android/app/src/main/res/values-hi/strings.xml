@@ -66,6 +66,8 @@
     <string name="intro_skip">बिना लोन शुरू करें</string>
     <string name="intro_note">मुफ़्त। बिना इंटरनेट चलता है। आपका पैसों का डेटा इस फ़ोन से बाहर नहीं जाता।</string>
     <string name="set_language">भाषा</string>
+    <string name="set_currency">मुद्रा</string>
+    <string name="set_currency_note">आपके लिखे नंबर वही रहेंगे, सिर्फ़ मुद्रा का निशान बदलेगा।</string>
     <string name="set_reminders">रिमाइंडर</string>
     <string name="set_daily">न लिखा हो तो रोज़ का रिमाइंडर</string>
     <string name="set_emi">EMI तारीख और लोन खत्म होने के अलर्ट</string>
@@ -194,7 +196,7 @@
     </plurals>
     <string name="way_steps">पहले कौन सा लोन</string>
     <string name="way_loan_line">%1$s बाकी · %2$s%% सालाना</string>
-    <string name="way_first">पहले इसे खत्म करें। बचाया हर रुपया इसमें पार्ट-प्रीपेमेंट जाएगा।</string>
+    <string name="way_first">पहले इसे खत्म करें। बचाया हर पैसा इसमें पार्ट-प्रीपेमेंट जाएगा।</string>
     <string name="way_then">अभी बस EMI समय पर भरें।</string>
     <string name="way_closes">खत्म: %s</string>
     <string name="way_roll">कोई लोन खत्म हो तो उसकी EMI खर्च न करें: लिस्ट के अगले लोन में जोड़ें। ये तारीखें यही मानकर हैं।</string>

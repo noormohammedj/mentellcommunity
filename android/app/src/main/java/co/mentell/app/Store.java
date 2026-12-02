@@ -208,6 +208,15 @@ public final class Store {
         sp(c).edit().putString("lang", lang).apply();
     }
 
+    /** The currency id (Money.ALL), saved on the first run; null before that. */
+    public static String currency(Context c) {
+        return sp(c).getString("currency", null);
+    }
+
+    public static void setCurrency(Context c, String id) {
+        sp(c).edit().putString("currency", id).apply();
+    }
+
     public static boolean onboarded(Context c) {
         return sp(c).getBoolean("onboarded", false);
     }
@@ -299,8 +308,10 @@ public final class Store {
     }
 
     public static void wipe(Context c) {
-        String lang = lang(c);
-        sp(c).edit().clear().putString("lang", lang).apply();
+        String lang = lang(c), cur = currency(c);
+        SharedPreferences.Editor e = sp(c).edit().clear().putString("lang", lang);
+        if (cur != null) e.putString("currency", cur);
+        e.apply();
         Reminders.schedule(c);
     }
 }

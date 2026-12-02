@@ -68,6 +68,7 @@ public final class Reminders {
     /** Runs the checks; also used by the Settings "send a test reminder" button. */
     static void fire(Context base, boolean test) {
         Context c = Lang.wrap(base);
+        Money.init(c);
         List<Store.Entry> entries = Store.entries(c);
         List<Store.Loan> loans = Store.loans(c);
         LocalDate today = LocalDate.now(), tomorrow = today.plusDays(1);

@@ -67,6 +67,8 @@
     <string name="intro_skip">Start without loans</string>
     <string name="intro_note">Free. Works offline. Your money data never leaves this phone.</string>
     <string name="set_language">LANGUAGE</string>
+    <string name="set_currency">CURRENCY</string>
+    <string name="set_currency_note">Your numbers stay the same, only the money sign changes.</string>
     <string name="set_reminders">REMINDERS</string>
     <string name="set_daily">Daily reminder if I have not logged</string>
     <string name="set_emi">EMI-due and loan-closing alerts</string>
@@ -92,7 +94,7 @@
     <string-array name="intro_beats">
         <item>Every day, log what you saved and what you spent. It takes one tap.</item>
         <item>Each day logged breaks a bar of the cage. A missed day puts one back.</item>
-        <item>Every rupee you save is counted as a prepayment, so your EMI-free date flips closer.</item>
+        <item>Everything you save is counted as a prepayment, so your EMI-free date flips closer.</item>
         <item>Thirty days of logging and Kuruvi flies free.</item>
     </string-array>
     <string-array name="kuruvi_tap">
@@ -213,7 +215,7 @@
     </plurals>
     <string name="way_steps">Which loan first</string>
     <string name="way_loan_line">%1$s left · %2$s%% a year</string>
-    <string name="way_first">Attack this first. Every rupee you save goes here as a part-prepayment.</string>
+    <string name="way_first">Attack this first. Everything you save goes here as a part-prepayment.</string>
     <string name="way_then">For now, just pay the EMI on time.</string>
     <string name="way_closes">Closes %s</string>
     <string name="way_roll">When a loan closes, don’t spend its EMI: add it to the next loan on this list. These dates assume you do.</string>

@@ -434,7 +434,7 @@ public class MainActivity extends BaseActivity {
         int[] qa = getResources().getIntArray(R.array.quick_amounts);
         for (int i = 0; i < qn.length && i < qa.length; i++) {
             final String name = qn[i];
-            final int amt = qa[i];
+            final int amt = Money.quick(qa[i]);
             Button b = Ui.chip(this, "+" + Ui.inr(amt) + "  " + name, false);
             b.setOnClickListener(v -> logEntry("save", name, amt, today, "quick"));
             quick.addView(b);
@@ -805,6 +805,7 @@ public class MainActivity extends BaseActivity {
             bp.setBackground(Ui.box(!save ? Ui.PEACH : 0x00000000, Ui.INK, Ui.dp(this, 1.5f), Ui.dp(this, 14)));
             String[] cats = getResources().getStringArray(save ? R.array.save_cats : R.array.spend_cats);
             int[] amts = getResources().getIntArray(R.array.save_amounts);
+            for (int q = 0; q < amts.length; q++) amts[q] = Money.quick(amts[q]);
             flow.removeAllViews();
             List<Button> chips = new ArrayList<>();
             chosen[0] = cats[0];

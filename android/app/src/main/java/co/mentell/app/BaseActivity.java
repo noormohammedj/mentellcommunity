@@ -28,6 +28,7 @@ public abstract class BaseActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         Sounds.init(this);
+        Money.init(this);
         getWindow().getDecorView().setBackgroundColor(Ui.CREAM);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
