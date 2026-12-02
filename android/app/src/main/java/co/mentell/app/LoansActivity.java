@@ -76,8 +76,8 @@ public class LoansActivity extends BaseActivity {
         box.addView(Ui.text(this, getString(existing == null ? R.string.loan_add : R.string.loan_edit), 20, 800, Ui.INK));
 
         EditText name = field(box, R.string.loan_name, Ui.textField(this, getString(R.string.loan_name_hint)));
-        EditText bal = field(box, R.string.loan_balance, Ui.numberField(this, "250000"));
-        EditText emi = field(box, R.string.loan_emi, Ui.numberField(this, "8500"));
+        EditText bal = field(box, R.string.loan_balance, Ui.numberField(this, String.valueOf(Money.amt(250000, 9000))));
+        EditText emi = field(box, R.string.loan_emi, Ui.numberField(this, String.valueOf(Money.amt(8500, 300))));
         EditText rate = field(box, R.string.loan_rate, Ui.numberField(this, "14"));
         EditText due = field(box, R.string.loan_dueday, Ui.numberField(this, "5"));
         if (existing != null) {
@@ -136,7 +136,7 @@ public class LoansActivity extends BaseActivity {
     }
 
     private EditText field(LinearLayout box, int label, EditText e) {
-        box.addView(Ui.text(this, getString(label), 14, 600, Ui.INK_SOFT), Ui.lpMargin(this, -1, -2, 12));
+        box.addView(Ui.text(this, Money.label(getString(label)), 14, 600, Ui.INK_SOFT), Ui.lpMargin(this, -1, -2, 12));
         box.addView(e, Ui.lpMargin(this, -1, -2, 4));
         return e;
     }

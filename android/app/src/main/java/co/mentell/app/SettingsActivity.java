@@ -45,6 +45,28 @@ public class SettingsActivity extends BaseActivity {
         }
         page.addView(langs, Ui.lpMargin(this, -1, -2, 8));
 
+        // currency (2 Dec 2026): picked on the first run from the phone's country, changed only here
+        page.addView(label(R.string.set_currency), Ui.lpMargin(this, -1, -2, 24));
+        Button money = Ui.chip(this, Money.get().label(), false);
+        money.setOnClickListener(v -> {
+            final String[] ids = Money.ALL.keySet().toArray(new String[0]);
+            String[] curNames = new String[ids.length];
+            int at = 0;
+            for (int i = 0; i < ids.length; i++) {
+                curNames[i] = Money.ALL.get(ids[i]).label();
+                if (ids[i].equals(Money.get().id)) at = i;
+            }
+            new AlertDialog.Builder(this).setTitle(R.string.set_currency).setSingleChoiceItems(curNames, at, (d, which) -> {
+                d.dismiss();
+                if (ids[which].equals(Money.get().id)) return;
+                Store.setCurrency(this, ids[which]);
+                Money.init(this);
+                startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK));
+            }).show();
+        });
+        page.addView(money, Ui.lpMargin(this, -2, -2, 8));
+        page.addView(Ui.text(this, getString(R.string.set_currency_note), 13, 400, Ui.INK_SOFT), Ui.lpMargin(this, -1, -2, 6));
+
         // reminders
         page.addView(label(R.string.set_reminders), Ui.lpMargin(this, -1, -2, 24));
         Switch daily = sw(R.string.set_daily, Store.dailyOn(this));

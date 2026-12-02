@@ -21,6 +21,9 @@
       tap: 'आवाज़ के लिए टैप करें', skip: 'छोड़ें', sound: 'कुरुवी की आवाज़', on: 'चालू', off: 'बंद', lang: 'भाषा', caged: 'कुरुवी लोन के जाल में फँस गई', paid: '₹99 दे चुके हैं? अपना प्लान खोलें' }
   }[LANG] || null;
   if (!T) return;
+  // [v34] outside India: the page's price and currency (window.MENTELL_MONEY) instead of ₹
+  var MM = window.MENTELL_MONEY && !window.MENTELL_MONEY.india ? window.MENTELL_MONEY : null;
+  if (MM) T = Object.assign({}, T, { paid: String(T.paid).replace('₹99', MM.price) });
 
   function track(n, p) { try { if (typeof window.gtag === 'function') window.gtag('event', n, Object.assign({ page: 'financial', lang: LANG }, p || {})); } catch (e) {} }
   function sfx(n, a) { try { var F = window.MentellFriends; if (F && F.sfx) F.sfx(n, a); } catch (e) {} }
@@ -30,6 +33,7 @@
 
   // [v30] social proof (mentell-config.js salesProof); [v31] /companion/companion.js draws it as flip digits
   var SP = ((window.MENTELL_CONFIG || {}).salesProof || {})[LANG] || '';
+  if (MM) SP = SP.replace('₹99', MM.price);
   var PROOF = SP ? '<p class="kr-proof">' + esc(SP).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</p>' : '';
   var MC = window.MentellCompanion || null;
 
@@ -135,7 +139,7 @@
         '<div class="kr-stage"><div class="kr-phone">' +
           '<button type="button" class="kr-tap" hidden>' + SOUND + '<span>' + T.tap + '</span></button>' +
           '<img class="kr-frame" src="' + A + 'phone.webp" alt="" width="760" height="1600">' +
-          '<div class="kr-screen"><div class="kr-big" aria-hidden="true">₹0 EMI</div><div class="kr-goal" aria-live="polite">' + T.goal + '</div>' +
+          '<div class="kr-screen"><div class="kr-big" aria-hidden="true">' + esc(MM ? MM.cur.trim() : '₹') + '0 EMI</div><div class="kr-goal" aria-live="polite">' + T.goal + '</div>' +
           '<button type="button" class="kr-loop" disabled>' + T.loop + '</button></div>' +
           '<div class="kr-art" data-s="intro" role="img" aria-label="' + esc(T.caged) + '">' + imgs + '</div>' +
         '</div></div>' +
