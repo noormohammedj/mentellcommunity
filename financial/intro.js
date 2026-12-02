@@ -19,7 +19,7 @@
       tap: 'Tap for sound', skip: 'Skip', sound: 'Kuruvi sound', on: 'On', off: 'Off', lang: 'Language', caged: 'Kuruvi is stuck in the loan trap', paid: 'Already paid ₹99? Open my plan' },
     hi: { sub: 'क्या आप भी कुरुवी की तरह लोन के जाल में फँसे हैं? चलिए बाहर निकलें।', free: 'कुरुवी को आज़ाद करें', loop: 'आज़ाद करो', goal: 'कुरुवी का लक्ष्य', freed: 'कुरुवी आज़ाद है!',
       tap: 'आवाज़ के लिए टैप करें', skip: 'छोड़ें', sound: 'कुरुवी की आवाज़', on: 'चालू', off: 'बंद', lang: 'भाषा', caged: 'कुरुवी लोन के जाल में फँस गई', paid: '₹99 दे चुके हैं? अपना प्लान खोलें' }
-  }[LANG] || null;
+  }[LANG] || (window.MENTELL_I18N || {}).intro || null;   // [v35] ja zh es fr de ar: /i18n/<lang>.js
   if (!T) return;
   // [v34] outside India: the page's price and currency (window.MENTELL_MONEY) instead of ₹
   var MM = window.MENTELL_MONEY && !window.MENTELL_MONEY.india ? window.MENTELL_MONEY : null;
@@ -38,7 +38,7 @@
   var MC = window.MentellCompanion || null;
   // [v34] currency picker on the intro too (the welcome one sits under it, out of sight)
   var MMA = window.MENTELL_MONEY || null;
-  var CURSEL = MMA && MMA.regions ? '<label class="kr-cur"><span>' + esc({ ta: 'Currency', en: 'Currency', hi: 'मुद्रा' }[LANG] || 'Currency') + '</span><select aria-label="Currency">' +
+  var CURSEL = MMA && MMA.regions ? '<label class="kr-cur"><span>' + esc({ ta: 'Currency', en: 'Currency', hi: 'मुद्रा' }[LANG] || T.cur || 'Currency') + '</span><select aria-label="Currency">' +
     MMA.regions.map(function (r) { return '<option value="' + esc(r[0]) + '"' + (r[0] === MMA.region ? ' selected' : '') + '>' + esc(r[1]) + '</option>'; }).join('') + '</select></label>' : '';
 
   var CSS = '' +
@@ -129,8 +129,9 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var el = document.createElement('div');
     el.className = 'kr'; el.id = 'kIntro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', T.caged);
-    var langs = [['ta', '/financial/', 'Tanglish'], ['en', '/en/', 'English'], ['hi', '/hi/', 'हिन्दी']].map(function (l) {
-      return '<a href="' + l[1] + '" hreflang="' + l[0] + '"' + (l[0] === LANG ? ' aria-current="page"' : '') + '>' + l[2] + '</a>';
+    var G = window.MentellGeo, LL = G && G.langs && G.order ? G.order.map(function (k) { return [k, G.langs[k].path, G.langs[k].name]; }) : [['ta', '/financial/', 'Tanglish'], ['en', '/en/', 'English'], ['hi', '/hi/', 'हिन्दी']];
+    var langs = LL.map(function (l) {
+      return '<a href="' + l[1] + '?lang=' + l[0] + '" hreflang="' + l[0] + '"' + (l[0] === LANG ? ' aria-current="page"' : '') + '>' + l[2] + '</a>';
     }).join('');
     var imgs = LAYERS.map(function (n) { return '<img class="L-' + n + '" src="' + A + n + '.webp" alt="" width="1000" height="1100">'; }).join('') +
       '<img class="L-fly" src="' + A + 'bird-fly.webp" alt="" width="1000" height="1100"><img class="L-top" src="' + A + 'bird.webp" alt="" width="1000" height="1100">';

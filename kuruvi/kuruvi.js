@@ -57,7 +57,8 @@
           free: 'आज आपने बचाया! मैं बाहर!', home: 'सारे लोन खत्म! मैं घर चली!',
           snd: 'Sound', mute: 'Mute' }
   };
-  var T = W[LANG] || W.ta;
+  var I18N = window.MENTELL_I18N || {};
+  var T = W[LANG] || I18N.kuruvi || W.en;   // [v35] other languages: /i18n/<lang>.js
 
   /* ---------- styles ---------- */
   var css = '' +
@@ -529,7 +530,7 @@
       tween(380, function (k) { draw(MATE.hop[0], x0, k); mateCv.style.transform += ' translateY(' + ((1 - k) * -40).toFixed(1) + 'px)'; })
         .then(function () { SND.chirp(2); return tween(1200, function (k) { var f = MATE.hop[0] + Math.min(MATE.hop[1] - MATE.hop[0], Math.floor(k * (MATE.hop[1] - MATE.hop[0] + 1))); draw(f, x0 + (x1 - x0) * ease(k), 1); }); })
         .then(function () {
-          say(LANG === 'en' ? 'She came to see you saving!' : LANG === 'hi' ? 'वो आपकी बचत देखने आई!' : 'Ava-um vandhuta! Neenga save pannadhu paathu.', true);
+          say(T.mate || (LANG === 'hi' ? 'वो आपकी बचत देखने आई!' : LANG === 'ta' ? 'Ava-um vandhuta! Neenga save pannadhu paathu.' : 'She came to see you saving!'), true);
           if (!state.inCage) fly({ x: x1 - 56, y: y }).then(function () { state.at = 'mate'; state.perch = null; state.busy = true; setTimeout(function () { state.busy = false; goRoof(); }, 6500); });
           setTimeout(function () { SND.chirp(3); }, 600); setTimeout(function () { chirp(2); }, 1500);
           var n = MATE.idle[1] - MATE.idle[0] + 1;

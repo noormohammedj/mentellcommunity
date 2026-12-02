@@ -9,12 +9,20 @@
 <link rel="manifest" href="/en/app.webmanifest">
 <meta name="theme-color" content="#7CC4F4">
 <title>Debt payoff planner: get out of debt and close loans faster | Mentell</title>
-<meta name="description" content="See when your loans end at your current pace, in 3 minutes. Then get a step-by-step plan to close them faster: which loan to pay first, what to cut, and a 30-day tracker (₹99)."/>
+<meta name="description" content="See when your loans end at your current pace, in 3 minutes. Then get a step-by-step plan to close them faster: which loan to pay first, what to cut, and a 30-day tracker."/>
 <link rel="canonical" href="https://mentell.co.in/en/"/>
-<link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+<!--HREFLANG-->
 <link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+<link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
 <link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+<link rel="alternate" hreflang="es" href="https://mentell.co.in/es/"/>
+<link rel="alternate" hreflang="fr" href="https://mentell.co.in/fr/"/>
+<link rel="alternate" hreflang="de" href="https://mentell.co.in/de/"/>
+<link rel="alternate" hreflang="ar" href="https://mentell.co.in/ar/"/>
+<link rel="alternate" hreflang="zh-Hans" href="https://mentell.co.in/zh/"/>
+<link rel="alternate" hreflang="ja" href="https://mentell.co.in/ja/"/>
 <link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+<!--/HREFLANG-->
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Mentell"/>
@@ -31,15 +39,15 @@
 <meta name="twitter:title" content="Stuck in the EMI cage? Kuruvi will be free soon. So can you."/>
 <meta name="twitter:description" content="Find your debt-free date in 3 minutes, then close your loans faster with one small saving a day."/>
 <meta name="twitter:image" content="https://mentell.co.in/og/kuruvi-en-v1.jpg"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mentell Money: EMI-free plan","url":"https://mentell.co.in/en/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","description":"See when your loans end at your current pace, in 3 minutes. Then get a step-by-step plan to close them faster: which loan to pay first, what to cut, and a 30-day tracker (₹99).","image":"https://mentell.co.in/og/kuruvi-en-v1.jpg","offers":{"@type":"Offer","price":"99","priceCurrency":"INR","description":"Full payoff plan, 30-day tracker and PDF"},"publisher":{"@type":"Organization","@id":"https://mentell.co.in/#org","name":"Mentell","url":"https://mentell.co.in/","logo":"https://mentell.co.in/icon-512.png","sameAs":["https://www.instagram.com/mentell.community/","https://www.youtube.com/@Noormohammed.j"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mentell Money: EMI-free plan","url":"https://mentell.co.in/en/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","description":"See when your loans end at your current pace, in 3 minutes. Then get a step-by-step plan to close them faster: which loan to pay first, what to cut, and a 30-day tracker.","image":"https://mentell.co.in/og/kuruvi-en-v1.jpg","publisher":{"@type":"Organization","@id":"https://mentell.co.in/#org","name":"Mentell","url":"https://mentell.co.in/","logo":"https://mentell.co.in/icon-512.png","sameAs":["https://www.instagram.com/mentell.community/","https://www.youtube.com/@Noormohammed.j"]}}</script>
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
 <script src="/friends/friends.js?v=5" defer></script>
-<script src="/companion/companion.js?v=4" data-lang="en" defer></script>
-<script src="/today/today.js?v=3" data-lang="en" defer></script>
-<script src="/financial/intro.js?v=10" data-lang="en" defer></script>
+<script src="/companion/companion.js?v=5" data-lang="en" defer></script>
+<script src="/today/today.js?v=4" data-lang="en" defer></script>
+<script src="/financial/intro.js?v=11" data-lang="en" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
-<script src="/kuruvi/kuruvi.js?v=3" data-lang="en" defer></script>
+<script src="/kuruvi/kuruvi.js?v=4" data-lang="en" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CYPL2VHDKP');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,8 +392,8 @@ body{background:var(--paper) radial-gradient(120% 60% at 50% -10%, #FFF3D9 0%, r
 .prog i{background:var(--m-purple)}
 /* language links sit inside the top row, not stranded under the bar */
 .langs{position:absolute;top:0;right:max(calc(var(--pad) + 52px), calc((100% - var(--max))/2 + var(--pad) + 52px));height:50px;display:flex;align-items:center;gap:2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
-.langs a{padding:6px 8px;border-radius:2px}
-.langs a[aria-current]{text-decoration:none;background:var(--m-purple-deep);color:#fff}
+.langs select{font:inherit;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--ink);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:5px 26px 5px 10px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 9px) 52%;background-size:4px 4px;background-repeat:no-repeat;max-width:120px}
+[dir=rtl] .langs{right:auto;left:max(calc(var(--pad) + 52px), calc((100% - var(--max))/2 + var(--pad) + 52px))}
 header.top{position:sticky}
 main{padding-top:30px}
 h1{margin-bottom:14px} h2{margin-bottom:14px}
@@ -409,10 +417,6 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:1;background:var(--surface);border-color:var(--surface);color:var(--muted)}
 </style>
-<link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/">
-<link rel="alternate" hreflang="en" href="https://mentell.co.in/en/">
-<link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/">
-<link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/">
 <link rel="stylesheet" href="/mentell-money.css?v=1">
 </head>
 <body>
@@ -423,7 +427,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <div class="strip-bar"><span class="sb-emi" id="sbEmi"></span><span class="sb-exp" id="sbExp"></span><span id="sbLeft" class="sb-left"></span></div>
     <div class="strip-k" id="stripK"></div>
   </div>
-<nav class="langs" aria-label="Language"><a href="/financial/" hreflang="ta" data-lang="ta">Tamil</a><a href="/en/" hreflang="en" aria-current="page" data-lang="en">English</a><a href="/hi/" hreflang="hi" data-lang="hi">हिन्दी</a></nav></header>
+<nav class="langs" aria-label="Language"><!--LANGS--><select id="langSel" aria-label="Language"><option value="en" data-href="/en/" lang="en" selected>English</option><option value="ta" data-href="/financial/" lang="ta">Tanglish</option><option value="hi" data-href="/hi/" lang="hi">हिन्दी</option><option value="es" data-href="/es/" lang="es">Español</option><option value="fr" data-href="/fr/" lang="fr">Français</option><option value="de" data-href="/de/" lang="de">Deutsch</option><option value="ar" data-href="/ar/" lang="ar">العربية</option><option value="zh" data-href="/zh/" lang="zh-Hans">中文</option><option value="ja" data-href="/ja/" lang="ja">日本語</option></select><!--/LANGS--></nav></header>
 
 <main id="app">
 
@@ -437,7 +441,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <div id="resume" hidden class="callout" data-anim><b>You stopped halfway.</b><br><button type="button" class="link" id="startFresh">Start fresh</button></div>
   <button type="button" class="link" id="loginLink" hidden data-anim>Already tracking? Log in</button>
   <div id="rsOk" hidden class="callout"><b>Unlocked ✓</b> <span id="rsOkTxt"></span></div>
-  <button type="button" class="link" id="rsLink" hidden>Already paid <span class="p99">₹99</span>? Open your plan</button>
+  <button type="button" class="link" id="rsLink" hidden>Already paid <span class="p99"></span>? Open your plan</button>
   <p class="small" data-anim>Your numbers stay on this phone. Your name, WhatsApp and savings total come to Mentell so Noor can help.</p>
 </section>
 
@@ -503,7 +507,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <div><small>At this pace</small><div class="d" id="pwNow"></div><div class="sub" id="pwNowSub"></div></div>
     <div><small>With your Mentell plan</small><div class="d pw-blur" id="pwPlan" aria-label="Hidden until you unlock"></div><div class="sub"><span class="pw-blur" id="pwSooner"></span></div></div>
   </div>
-  <p class="pw-what" id="pwWhat">Your plan for <span class="p99">₹99</span>:</p>
+  <p class="pw-what" id="pwWhat">Your plan for <span class="p99"></span>:</p>
   <ul class="pw-list top" aria-label="What you get">
     <li class="pw-emi-only"><b>Your exact EMI-free date</b></li>
     <li id="pwBenSavedLi" class="pw-emi-only"><b id="pwBenSaved"></b></li>
@@ -513,21 +517,22 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <li><b>Stuck? WhatsApp Noor</b></li>
   </ul>
   <div id="pwReady">
-    <div class="pw-price"><span class="now" id="pwPrice"><span class="p99">₹99</span></span><s id="pwWas" hidden><span class="p99">₹99</span></s><span class="per" id="pwPer">· 30 days · One-time · No auto-debit</span></div>
+    <div class="pw-price"><span class="now" id="pwPrice"><span class="p99"></span></span><s id="pwWas" hidden><span class="p99"></span></s><span class="per" id="pwPer">· 30 days · One-time · No auto-debit</span></div>
+    <p class="small pw-local" id="pwLocal" hidden></p>
     <span class="pw-offer" id="pwOffer" hidden>Launch offer · 50% off</span>
     <div id="pwWho" hidden>
       <p class="small">Your WhatsApp number, for the receipt:</p>
       <input class="pw-in" id="pwName" autocomplete="name" placeholder="Your name" maxlength="40">
       <input class="pw-in" id="pwPhone" inputmode="numeric" autocomplete="tel" placeholder="10-digit WhatsApp number" maxlength="14">
     </div>
-    <button type="button" class="btn" id="pwPay">Pay <span class="p99">₹99</span> and see my EMI-free date</button>
+    <button type="button" class="btn" id="pwPay">Pay <span class="p99"></span> and see my EMI-free date</button>
     <p class="err" id="pwErr"></p>
-    <div class="pw-trust"><span id="pwMethods">UPI · Card · Netbanking</span><span>Razorpay secure</span></div>
+    <div class="pw-trust"><span id="pwMethods">UPI · Card · Netbanking</span><span id="pwSecure">Razorpay secure</span></div>
     <p class="proof" data-proof hidden></p>
     <p class="small pw-num" id="pwNum" hidden></p>
     <p class="pw-proof" id="pwProof" hidden></p>
     <p class="small" id="pwConsent" hidden>After payment, your plan link and daily reminders come on WhatsApp.</p>
-    <p class="small pw-refund">Not happy? WhatsApp us within 7 days for a full <span class="p99">₹99</span> refund. No questions.</p>
+    <p class="small pw-refund">Not happy? WhatsApp us within 7 days for a full <span class="p99"></span> refund. No questions.</p>
     <div id="pwInapp" class="callout" hidden><b>You are in Instagram’s browser.</b> Open in Chrome to pay, so the plan stays on your phone.<button type="button" class="btn ghost" id="pwInappBtn">Open in Chrome</button></div>
     <button type="button" class="link" id="pwHave">Already paid? Open my plan</button>
   </div>
@@ -536,13 +541,15 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <p class="small"><span class="pw-spin"></span> Checking</p>
   </div>
   <div id="pwPage" hidden>
-    <div class="callout"><b>Pay <span class="p99">₹99</span> on the Mentell payment page.</b><br>Then come back to this page. Your plan opens by itself.</div>
+    <div class="callout" id="pwPageRzp"><b>Pay <span class="p99"></span> on the Mentell payment page.</b><br>Then come back to this page. Your plan opens by itself.</div>
     <p class="small"><span class="pw-spin"></span> Waiting for your payment…</p>
+    <div id="pwPP" hidden><div class="callout"><b id="pwPPHead"></b><br><span id="pwPPBody"></span></div><p class="small" id="pwPPNum" hidden></p></div>
     <button type="button" class="btn ghost" id="pwReopen">Open the payment page again</button>
     <button type="button" class="link" id="pwRecheck">I have paid, check now</button>
     <p class="small" id="pwOtherHint" hidden>On the payment page, choose "UPI QR" or another UPI app.</p>
     <p class="small" id="pwPageHelp"></p>
     <button type="button" class="link" id="pwHave2">Paid in another browser? Open with your number + email</button>
+    <div id="pwPPClaim" hidden><p class="small" id="pwPPTxnL"></p><input class="pw-in" id="pwPPTxn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button type="button" class="btn ghost" id="pwPPGo"></button><p class="err" id="pwPPErr"></p></div>
   </div>
   <div id="pwFailed" hidden>
     <div class="callout pw-fail"><b>Payment not completed</b><br><span id="pwFailWhy"></span><br><span class="small">If money was taken, your bank usually returns it in 5–7 working days.</span></div>
@@ -691,7 +698,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <div class="fld"><label for="tCity">Your city</label><input class="txt" id="tCity" maxlength="40" placeholder="eg. Coimbatore"></div>
     <p class="small" style="margin-top:14px">Work</p>
     <div class="chips"><button type="button" class="chip" data-tjob="private">Private / IT job</button><button type="button" class="chip" data-tjob="govt">Govt job</button><button type="button" class="chip" data-tjob="business">Own business</button><button type="button" class="chip" data-tjob="daily">Driver / daily wage</button><button type="button" class="chip" data-tjob="home">Homemaker</button><button type="button" class="chip" data-tjob="other">Other</button></div>
-    <p class="small" style="margin-top:10px">Would you pay <span class="p99">₹99</span>/month for the app?</p>
+    <p class="small" style="margin-top:10px">Would you pay <span class="p99"></span>/month for the app?</p>
     <div class="chips"><button type="button" class="chip" data-tpay="yes">Yes</button><button type="button" class="chip" data-tpay="maybe">Maybe</button><button type="button" class="chip" data-tpay="no">No</button></div>
     <p class="err" id="tLaunchErr"></p>
     <button type="button" class="btn" id="tLaunchBtn" style="width:100%">Tell me the launch date</button>
@@ -740,7 +747,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 </div>
 <div class="modal" id="rsModal" role="dialog" aria-modal="true" aria-labelledby="rsH">
   <div class="sheet">
-    <h3 id="rsH">Paid <span class="p99">₹99</span>? Open your plan</h3>
+    <h3 id="rsH">Paid <span class="p99"></span>? Open your plan</h3>
     <p class="small">Enter the <b>same WhatsApp number + email</b> you used on the Razorpay page (it is in your receipt email). Works in any browser.</p>
     <input class="pw-in" id="rsPhone" inputmode="numeric" autocomplete="tel" placeholder="10-digit WhatsApp number" maxlength="14">
     <input class="pw-in" id="rsEmail" type="email" inputmode="email" autocomplete="email" placeholder="Email (the one used on Razorpay)" maxlength="80">
@@ -835,16 +842,24 @@ const REGIONS = {
   AU:{n:'Australia',c:'AUD',s:'A$',l:'en-AU',cc:'61',u:1.52}, NZ:{n:'New Zealand',c:'NZD',s:'NZ$',l:'en-NZ',cc:'64',u:1.66},
   CH:{n:'Switzerland',c:'CHF',s:'CHF ',l:'de-CH',cc:'41',u:0.8}, NO:{n:'Norway',c:'NOK',s:'NOK ',l:'en-US',cc:'47',u:10.8},
   SE:{n:'Sweden',c:'SEK',s:'SEK ',l:'en-US',cc:'46',u:10.5}, DK:{n:'Denmark',c:'DKK',s:'DKK ',l:'en-US',cc:'45',u:6.9},
-  ZA:{n:'South Africa',c:'ZAR',s:'R ',l:'en-ZA',cc:'27',u:18}, MU:{n:'Mauritius',c:'MUR',s:'Rs ',l:'en-MU',cc:'230',u:46}
+  ZA:{n:'South Africa',c:'ZAR',s:'R ',l:'en-ZA',cc:'27',u:18}, MU:{n:'Mauritius',c:'MUR',s:'Rs ',l:'en-MU',cc:'230',u:46},
+  // [v35] going global: the new language markets (u = rough local units per US dollar, for example amounts only)
+  JP:{n:'Japan',c:'JPY',s:'¥',l:'ja-JP',cc:'81',u:150}, CN:{n:'China',c:'CNY',s:'¥',l:'zh-CN',cc:'86',u:7.2},
+  HK:{n:'Hong Kong',c:'HKD',s:'HK$',l:'zh-HK',cc:'852',u:7.8}, TW:{n:'Taiwan',c:'TWD',s:'NT$',l:'zh-TW',cc:'886',u:32},
+  MX:{n:'Mexico',c:'MXN',s:'MX$',l:'es-MX',cc:'52',u:18}, CO:{n:'Colombia',c:'COP',s:'COL$',l:'es-CO',cc:'57',u:4000},
+  CL:{n:'Chile',c:'CLP',s:'CLP$',l:'es-CL',cc:'56',u:950}, PE:{n:'Peru',c:'PEN',s:'S/ ',l:'es-PE',cc:'51',u:3.75},
+  EG:{n:'Egypt',c:'EGP',s:'E£',l:'ar-EG',cc:'20',u:49}, MA:{n:'Morocco',c:'MAD',s:'MAD ',l:'ar-MA',cc:'212',u:10}
 };
 const TZ_REGION = {'Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Colombo':'LK','Europe/London':'GB','Asia/Dubai':'AE','Asia/Riyadh':'SA',
   'Asia/Qatar':'QA','Asia/Kuwait':'KW','Asia/Muscat':'OM','Asia/Bahrain':'BH','Asia/Singapore':'SG','Asia/Kuala_Lumpur':'MY',
   'Pacific/Auckland':'NZ','America/Toronto':'CA','America/Vancouver':'CA','America/Edmonton':'CA','America/Winnipeg':'CA','America/Halifax':'CA',
   'America/Regina':'CA','America/St_Johns':'CA','Europe/Belfast':'GB','Europe/Jersey':'GB','Europe/Guernsey':'GB','Europe/Isle_of_Man':'GB',
-  'Europe/Zurich':'CH','Europe/Oslo':'NO','Europe/Stockholm':'SE','Europe/Copenhagen':'DK','Africa/Johannesburg':'ZA','Indian/Mauritius':'MU'};
+  'Europe/Zurich':'CH','Europe/Oslo':'NO','Europe/Stockholm':'SE','Europe/Copenhagen':'DK','Africa/Johannesburg':'ZA','Indian/Mauritius':'MU',
+  'Asia/Tokyo':'JP','Asia/Shanghai':'CN','Asia/Chongqing':'CN','Asia/Urumqi':'CN','Asia/Hong_Kong':'HK','Asia/Taipei':'TW','America/Mexico_City':'MX',
+  'America/Monterrey':'MX','America/Cancun':'MX','America/Tijuana':'MX','America/Bogota':'CO','America/Santiago':'CL','America/Lima':'PE','Africa/Cairo':'EG','Africa/Casablanca':'MA'};
 // language region (en-GB, de-DE …) when the time zone says nothing (UTC, a desktop with no zone)
 const LANG_REGION = {GB:'GB',US:'US',CA:'CA',AU:'AU',NZ:'NZ',SG:'SG',MY:'MY',AE:'AE',SA:'SA',QA:'QA',KW:'KW',OM:'OM',BH:'BH',LK:'LK',IN:'IN',
-  CH:'CH',NO:'NO',SE:'SE',DK:'DK',ZA:'ZA',MU:'MU',DE:'EU',FR:'EU',NL:'EU',IE:'EU',IT:'EU',ES:'EU',BE:'EU',AT:'EU',PT:'EU',FI:'EU',GR:'EU'};
+  CH:'CH',NO:'NO',SE:'SE',DK:'DK',ZA:'ZA',MU:'MU',JP:'JP',CN:'CN',HK:'HK',TW:'TW',MX:'MX',CO:'CO',CL:'CL',PE:'PE',EG:'EG',MA:'MA',DE:'EU',FR:'EU',NL:'EU',IE:'EU',IT:'EU',ES:'EU',BE:'EU',AT:'EU',PT:'EU',FI:'EU',GR:'EU'};
 function detectRegion(){
   let tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
   if (TZ_REGION[tz]) return TZ_REGION[tz];
@@ -907,7 +922,7 @@ function goR(to){ if (!regionReload(to)) go(SCREENS.indexOf(to), {replace:true})
 const PHONE_CODES = [['91','India'],['94','Sri Lanka'],['65','Singapore'],['60','Malaysia'],['971','UAE'],['966','Saudi Arabia'],['974','Qatar'],
   ['965','Kuwait'],['968','Oman'],['973','Bahrain'],['1','USA / Canada'],['44','UK'],['61','Australia'],['64','New Zealand'],['49','Germany'],
   ['33','France'],['31','Netherlands'],['353','Ireland'],['41','Switzerland'],['46','Sweden'],['47','Norway'],['39','Italy'],['34','Spain'],
-  ['27','South Africa'],['230','Mauritius'],['880','Bangladesh'],['977','Nepal'],['960','Maldives'],['852','Hong Kong'],['81','Japan'],['','Other (type +code)']];
+  ['27','South Africa'],['230','Mauritius'],['880','Bangladesh'],['977','Nepal'],['960','Maldives'],['852','Hong Kong'],['81','Japan'],['86','China'],['886','Taiwan'],['52','Mexico'],['57','Colombia'],['56','Chile'],['51','Peru'],['54','Argentina'],['32','Belgium'],['43','Austria'],['20','Egypt'],['212','Morocco'],['','Other (type +code)']];
 function isIndianPhone(p){ return /^91[6-9]\d{9}$/.test(String(p||'')); }
 function phoneBox(id){
   const inp = $(id); if (!inp || inp.dataset.cc) return;
@@ -944,15 +959,31 @@ function readPhone(id){
 }
 const PHONE_ERR_INTL = 'Enter your full WhatsApp number with the country code.';
 
-/* price: ₹99 for an Indian number, $2 for others (before the number is known: by country) */
-function buyerIndia(){ return LEAD && LEAD.phone ? isIndianPhone(LEAD.phone) : INDIA; }
+/* [v35, 2 Dec 2026] price: their WhatsApp number's country once typed (+91 = India), before that the country this
+   phone/computer is in (MentellGeo in mentell-config.js, from the clock's time zone), NOT the currency picked for the plan.
+   India only ever sees priceIndia (Razorpay), everyone else only priceAbroad (PayPal). */
+const GEO_IN = window.MentellGeo ? !!window.MentellGeo.india : INDIA;
+const PAYPAL = /^https:\/\/www\.paypal\.com\//.test(String(CFG.paypalLink||'')) ? String(CFG.paypalLink) : '';
+const T35 = {soon:w => `PayPal payment is not switched on yet. For now, ${w} and Noor will open your plan.`, opening:'Opening…',
+  ppHead:'Pay on PayPal in the new tab.', ppBody:'Then come back to this page. Your plan opens by itself.',
+  ppNum:n => `On PayPal, type this number in the “WhatsApp number” box: <b>${n}</b>`, ppReopen:'Open PayPal again',
+  ppTxnL:'Paid but the plan did not open? Paste the Transaction ID from your PayPal receipt email:', ppTxnPh:'Transaction ID',
+  ppTxnBtn:'Open my plan', ppNotYet:'We can’t see that payment yet. PayPal can take a few minutes. Try again soon, or WhatsApp Noor.',
+  ppBad:'That doesn’t look like a PayPal Transaction ID (17 letters and numbers).', local:s => `About ${s} in your currency. PayPal or your bank sets the exact amount.`,
+  secure:'PayPal secure', methods:'PayPal · Visa · Mastercard · Amex'};
+function buyerIndia(){ return LEAD && LEAD.phone ? isIndianPhone(LEAD.phone) : GEO_IN; }
 function PRICE(){
-  return buyerIndia() ? {minor:9900, cur:'INR', label:'₹99', product:'money_plan_99', page:String(CFG.paymentPageUrl||''), methods:'UPI · Card · Netbanking'}
-                      : {minor:200, cur:'USD', label:'$2', product:'money_plan_usd', page:String(CFG.paymentPageUrlUsd||''), methods:'Visa · Mastercard · Amex'};
+  const I = CFG.priceIndia || {minor:9900, cur:'INR', label:'₹99'}, A = CFG.priceAbroad || {minor:299, cur:'USD', label:'$2.99'};
+  return buyerIndia() ? {minor:I.minor, cur:I.cur, label:I.label, product:'money_plan_99', page:String(CFG.paymentPageUrl||''), methods:'UPI · Card · Netbanking'}
+                      : {minor:A.minor, cur:A.cur, label:A.label, product:'money_plan_usd', page:PAYPAL, paypal:true, methods:T35.methods};
 }
 function money(minor, cur){ cur = cur || 'INR'; const v = minor/100, dec = minor % 100 ? 2 : 0;
   return cur === 'INR' ? '₹' + v.toLocaleString('en-IN', {minimumFractionDigits:dec, maximumFractionDigits:2}) : (cur === 'USD' ? '$' : cur + ' ') + v.toFixed(dec); }
-function showPrices(){ const p = PRICE(); $$('.p99').forEach(e=>e.textContent = p.label); window.MENTELL_MONEY = {price:p.label, cur:RG.s, demo:inr(AMT(50, 2)), india:INDIA, region:REGION, regions:Object.keys(REGIONS).map(k=>[k, REGIONS[k].n + ' (' + REGIONS[k].s.trim() + ')']), set:r=>{ track('region_change', {to:r, from:REGION, where:'intro'}); setRegion(r); }}; const m = $('#pwMethods'); if (m) m.textContent = p.methods; }
+function showPrices(){ const p = PRICE(); $$('.p99').forEach(e=>e.textContent = p.label); window.MENTELL_MONEY = {price:p.label, cur:RG.s, demo:inr(AMT(50, 2)), india:buyerIndia(), region:REGION, regions:Object.keys(REGIONS).map(k=>[k, REGIONS[k].n + ' (' + REGIONS[k].s.trim() + ')']), set:r=>{ track('region_change', {to:r, from:REGION, where:'intro'}); setRegion(r); }}; const m = $('#pwMethods'); if (m) m.textContent = p.methods;
+  const sc = $('#pwSecure'); if (sc) sc.textContent = p.paypal ? T35.secure : 'Razorpay secure';
+  // [v35] abroad: roughly what $2.99 is in their own currency (rough rate, said so); the charge itself stays in US dollars
+  const lo = $('#pwLocal'); if (lo){ const u = RG.u && RG.c !== p.cur && p.cur === 'USD' && !RG.k ? RG.u * p.minor / 100 : 0;
+    lo.hidden = !u; if (u) lo.textContent = T35.local(RG.s + (u >= 100 ? Math.round(u).toLocaleString(RG.l) : u.toFixed(2))); } }
 
 /* adapt the lists and defaults to this country (India: unchanged) */
 function adaptRegion(){
@@ -1488,6 +1519,7 @@ function renderPaywall(){
 function showPay(state){
   $('#pwReady').hidden = state !== 'ready'; $('#pwFailed').hidden = state !== 'failed'; $('#pwChecking').hidden = state !== 'checking'; $('#pwPaid').hidden = state !== 'paid'; $('#pwPage').hidden = state !== 'page';
   document.querySelector('[data-s="paywall"]').classList.toggle('pw-open', state === 'paid');
+  if (state === 'page') paypalScreen();   // [v35]
   $('#pwWhat').hidden = $('.pw-list.top').hidden = state === 'paid';
   if (state === 'paid'){
     showSaveLink();
@@ -1595,7 +1627,8 @@ async function pay(){
     try{ localStorage.setItem(LEAD_KEY, JSON.stringify(LEAD)); }catch(e){}
     sendRow({event:'lead', name, phone:LEAD.phone, income:S.salary, item:'Lead from the ₹99 paywall'});
   }
-  if (PAGE_URL || !buyerIndia()) return payOnPage();   // [v23] $2 is always on its Payment Page
+  if (!buyerIndia()) return payPaypal();   // [v35] outside India: PayPal
+  if (PAGE_URL) return payOnPage();
   const btn = $('#pwPay'); btn.disabled = true; btn.textContent = 'Opening…';
   track('begin_checkout', {currency:'INR', value:99, items:[{item_id:'money_plan_99'}]});
   try{
@@ -1676,6 +1709,59 @@ async function payOnPage(){
     track('payment_error', {error:m.slice(0,40), method:'payment_page'});
   }finally{ btn.disabled = false; btn.textContent = T25.pay(PRICE().label); }
 }
+/* [v35, 2 Dec 2026] PayPal (buyers outside India). PayPal can't be told who is paying, so, as with the Razorpay page:
+   a pending order for their number first (start_paypal_order), PayPal opens in a new tab, and the server matches PayPal's
+   payment notification (paypal-ipn Edge Function) to the order by the WhatsApp number they type on PayPal, their
+   email, or (only when nobody else is paying) time. This tab asks order_status until it says paid. If a match ever
+   misses, the Transaction ID from their PayPal receipt opens it at once (claim_paypal), and Noor can mark it paid in admin. */
+function openPaypal(){
+  track('paypal_open');
+  const w = window.open(PAYPAL, '_blank');
+  if (!w){ location.href = PAYPAL; return false; }
+  return true;
+}
+async function payPaypal(){
+  const btn = $('#pwPay'), err = $('#pwErr'); err.textContent = '';
+  if (!PAYPAL){ err.innerHTML = T35.soon(waHelp()); track('intl_pay_waiting'); return; }
+  btn.disabled = true; btn.textContent = T35.opening;
+  track('begin_checkout', {currency:PRICE().cur, value:PRICE().minor/100, items:[{item_id:PRICE().product}], method:'paypal'});
+  try{
+    const o = PAY_MOCK ? {order_id:'00000000-0000-4000-8000-0000000000'+String(Date.now()%90+10), amount_paise:PRICE().minor, currency:PRICE().cur}
+                       : await rpcAnon('start_paypal_order', {p_phone:LEAD.phone, p_name:LEAD.name});
+    PAY = {order_id:o.order_id, amount:o.amount_paise, cur:o.currency||PRICE().cur, t:Date.now(), pp:true};
+    S.pendingPay = {o:o.order_id, a:o.amount_paise, c:PAY.cur, t:PAY.t, pp:1}; save();
+    if (!PAY_MOCK){ if (!openPaypal()) return; }
+    showPay('page'); pollPage();
+  }catch(e){
+    const m = String(e.message||'');
+    // the server side is not switched on yet (migration not run): never a dead end, Noor opens it by hand
+    if (/PGRST202|start_paypal_order|does not exist|404/.test(m)){ err.innerHTML = T35.soon(waHelp()); track('payment_error', {error:'paypal_off', method:'paypal'}); return; }
+    err.textContent = /too_many_orders/.test(m) ? 'Please try again in a little while.' : /bad_phone/.test(m) ? 'That WhatsApp number doesn’t look right.' : 'Network problem. Please try again.';
+    track('payment_error', {error:m.slice(0,40), method:'paypal'});
+  }finally{ btn.disabled = false; btn.textContent = T25.pay(PRICE().label); }
+}
+function paypalScreen(){
+  const pp = !!(PAY && PAY.pp);
+  $('#pwPP').hidden = $('#pwPPClaim').hidden = !pp; $('#pwPageRzp').hidden = pp;
+  if (pp){ $('#pwOtherHint').hidden = $('#pwHave2').hidden = true;
+    $('#pwPPHead').textContent = T35.ppHead; $('#pwPPBody').textContent = T35.ppBody; $('#pwReopen').textContent = T35.ppReopen;
+    $('#pwPPTxnL').textContent = T35.ppTxnL; $('#pwPPTxn').placeholder = T35.ppTxnPh; $('#pwPPGo').textContent = T35.ppTxnBtn;
+    const n = $('#pwPPNum'); n.hidden = !(CFG.paypalAsksNumber && LEAD.phone);
+    if (!n.hidden) n.innerHTML = T35.ppNum(esc('+' + String(LEAD.phone).replace(/^\+/, ''))); }
+}
+async function claimPaypal(){
+  const box = $('#pwPPTxn'), e = $('#pwPPErr'); e.textContent = '';
+  const txn = String(box.value||'').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z0-9]{12,20}$/.test(txn)){ e.textContent = T35.ppBad; return; }
+  const b = $('#pwPPGo'); b.disabled = true; track('paypal_claim');
+  try{
+    const st = PAY_MOCK ? {status:'paid', access_until:new Date(Date.now()+30*864e5).toISOString()} : await rpcAnon('claim_paypal', {p_order:PAY.order_id, p_txn:txn});
+    if (st && st.status === 'paid'){ track('paypal_claim_ok'); markPaid(st); return; }
+    e.innerHTML = esc(T35.ppNotYet).replace('WhatsApp Noor', waHelp(PAY.order_id)); track('paypal_claim_miss', {why:String(st && st.why || '')});
+  }catch(x){ e.textContent = /too_many/.test(String(x.message)) ? 'Please try again in a little while.' : 'Network problem. Please try again.'; }
+  finally{ b.disabled = false; }
+}
+$('#pwPPGo').addEventListener('click', claimPaypal);
 async function pageStatus(){
   if (PAY_MOCK && /^(timeout|nomobile|pagefail)$/.test(PAY_MOCK)){   // [v25] ?paymock=timeout|nomobile|pagefail: fails once, a retry pays
     if (PAY.rt) return Date.now() - PAY.rt > 3000 ? {status:'paid', access_until:new Date(Date.now()+30*864e5).toISOString()} : {status:'created'};
@@ -1704,10 +1790,10 @@ async function pollPage(){
 // Came back later (or the Payment Page sent them back): keep checking the order they started today.
 function resumePagePay(){
   const p = S.pendingPay;
-  if (!PAGE_URL || paidOk() || !p || !p.o || Date.now() - p.t > 864e5) return false;
-  PAY = {order_id:p.o, amount:p.a||9900, t:p.t}; showPay('page'); pollPage(); return true;
+  if ((!PAGE_URL && !(p && p.pp)) || paidOk() || !p || !p.o || Date.now() - p.t > 864e5) return false;
+  PAY = {order_id:p.o, amount:p.a||9900, cur:p.c||(p.pp?'USD':'INR'), t:p.t, pp:!!p.pp}; showPay('page'); pollPage(); return true;
 }
-$('#pwReopen').addEventListener('click', ()=>{ track('payment_page_reopen'); openPayPage(); });
+$('#pwReopen').addEventListener('click', ()=>{ track('payment_page_reopen'); if (PAY && PAY.pp) openPaypal(); else openPayPage(); });
 $('#pwRecheck').addEventListener('click', ()=>{ track('payment_page_recheck'); pagePolling = false; pollPage(); });
 /* [v16.3] "Already paid? Open my plan". The site remembers a payment only in the browser it was paid in
    (Instagram's in-app browser keeps its own), so on any other browser the WhatsApp number + the email
@@ -1734,7 +1820,7 @@ async function restorePaid(){
     if (r && r.found && r.status && r.status !== 'paid'){ track('restore_access', {ok:false, status:String(r.status).slice(0,20)}); err.innerHTML = V30.restOther + ' ' + waHelp(); return; }   // [v30]
     if (!(r && r.found && r.status === 'paid')){
       track('restore_access', {ok:false});
-      err.innerHTML = `No ${PRICE().label} payment found with this number + email. If you just paid, try again in a minute. Or, with a payment screenshot, ${waHelp()}.`;
+      err.innerHTML = `No payment of ${PRICE().label} found with this number + email. If you just paid, try again in a minute. Or, with a payment screenshot, ${waHelp()}.`;
       return;
     }
     S.paid = {o:r.order_id, u:r.access_until||null, f:!!r.forever}; S.pendingPay = null; PAY = null; save();
@@ -1751,7 +1837,7 @@ async function restorePaid(){
     if (planEnded()){ track('restore_access', {ok:true, ended:true}); go(PW, {replace:true}); $('#pwEnded').innerHTML = esc(V30.restEnded(endedOn())); $('#pwEnded').hidden = false; return; }   // [v30] paid, but the 30 days are over
     if (S.at >= PW){ go(PW, {replace:true}); return; }      // their answers are on this phone: the paywall shows Unlocked
     const u = r.forever ? '' : new Date(r.access_until).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
-    $('#rsOkTxt').textContent = (u ? `Your ${PRICE().label} plan is active until ${u}. ` : `Your ${PRICE().label} plan is ready. `) + 'This browser does not have your numbers: tap Start and enter them (3 minutes), and the full plan opens.';
+    $('#rsOkTxt').textContent = (u ? `Your plan (${PRICE().label}) is active until ${u}. ` : `Your plan (${PRICE().label}) is ready. `) + 'This browser does not have your numbers: tap Start and enter them (3 minutes), and the full plan opens.';
     $('#rsOk').hidden = false; $('#rsLink').hidden = true;
     go(0, {replace:true});
   }catch(e){
@@ -1848,7 +1934,7 @@ function renderDash(){
   }
   if (!p){
     const ef = Math.max(1, totExp()+totEMI())*6, x = Math.max(m-gap,0);
-    $('#dashJars').innerHTML = `<div class="callout"><b>No EMIs? An emergency-fund jar.</b><br>6 months of expenses = ${inr(ef)}. ${x?`${inr(x)}/month potta <b>${Math.ceil(ef/x)} maasathula</b> ready.`:'Choose your cuts and we will show it.'}</div>`;
+    $('#dashJars').innerHTML = `<div class="callout"><b>No EMIs? An emergency-fund jar.</b><br>6 months of expenses = ${inr(ef)}. ${x?`${inr(x)}/month saved: ready in <b>${Math.ceil(ef/x)} months</b>.`:'Choose your cuts and we will show it.'}</div>`;
     return;
   }
   const extra = p.x;
@@ -2172,7 +2258,8 @@ const hasSession = () => !!(TRK && TRK.token && TRK.phone);
 function trkSaveLocal(){ try{ localStorage.setItem(TRK_KEY, JSON.stringify(TRK)); localStorage.setItem(TRK_DATA, JSON.stringify(TD)); }catch(e){} }
 function queue(){ try{ return JSON.parse(localStorage.getItem(TRK_Q)||'[]'); }catch(e){ return []; } }
 function setQueue(q){ try{ localStorage.setItem(TRK_Q, JSON.stringify(q.slice(-200))); }catch(e){} }
-function istDay(off){ const d = new Date(Date.now() + 5.5*3600e3 + (off||0)*864e5); return d.toISOString().slice(0,10); }
+// [v35, 2 Dec 2026] the tracker day is the person's own calendar day (was India time: abroad, late-evening saves landed on tomorrow)
+function istDay(off){ const d = new Date(); d.setDate(d.getDate() + (off||0)); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 // [v19] The daily tracker on Supabase (7 Nov 2026). Same actions and answers as the old Apps Script, so the
 // rest of the page is unchanged: signup / login / recover go to the Edge Function "account" (WhatsApp number +
@@ -2441,7 +2528,7 @@ function localStreak(){
 }
 function monthSaved(){ const m = istDay(0).slice(0,7); return myLogs().filter(l=>l.kind==='save' && String(l.date).slice(0,7)===m).reduce((a,l)=>a+(+l.amount||0),0); }
 function nudge(justSaved){
-  const h = new Date(Date.now()+5.5*3600e3).getUTCHours(), name = (TD&&TD.name)||LEAD.name||'', st = localStreak(), today = sumDay(istDay(0),'save');
+  const h = new Date().getHours(), name = (TD&&TD.name)||LEAD.name||'', st = localStreak(), today = sumDay(istDay(0),'save');
   const left = Math.max(0, SAVE_TARGET - monthSaved());
   if (justSaved) return [`Great, ${name}! ${inr(justSaved)} stays in your pocket. Fire on.`, `${st} days on fire. This is how the EMI balance falls.`, left ? `Save ${inr(left)} more to unlock 50% off.` : '50% off unlocked. Don’t let the fire go out.'][Math.floor(Math.random()*3)];
   if (TD && TD.qualified && today) return 'Fire on today too. 50% off is already yours.';
@@ -3063,7 +3150,8 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
     goR(paidOk() ? 'dashboard' : 'paywall');
   }).catch(()=>{});
   if (TRACKER_URL) $('#loginLink').hidden = false;
-  $$('.langs a').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); track('lang_change', {to:a.dataset.lang}); location.href = a.getAttribute('href') + location.hash; }));
+  // [v35] 9 languages: one dropdown; the pick is remembered, so the home page and /en/ never move them again
+  { const ls = $('#langSel'); if (ls) ls.addEventListener('change', ()=>{ const o = ls.options[ls.selectedIndex]; track('lang_change', {to:ls.value}); if (window.MentellGeo) MentellGeo.pick(ls.value); location.href = o.dataset.href + location.hash; }); }
   // [v23] phone boxes with country codes, ₹99 / $2, country + language switches
   ['#lPhone','#pwPhone','#rsPhone','#jPhone'].forEach(phoneBox); showPrices();
   $$('.big, #tSaved, #tSpent').forEach(e=>{ if (e.textContent.trim()==='₹0') e.textContent = inr(0); });
@@ -3088,7 +3176,7 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
     if (!shown) setTimeout(()=>{ if (SCREENS[cur]==='welcome' && !document.querySelector('.modal.on')) iaSheetOpen('land'); }, 700);
   }
   // [v16.2] back from the Payment Page: straight to the paywall, which keeps checking that order
-  if (PAGE_URL && S.pendingPay && !paidOk() && Date.now() - S.pendingPay.t < 864e5 && !hasSession()){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
+  if ((PAGE_URL || (S.pendingPay && S.pendingPay.pp)) && S.pendingPay && !paidOk() && Date.now() - S.pendingPay.t < 864e5 && !hasSession()){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
   // [v16.3] the Payment Page sent them back to a browser that didn't start the payment (Instagram → Chrome): ask number + email
   if (PAGE_URL && target==='paywall' && !paidOk() && !hasSession()) openRestore('return');
   renderProof();   // [v30]

@@ -122,7 +122,7 @@
       gain: 'एक सलाख टूटी!', lost: 'एक सलाख वापस आई'
     }
   };
-  var T = W[LANG] || W.ta;
+  var T = W[LANG] || (window.MENTELL_I18N || {}).companion || W.en;   // [v35] other languages: /i18n/<lang>.js
   // [v34] money pages outside India: the page's own price and currency (window.MENTELL_MONEY) instead of ₹
   (function () { var M = window.MENTELL_MONEY; if (!M || M.india) return; T = Object.assign({}, T, { storyH: String(T.storyH).replace('₹99', M.price), demoAmt: M.demo }); })();
 
@@ -352,7 +352,7 @@
     return { cells: cells, day: dayIdx + 1, pts: Math.max(0, pts), pct: Math.max(0, Math.min(1, pts / 30)), logged: logged, missed: missed,
       todayState: cells[dayIdx], yesterdayMissed: yd === 'miss', cycle: cyc };
   }
-  function msLeftIST() { var n = Date.now() + 5.5 * 3600e3, end = (Math.floor(n / 864e5) + 1) * 864e5; return end - n; }
+  function msLeftIST() { var d = new Date(), end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); return end - d; }   // [v35] the person's own midnight (was IST)
   function tracker(o) {
     o = o || {};
     var host = o.mount; if (!host) return;

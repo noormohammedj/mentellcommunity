@@ -36,7 +36,7 @@
   function P() {
     return {
       inr: function (n) { var v = call('inr', n); return v != null ? v : '₹' + Math.round(n || 0).toLocaleString('en-IN'); },
-      today: function (o) { var v = call('istDay', o || 0); if (v) return v; var d = new Date(Date.now() + 5.5 * 3600e3 + (o || 0) * 864e5); return d.toISOString().slice(0, 10); },
+      today: function (o) { var v = call('istDay', o || 0); if (v) return v; var d = new Date(Date.now() + (o || 0) * 864e5); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); },
       logs: function () { return call('myLogs') || []; }
     };
   }
@@ -238,9 +238,10 @@
       }
     }
   };
-  var T = W[LANG] || W.en;
+  var I18N = window.MENTELL_I18N || {};
+  var T = W[LANG] || I18N.today || W.en;   // [v35] other languages: /i18n/<lang>.js
   var NOOR = '919629843122';
-  var SHARE_URL = 'https://mentell.co.in' + (LANG === 'en' ? '/en/' : LANG === 'hi' ? '/hi/' : '/financial/');
+  var SHARE_URL = 'https://mentell.co.in' + (LANG === 'ta' ? '/financial/' : '/' + LANG + '/');
 
   function css() {
     if (document.querySelector('link[href*="/today/today.css"]')) return;
@@ -312,13 +313,13 @@
     track('td_rest', { paid: cost ? 1 : 0 }); sfx('chime');
     rerender();
   }
-  function msLeftIST() { var n = Date.now() + 5.5 * 3600e3, end = (Math.floor(n / 864e5) + 1) * 864e5; return end - n; }
-  function sky() { var h = new Date(Date.now() + 5.5 * 3600e3).getUTCHours(); return h >= 5 && h < 10 ? 'dawn' : h < 16 && h >= 10 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night'; }
+  function msLeftIST() { var d = new Date(), end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); return end - d; }   // [v35] the person's own midnight (was IST)
+  function sky() { var h = new Date().getHours(); return h >= 5 && h < 10 ? 'dawn' : h < 16 && h >= 10 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night'; }
 
   /* ---------- loans and the way-out plan, from the page's own maths ---------- */
   var HI_LOAN = { home: 'होम लोन', personal: 'पर्सनल लोन', vehicle: 'कार / बाइक लोन', credit: 'क्रेडिट कार्ड', gold: 'गोल्ड लोन', education: 'एजुकेशन लोन', app: 'ऐप लोन / पे-लेटर', business: 'बिज़नेस लोन', other: 'अन्य / दोस्तों से' };
   var HI_CHIP = { 'Tea skip': 'चाय छोड़ी', 'Walked, no auto': 'पैदल गए, ऑटो नहीं', 'Cooked at home': 'घर पर खाना बनाया', 'Other saving': 'अन्य बचत', 'Food outside': 'बाहर खाना', 'Shopping': 'शॉपिंग', 'Other spend': 'अन्य खर्च' };
-  function chipName(n) { return LANG === 'hi' && HI_CHIP[n] ? HI_CHIP[n] : n; }
+  function chipName(n) { var C = LANG === 'hi' ? HI_CHIP : I18N.chips || {}; return C[n] || n; }   // the name shown; the saved category stays English
   function loanName(l) {
     if (LANG === 'hi' && l && HI_LOAN[l.type]) return HI_LOAN[l.type];
     try { var LT = A().LT; if (l && l.type && LT && LT[l.type]) return LT[l.type].n; } catch (e) {}
@@ -513,7 +514,7 @@
     var bits = [];
     if (gain > 0) bits.push('<span><b>' + esc(r.grains(gain)) + '</b></span>');
     if (A.streak > 1) bits.push('<span>' + FLAME + esc(r.streak(A.streak)) + '</span>');
-    if (closer >= 0.05) bits.push('<span><b>' + esc(r.closer(closer >= 1 ? Math.round(closer) + (LANG === 'hi' ? ' दिन' : LANG === 'ta' ? ' naal' : ' days') : Math.max(1, Math.round(closer * 24)) + (LANG === 'hi' ? ' घंटे' : LANG === 'ta' ? ' mani' : ' hours'))) + '</b></span>');
+    if (closer >= 0.05) bits.push('<span><b>' + esc(r.closer(closer >= 1 ? Math.round(closer) + (LANG === 'hi' ? ' दिन' : LANG === 'ta' ? ' naal' : T.daysW || ' days') : Math.max(1, Math.round(closer * 24)) + (LANG === 'hi' ? ' घंटे' : LANG === 'ta' ? ' mani' : ' hours'))) + '</b></span>');
     if (!rw) { rw = document.createElement('div'); rw.className = 'td-rw'; rw.setAttribute('role', 'dialog'); rw.setAttribute('aria-modal', 'true'); document.body.appendChild(rw); rw.addEventListener('click', function (e) { if (e.target === rw || e.target.closest('[data-tdrw="done"]')) { rw.hidden = true; } if (e.target.closest('[data-tdrw="tell"]')) track('td_share'); }); }
     var url = 'https://wa.me/?text=' + encodeURIComponent(r.share(A.day) + SHARE_URL);
     rw.innerHTML = '<div class="td-rw-in"><div class="td-burst' + (A.todayState === 'full' ? ' full' : '') + '">' + birdHTML('big') + (mate ? '<span class="td-mate" aria-hidden="true"></span><em class="td-visit">' + esc(r.mate) + '</em>' : '') + '</div>' +

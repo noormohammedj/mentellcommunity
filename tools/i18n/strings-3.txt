@@ -1,0 +1,336 @@
+Sri Lanka ¦ スリランカ ¦ 斯里兰卡 ¦ Sri Lanka ¦ Sri Lanka ¦ Sri Lanka ¦ سريلانكا
+Saudi Arabia ¦ サウジアラビア ¦ 沙特阿拉伯 ¦ Arabia Saudí ¦ Arabie saoudite ¦ Saudi-Arabien ¦ السعودية
+New Zealand ¦ ニュージーランド ¦ 新西兰 ¦ Nueva Zelanda ¦ Nouvelle-Zélande ¦ Neuseeland ¦ نيوزيلندا
+South Africa ¦ 南アフリカ ¦ 南非 ¦ Sudáfrica ¦ Afrique du Sud ¦ Südafrika ¦ جنوب أفريقيا
+Hong Kong ¦ 香港 ¦ 香港 ¦ Hong Kong ¦ Hong Kong ¦ Hongkong ¦ هونغ كونغ
+Home loan ¦ 住宅ローン ¦ 房贷 ¦ Hipoteca ¦ Crédit immobilier ¦ Baukredit ¦ قرض السكن
+Personal loan ¦ 個人ローン ¦ 个人贷款 ¦ Préstamo personal ¦ Prêt personnel ¦ Privatkredit ¦ قرض شخصي
+Car / bike loan ¦ 自動車・バイクローン ¦ 车贷 ¦ Préstamo de coche / moto ¦ Crédit auto / moto ¦ Auto-/Motorradkredit ¦ قرض سيارة / دراجة
+Credit card ¦ クレジットカード ¦ 信用卡 ¦ Tarjeta de crédito ¦ Carte de crédit ¦ Kreditkarte ¦ بطاقة ائتمان
+Monthly payment ¦ 毎月の支払額 ¦ 每月还款 ¦ Pago mensual ¦ Paiement mensuel ¦ Monatliche Zahlung ¦ الدفعة الشهرية
+Gold loan ¦ 金担保ローン ¦ 黄金抵押贷款 ¦ Préstamo con oro ¦ Prêt sur or ¦ Goldkredit ¦ قرض بضمان الذهب
+Education loan ¦ 教育ローン ¦ 助学贷款 ¦ Préstamo de estudios ¦ Prêt étudiant ¦ Studienkredit ¦ قرض تعليمي
+App loan / pay later ¦ アプリローン・後払い ¦ App贷款 / 先买后付 ¦ Préstamo por app / paga después ¦ Prêt en appli / paiement différé ¦ App-Kredit / später zahlen ¦ قرض تطبيق / ادفع لاحقًا
+Business loan ¦ 事業ローン ¦ 经营贷款 ¦ Préstamo de negocio ¦ Prêt professionnel ¦ Geschäftskredit ¦ قرض تجاري
+Other / friends ¦ その他・友人から ¦ 其他 / 朋友借款 ¦ Otros / amigos ¦ Autre / amis ¦ Sonstiges / Freunde ¦ أخرى / أصدقاء
+Groceries & milk ¦ 食料品 ¦ 日用食品 ¦ Compra y leche ¦ Courses et lait ¦ Lebensmittel ¦ البقالة والحليب
+Fuel / transport ¦ ガソリン・交通費 ¦ 油费 / 交通 ¦ Gasolina / transporte ¦ Carburant / transport ¦ Sprit / Fahrtkosten ¦ الوقود / المواصلات
+Electricity, gas, water ¦ 電気・ガス・水道 ¦ 水电燃气 ¦ Luz, gas, agua ¦ Électricité, gaz, eau ¦ Strom, Gas, Wasser ¦ الكهرباء والغاز والماء
+Phone, internet, TV ¦ 電話・ネット・テレビ ¦ 电话、网络、电视 ¦ Teléfono, internet, TV ¦ Téléphone, internet, TV ¦ Handy, Internet, TV ¦ الهاتف والإنترنت والتلفاز
+School / college fees ¦ 学費 ¦ 学费 ¦ Colegio / universidad ¦ Frais de scolarité ¦ Schul-/Studiengebühren ¦ رسوم المدرسة / الجامعة
+Year fees ÷ 12 ¦ 年額 ÷ 12 ¦ 全年费用 ÷ 12 ¦ Cuota anual ÷ 12 ¦ Frais annuels ÷ 12 ¦ Jahresgebühr ÷ 12 ¦ الرسوم السنوية ÷ 12
+Medicines & insurance ¦ 薬・保険 ¦ 药品和保险 ¦ Medicinas y seguros ¦ Médicaments et assurances ¦ Medikamente & Versicherung ¦ الأدوية والتأمين
+Insurance year premium ÷ 12 ¦ 年間保険料 ÷ 12 ¦ 年保费 ÷ 12 ¦ Prima anual ÷ 12 ¦ Prime annuelle ÷ 12 ¦ Jahresbeitrag ÷ 12 ¦ قسط التأمين السنوي ÷ 12
+Parents / family support ¦ 親・家族への仕送り ¦ 赡养父母 / 家人 ¦ Ayuda a padres / familia ¦ Aide aux parents / à la famille ¦ Unterstützung Eltern / Familie ¦ دعم الوالدين / العائلة
+Help at home ¦ 家事代行 ¦ 家政帮工 ¦ Ayuda en casa ¦ Aide à domicile ¦ Haushaltshilfe ¦ مساعدة منزلية
+Savings schemes & policies ¦ 積立・保険契約 ¦ 储蓄计划和保单 ¦ Planes de ahorro y pólizas ¦ Épargne et contrats ¦ Sparpläne & Policen ¦ خطط الادخار والوثائق
+Other must-pay ¦ その他の必須支出 ¦ 其他必付开支 ¦ Otros pagos obligatorios ¦ Autres dépenses obligatoires ¦ Sonstige Pflichtausgaben ¦ مدفوعات ضرورية أخرى
+Cigarettes a day ¦ 1日の本数 ¦ 每天几支烟 ¦ Cigarrillos al día ¦ Cigarettes par jour ¦ Zigaretten pro Tag ¦ سجائر في اليوم
+Price each ¦ 1本の値段 ¦ 每支价格 ¦ Precio por unidad ¦ Prix unitaire ¦ Preis pro Stück ¦ سعر الواحدة
+Easier breathing ¦ 呼吸がラクに ¦ 呼吸更顺畅 ¦ Respiras mejor ¦ Respiration plus facile ¦ Leichter atmen ¦ تنفس أسهل
+Lungs start recovering within weeks of stopping ¦ やめて数週間で肺が回復し始めます ¦ 戒烟几周内肺部开始恢复 ¦ Los pulmones empiezan a recuperarse semanas después de dejarlo ¦ Les poumons commencent à récupérer quelques semaines après l’arrêt ¦ Die Lunge erholt sich schon Wochen nach dem Aufhören ¦ تبدأ الرئتان بالتعافي خلال أسابيع من التوقف
+Better stamina ¦ 体力アップ ¦ 体力更好 ¦ Más resistencia ¦ Plus d’endurance ¦ Mehr Ausdauer ¦ قدرة تحمّل أفضل
+Stairs, kids, long work days ¦ 階段も、子育ても、長い仕事の日も ¦ 爬楼梯、带孩子、长时间工作都更轻松 ¦ Escaleras, niños, jornadas largas ¦ Escaliers, enfants, longues journées ¦ Treppen, Kinder, lange Arbeitstage ¦ السلالم والأطفال وأيام العمل الطويلة
+Smoke-free home ¦ 煙のない家 ¦ 无烟家庭 ¦ Casa sin humo ¦ Maison sans fumée ¦ Rauchfreies Zuhause ¦ منزل خالٍ من الدخان
+Family breathes cleaner air ¦ 家族がきれいな空気を吸える ¦ 家人呼吸更清新的空气 ¦ Tu familia respira aire más limpio ¦ Votre famille respire un air plus sain ¦ Deine Familie atmet sauberere Luft ¦ عائلتك تتنفس هواءً أنقى
+Times a week ¦ 週の回数 ¦ 每周次数 ¦ Veces por semana ¦ Fois par semaine ¦ Mal pro Woche ¦ مرات في الأسبوع
+Spend each time ¦ 1回の出費 ¦ 每次花费 ¦ Gasto cada vez ¦ Dépense à chaque fois ¦ Ausgabe pro Mal ¦ الإنفاق كل مرة
+Deeper sleep ¦ ぐっすり眠れる ¦ 睡得更沉 ¦ Sueño más profundo ¦ Sommeil plus profond ¦ Tieferer Schlaf ¦ نوم أعمق
+Wake up actually rested ¦ 本当にすっきり目覚める ¦ 醒来真正神清气爽 ¦ Despiertas descansado de verdad ¦ Réveil vraiment reposé ¦ Wirklich erholt aufwachen ¦ تستيقظ مرتاحًا فعلًا
+Liver gets rest days ¦ 肝臓に休肝日 ¦ 肝脏得到休息 ¦ Tu hígado descansa ¦ Le foie se repose ¦ Die Leber bekommt Ruhetage ¦ الكبد يأخذ أيام راحة
+More recovery every week ¦ 毎週しっかり回復 ¦ 每周恢复更多 ¦ Más recuperación cada semana ¦ Plus de récupération chaque semaine ¦ Mehr Erholung jede Woche ¦ تعافٍ أكبر كل أسبوع
+Calmer home ¦ 穏やかな家庭 ¦ 家里更平和 ¦ Casa más tranquila ¦ Foyer plus calme ¦ Ruhigeres Zuhause ¦ منزل أهدأ
+Fewer late-night fights ¦ 夜のケンカが減る ¦ 深夜争吵更少 ¦ Menos peleas de noche ¦ Moins de disputes le soir ¦ Weniger Streit spät abends ¦ خلافات ليلية أقل
+Tea / coffee outside ¦ 外でのお茶・コーヒー ¦ 在外面喝茶 / 咖啡 ¦ Té / café fuera ¦ Thé / café dehors ¦ Tee / Kaffee unterwegs ¦ الشاي / القهوة في الخارج
+Cups a day ¦ 1日の杯数 ¦ 每天几杯 ¦ Tazas al día ¦ Tasses par jour ¦ Tassen pro Tag ¦ أكواب في اليوم
+Price a cup ¦ 1杯の値段 ¦ 每杯价格 ¦ Precio por taza ¦ Prix par tasse ¦ Preis pro Tasse ¦ سعر الكوب
+Less sugar every day ¦ 毎日の砂糖が減る ¦ 每天少摄入糖 ¦ Menos azúcar cada día ¦ Moins de sucre chaque jour ¦ Jeden Tag weniger Zucker ¦ سكر أقل كل يوم
+Fewer afternoon crashes ¦ 午後のだるさが減る ¦ 下午不再犯困 ¦ Menos bajones por la tarde ¦ Moins de coups de barre l’après-midi ¦ Weniger Nachmittagstiefs ¦ خمول أقل بعد الظهر
+Food delivery ¦ フードデリバリー ¦ 外卖 ¦ Comida a domicilio ¦ Livraison de repas ¦ Essenslieferung ¦ توصيل الطعام
+Orders a week ¦ 週の注文回数 ¦ 每周订单数 ¦ Pedidos por semana ¦ Commandes par semaine ¦ Bestellungen pro Woche ¦ طلبات في الأسبوع
+Average bill ¦ 平均金額 ¦ 平均金额 ¦ Gasto medio ¦ Montant moyen ¦ Durchschnittsbetrag ¦ متوسط الفاتورة
+Home-cooked food ¦ 手料理 ¦ 在家做饭 ¦ Comida casera ¦ Cuisine maison ¦ Selbst gekocht ¦ طعام منزلي
+Less oil, salt and sugar ¦ 油・塩・砂糖が控えめに ¦ 少油少盐少糖 ¦ Menos aceite, sal y azúcar ¦ Moins d’huile, de sel et de sucre ¦ Weniger Öl, Salz und Zucker ¦ زيت وملح وسكر أقل
+Easier weight control ¦ 体重管理がラクに ¦ 更容易控制体重 ¦ Más fácil controlar el peso ¦ Poids plus facile à gérer ¦ Leichter das Gewicht halten ¦ التحكم بالوزن أسهل
+Home food is lighter ¦ 家のごはんは軽め ¦ 家常菜更清淡 ¦ La comida casera es más ligera ¦ La cuisine maison est plus légère ¦ Hausmannskost ist leichter ¦ طعام المنزل أخف
+Quick-delivery orders ¦ 即配サービスの注文 ¦ 即时配送订单 ¦ Pedidos de entrega rápida ¦ Commandes en livraison express ¦ Schnelllieferungen ¦ طلبات التوصيل السريع
+Unplanned orders a week ¦ 週の衝動買い回数 ¦ 每周计划外订单 ¦ Pedidos no planeados por semana ¦ Commandes imprévues par semaine ¦ Ungeplante Bestellungen pro Woche ¦ طلبات غير مخططة في الأسبوع
+Average order ¦ 1回の平均額 ¦ 平均每单 ¦ Pedido medio ¦ Commande moyenne ¦ Durchschnittliche Bestellung ¦ متوسط الطلب
+Fewer impulse snacks ¦ 衝動的なお菓子が減る ¦ 冲动买零食更少 ¦ Menos picoteo por impulso ¦ Moins de grignotage impulsif ¦ Weniger Spontan-Snacks ¦ وجبات خفيفة اندفاعية أقل
+Less junk at home ¦ 家のジャンクフードが減る ¦ 家里垃圾食品更少 ¦ Menos comida basura en casa ¦ Moins de malbouffe à la maison ¦ Weniger Junkfood zu Hause ¦ أطعمة غير صحية أقل في المنزل
+Streaming subscriptions ¦ 動画配信サブスク ¦ 流媒体订阅 ¦ Suscripciones de streaming ¦ Abonnements de streaming ¦ Streaming-Abos ¦ اشتراكات البث
+Apps you pay for ¦ 有料アプリの数 ¦ 付费App数量 ¦ Apps que pagas ¦ Applis payantes ¦ Bezahlte Apps ¦ تطبيقات تدفع لها
+Average price a month ¦ 月の平均料金 ¦ 每月平均价格 ¦ Precio medio al mes ¦ Prix moyen par mois ¦ Durchschnittspreis pro Monat ¦ متوسط السعر شهريًا
+Earlier sleep ¦ 早く眠れる ¦ 早点睡觉 ¦ Dormir antes ¦ Coucher plus tôt ¦ Früher schlafen ¦ نوم أبكر
+Fewer late-night binges ¦ 夜ふかしの一気見が減る ¦ 熬夜追剧更少 ¦ Menos maratones nocturnos ¦ Moins de séries tard le soir ¦ Weniger nächtliches Binge-Watching ¦ سهر أقل على المشاهدة
+Sharper mornings ¦ 朝がシャキッと ¦ 早上更清醒 ¦ Mañanas más despejadas ¦ Matins plus vifs ¦ Klarere Morgen ¦ صباح أكثر نشاطًا
+Less screen at night ¦ 夜の画面時間が減る ¦ 晚上少看屏幕 ¦ Menos pantalla de noche ¦ Moins d’écran le soir ¦ Weniger Bildschirm am Abend ¦ شاشة أقل ليلًا
+Times a month ¦ 月の回数 ¦ 每月次数 ¦ Veces al mes ¦ Fois par mois ¦ Mal pro Monat ¦ مرات في الشهر
+Tickets + snacks ¦ チケット＋軽食 ¦ 票价 + 零食 ¦ Entradas + snacks ¦ Billets + snacks ¦ Tickets + Snacks ¦ التذاكر + الوجبات الخفيفة
+Family time at home ¦ 家族と家で過ごす時間 ¦ 在家陪伴家人 ¦ Tiempo en familia en casa ¦ Moments en famille à la maison ¦ Familienzeit zu Hause ¦ وقت عائلي في المنزل
+Cheaper weekend plans together ¦ 安く楽しめる週末の過ごし方 ¦ 更省钱的周末家庭活动 ¦ Planes de fin de semana más baratos juntos ¦ Des week-ends ensemble moins chers ¦ Günstigere Wochenendpläne zusammen ¦ خطط أرخص لعطلة نهاية الأسبوع معًا
+Emotional shopping ¦ ストレス買い ¦ 情绪化购物 ¦ Compras emocionales ¦ Achats émotionnels ¦ Frustkäufe ¦ التسوق العاطفي
+Unplanned buys a month ¦ 月の衝動買い回数 ¦ 每月计划外购物 ¦ Compras no planeadas al mes ¦ Achats imprévus par mois ¦ Ungeplante Käufe pro Monat ¦ مشتريات غير مخططة في الشهر
+Average cost ¦ 平均金額 ¦ 平均花费 ¦ Coste medio ¦ Coût moyen ¦ Durchschnittskosten ¦ متوسط التكلفة
+Less clutter ¦ モノが減ってスッキリ ¦ 杂物更少 ¦ Menos trastos ¦ Moins de désordre ¦ Weniger Kram ¦ فوضى أقل
+A calmer home ¦ 落ち着いた家 ¦ 家里更安宁 ¦ Una casa más tranquila ¦ Un foyer plus calme ¦ Ein ruhigeres Zuhause ¦ منزل أهدأ
+No buyer\'s regret ¦ 買って後悔しない ¦ 不再买后后悔 ¦ Sin arrepentirte de compras ¦ Plus de regrets d’achat ¦ Keine Fehlkäufe ¦ لا ندم على الشراء
+Money goes where you planned ¦ お金が計画どおりに使われる ¦ 钱花在计划内 ¦ El dinero va donde planeaste ¦ L’argent va là où vous l’avez prévu ¦ Geld fließt dahin, wo du es geplant hast ¦ المال يذهب حيث خططت
+One more thing ¦ もうひとつ ¦ 另一项 ¦ Otra cosa ¦ Autre chose ¦ Noch etwas ¦ شيء آخر
+₹ a month ¦ ₹（月額） ¦ ₹ / 月 ¦ ₹ al mes ¦ ₹ par mois ¦ ₹ pro Monat ¦ ₹ شهريًا
+One less worry ¦ 心配がひとつ減る ¦ 少一份担心 ¦ Una preocupación menos ¦ Un souci de moins ¦ Eine Sorge weniger ¦ هم أقل
+Money you can finally account for ¦ やっとお金の行き先がわかる ¦ 终于知道钱去哪了 ¦ Por fin sabes adónde va tu dinero ¦ Enfin savoir où va votre argent ¦ Endlich weißt du, wohin dein Geld geht ¦ أخيرًا تعرف أين يذهب مالك
+Better sleep ¦ よく眠れる ¦ 睡得更好 ¦ Duermes mejor ¦ Meilleur sommeil ¦ Besserer Schlaf ¦ نوم أفضل
+A clear plan and a date reduce money worry at night ¦ 明確な計画と完済日があれば、夜のお金の不安が減ります ¦ 清晰的计划和日期，让你夜里少为钱发愁 ¦ Un plan claro y una fecha reducen la preocupación por el dinero de noche ¦ Un plan clair et une date réduisent l’angoisse d’argent le soir ¦ Ein klarer Plan und ein Datum nehmen nachts die Geldsorgen ¦ خطة واضحة وموعد محدد يقللان القلق المالي ليلًا
+Calmer mind ¦ 心が落ち着く ¦ 内心更平静 ¦ Mente más tranquila ¦ Esprit plus serein ¦ Ruhigerer Kopf ¦ عقل أهدأ
+You know what to do each month: less panic, more control ¦ 毎月やることがわかる。焦りが減り、主導権が持てます ¦ 每月知道该做什么：少慌张，多掌控 ¦ Sabes qué hacer cada mes: menos pánico, más control ¦ Vous savez quoi faire chaque mois : moins de panique, plus de contrôle ¦ Du weißt jeden Monat, was zu tun ist: weniger Panik, mehr Kontrolle ¦ تعرف ما تفعله كل شهر: ذعر أقل وتحكم أكثر
+Peace at home ¦ 家庭の平和 ¦ 家庭和睦 ¦ Paz en casa ¦ La paix à la maison ¦ Frieden zu Hause ¦ سلام في المنزل
+Fewer money arguments when everyone sees the same plan ¦ 家族全員が同じ計画を見れば、お金のケンカが減ります ¦ 全家看同一份计划，为钱争吵更少 ¦ Menos discusiones por dinero cuando todos ven el mismo plan ¦ Moins de disputes d’argent quand tout le monde voit le même plan ¦ Weniger Streit ums Geld, wenn alle denselben Plan sehen ¦ خلافات مالية أقل عندما يرى الجميع الخطة نفسها
+OK, show me ¦ OK、見せて ¦ 好，给我看看 ¦ Vale, enséñame ¦ D’accord, montrez-moi ¦ OK, zeig es mir ¦ حسنًا، أرني
+Show my savings ¦ 節約額を見る ¦ 查看我能省多少 ¦ Ver mi ahorro ¦ Voir mes économies ¦ Meine Ersparnis zeigen ¦ أرني مدخراتي
+See my EMI-free date ¦ 完済日を見る ¦ 查看我的还清日期 ¦ Ver mi fecha sin cuotas ¦ Voir ma date sans mensualités ¦ Mein ratenfreies Datum sehen ¦ أرني موعد التحرر من الأقساط
+Create my tracker ¦ 記録帳を作る ¦ 创建我的记账本 ¦ Crear mi registro ¦ Créer mon suivi ¦ Meinen Tracker anlegen ¦ أنشئ متابعتي
+My plan PDF ¦ プランPDF ¦ 我的计划PDF ¦ Mi plan en PDF ¦ Mon plan PDF ¦ Mein Plan als PDF ¦ خطتي PDF
+Still to pay (balance) ¦ 残高（残りの返済額） ¦ 剩余本金 ¦ Pendiente (saldo) ¦ Restant dû (solde) ¦ Noch offen (Restschuld) ¦ المتبقي (الرصيد)
+EMI every month ¦ 毎月の返済額 ¦ 每月月供 ¦ Cuota mensual ¦ Mensualité ¦ Monatliche Rate ¦ القسط الشهري
+Interest a year (not sure? leave it) ¦ 年利（不明なら空欄でOK） ¦ 年利率（不确定可留空） ¦ Interés anual (¿no lo sabes? déjalo) ¦ Taux annuel (pas sûr ? laissez vide) ¦ Zins pro Jahr (unsicher? leer lassen) ¦ الفائدة السنوية (غير متأكد؟ اتركها)
+Take-home a month ¦ 月の手取り ¦ 每月到手收入 ¦ Sueldo neto al mes ¦ Revenu net par mois ¦ Netto pro Monat ¦ صافي الدخل الشهري
+Left in hand ¦ 手元に残る額 ¦ 手头剩余 ¦ Te queda ¦ Reste en poche ¦ Bleibt übrig ¦ المتبقي في يدك
+No EMIs. Great. Now your expenses. ¦ ローン返済なし。すばらしい。次は支出です。 ¦ 没有月供，很好。接下来是开支。 ¦ Sin cuotas. Genial. Ahora tus gastos. ¦ Aucune mensualité. Parfait. Passons à vos dépenses. ¦ Keine Raten. Super. Jetzt deine Ausgaben. ¦ لا أقساط. رائع. الآن مصاريفك.
+More than half your salary goes to EMIs. That is the pressure. We can fix it. ¦ 給料の半分以上が返済に消えています。それが重圧の正体です。一緒に解決しましょう。 ¦ 一半以上的工资用来还月供，这就是压力所在。我们可以解决。 ¦ Más de la mitad de tu sueldo se va en cuotas. Esa es la presión. Podemos arreglarlo. ¦ Plus de la moitié de votre salaire part en mensualités. C’est ça, la pression. On peut y remédier. ¦ Mehr als die Hälfte deines Gehalts geht für Raten drauf. Das ist der Druck. Das können wir ändern. ¦ أكثر من نصف راتبك يذهب للأقساط. هذا هو الضغط. يمكننا إصلاحه.
+EMIs are a bit heavy. There is a way, let’s see. ¦ 返済が少し重めです。方法はあります。見てみましょう。 ¦ 月供有点重。有办法的，我们来看看。 ¦ Las cuotas pesan un poco. Hay una salida, veamos. ¦ Les mensualités pèsent un peu. Il y a une solution, voyons. ¦ Die Raten sind etwas schwer. Es gibt einen Weg, schauen wir. ¦ الأقساط ثقيلة قليلًا. هناك طريقة، لنرَ.
+EMIs are under control. Now your expenses. ¦ 返済は管理できています。次は支出です。 ¦ 月供在可控范围。接下来是开支。 ¦ Las cuotas están bajo control. Ahora tus gastos. ¦ Les mensualités sont maîtrisées. Passons à vos dépenses. ¦ Die Raten sind im Griff. Jetzt deine Ausgaben. ¦ الأقساط تحت السيطرة. الآن مصاريفك.
+Please enter your name. ¦ お名前を入力してください。 ¦ 请输入你的名字。 ¦ Escribe tu nombre. ¦ Veuillez saisir votre nom. ¦ Bitte gib deinen Namen ein. ¦ يرجى إدخال اسمك.
+Enter a 10-digit WhatsApp number (starts with 6, 7, 8 or 9). ¦ 国番号を含めたWhatsApp番号を入力してください。 ¦ 请输入带国家代码的WhatsApp号码。 ¦ Escribe tu número de WhatsApp con el prefijo del país. ¦ Saisissez votre numéro WhatsApp avec l’indicatif du pays. ¦ Gib deine WhatsApp-Nummer mit Ländervorwahl ein. ¦ أدخل رقم واتساب مع رمز الدولة.
+Every month, you are short by ¦ 毎月の不足額 ¦ 每月缺口 ¦ Cada mes te faltan ¦ Chaque mois, il vous manque ¦ Jeden Monat fehlen dir ¦ كل شهر ينقصك
+Every month, after EMI and expenses, left ¦ 返済と支出のあと毎月残る額 ¦ 每月扣除月供和开支后剩余 ¦ Cada mes, tras cuotas y gastos, te quedan ¦ Chaque mois, après mensualités et dépenses, il reste ¦ Jeden Monat bleiben nach Raten und Ausgaben ¦ كل شهر بعد الأقساط والمصاريف يتبقى
+Every month the money runs out. That is the stress. The next step shows a way out. ¦ 毎月お金が足りなくなる。それがストレスの正体です。次のステップで抜け道をお見せします。 ¦ 每月钱都不够用，这就是压力来源。下一步给你出路。 ¦ Cada mes se acaba el dinero. Ese es el estrés. El siguiente paso muestra una salida. ¦ Chaque mois, l’argent manque. C’est ça, le stress. L’étape suivante montre une issue. ¦ Jeden Monat ist das Geld weg. Das ist der Stress. Der nächste Schritt zeigt einen Ausweg. ¦ كل شهر ينفد المال. هذا هو التوتر. الخطوة التالية تريك المخرج.
+Month-end is tight. We can create some room. ¦ 月末はギリギリ。少し余裕を作れます。 ¦ 月底很紧。我们可以腾出一些空间。 ¦ El final de mes va justo. Podemos crear margen. ¦ La fin de mois est serrée. On peut dégager de la marge. ¦ Das Monatsende ist knapp. Wir schaffen etwas Luft. ¦ نهاية الشهر ضيقة. يمكننا خلق بعض المساحة.
+There is room. Used well, your EMIs end sooner. ¦ 余裕があります。うまく使えば返済が早く終わります。 ¦ 有余地。用得好，月供能更早还完。 ¦ Hay margen. Bien usado, tus cuotas terminan antes. ¦ Il y a de la marge. Bien utilisée, vos mensualités finissent plus tôt. ¦ Es gibt Luft. Gut genutzt enden deine Raten früher. ¦ هناك مساحة. إن أحسنت استخدامها تنتهي أقساطك أسرع.
+Even if you are short, there is a way. We will show you in 2 minutes. ¦ 足りなくても方法はあります。2分でお見せします。 ¦ 即使入不敷出，也有办法。2分钟告诉你。 ¦ Aunque te falte dinero, hay una salida. Te la mostramos en 2 minutos. ¦ Même s’il vous manque de l’argent, il y a une solution. On vous la montre en 2 minutes. ¦ Auch wenn es nicht reicht, gibt es einen Weg. Wir zeigen ihn dir in 2 Minuten. ¦ حتى لو كان لديك عجز، هناك طريقة. سنريك خلال دقيقتين.
+Your saving plan ¦ あなたの節約プラン ¦ 你的省钱计划 ¦ Tu plan de ahorro ¦ Votre plan d’économies ¦ Dein Sparplan ¦ خطة ادخارك
+We show exactly how much you can save every month. ¦ 毎月いくら節約できるか、正確にお見せします。 ¦ 我们会准确告诉你每月能省多少。 ¦ Te mostramos exactamente cuánto puedes ahorrar cada mes. ¦ Nous montrons exactement combien vous pouvez économiser chaque mois. ¦ Wir zeigen dir genau, wie viel du jeden Monat sparen kannst. ¦ نريك بالضبط كم يمكنك أن توفر كل شهر.
+Short, every month ¦ 毎月の不足 ¦ 每月缺口 ¦ Falta cada mes ¦ Manque chaque mois ¦ Fehlt jeden Monat ¦ العجز الشهري
+At month-end now ¦ 現在の月末残高 ¦ 目前月底剩余 ¦ A fin de mes ahora ¦ En fin de mois actuellement ¦ Am Monatsende jetzt ¦ في نهاية الشهر الآن
+Exact amount ¦ 正確な金額 ¦ 准确金额 ¦ Importe exacto ¦ Montant exact ¦ Genauer Betrag ¦ المبلغ الدقيق
+On the next screens ¦ 次の画面で ¦ 在接下来的页面 ¦ En las siguientes pantallas ¦ Aux écrans suivants ¦ Auf den nächsten Seiten ¦ في الشاشات التالية
+Your plan is ready. Tracker until ¦ プランの準備ができました。記録帳の期限： ¦ 你的计划已就绪。记账本有效期至 ¦ Tu plan está listo. Registro hasta el ¦ Votre plan est prêt. Suivi jusqu’au ¦ Dein Plan ist fertig. Tracker bis ¦ خطتك جاهزة. المتابعة حتى
+people got their plan this week. ¦ 人が今週プランを手にしました。 ¦ 人本周获得了计划。 ¦ personas obtuvieron su plan esta semana. ¦ personnes ont obtenu leur plan cette semaine. ¦ Menschen haben diese Woche ihren Plan bekommen. ¦ شخصًا حصلوا على خطتهم هذا الأسبوع.
+Enter a 10-digit WhatsApp number. ¦ WhatsApp番号を入力してください。 ¦ 请输入WhatsApp号码。 ¦ Escribe tu número de WhatsApp. ¦ Saisissez votre numéro WhatsApp. ¦ Gib deine WhatsApp-Nummer ein. ¦ أدخل رقم واتساب.
+Please try again in a little while. ¦ しばらくしてからもう一度お試しください。 ¦ 请稍后再试。 ¦ Inténtalo de nuevo en un rato. ¦ Veuillez réessayer dans un moment. ¦ Bitte versuch es gleich noch einmal. ¦ يرجى المحاولة بعد قليل.
+That WhatsApp number doesn’t look right. ¦ そのWhatsApp番号は正しくないようです。 ¦ 这个WhatsApp号码似乎不正确。 ¦ Ese número de WhatsApp no parece correcto. ¦ Ce numéro WhatsApp ne semble pas correct. ¦ Diese WhatsApp-Nummer sieht nicht richtig aus. ¦ يبدو أن رقم واتساب غير صحيح.
+Network problem. Please try again. ¦ 通信エラーです。もう一度お試しください。 ¦ 网络问题，请重试。 ¦ Problema de red. Inténtalo de nuevo. ¦ Problème de réseau. Veuillez réessayer. ¦ Netzwerkproblem. Bitte versuch es erneut. ¦ مشكلة في الشبكة. يرجى المحاولة مجددًا.
+Payment not confirmed yet. If money was taken, your plan opens within 10 minutes (refresh the page), or the money returns in 5–7 days. ¦ 支払いはまだ確認されていません。引き落とし済みの場合は10分以内にプランが開きます（ページを再読み込みしてください）。開かない場合は5〜7日で返金されます。 ¦ 付款尚未确认。如已扣款，计划会在10分钟内开通（请刷新页面），否则款项将在5–7天内退回。 ¦ Pago aún no confirmado. Si se te cobró, tu plan se abre en 10 minutos (recarga la página), o el dinero vuelve en 5–7 días. ¦ Paiement pas encore confirmé. Si vous avez été débité, votre plan s’ouvre sous 10 minutes (actualisez la page), sinon l’argent revient sous 5 à 7 jours. ¦ Zahlung noch nicht bestätigt. Wurde Geld abgebucht, öffnet sich dein Plan innerhalb von 10 Minuten (Seite neu laden), sonst kommt das Geld in 5–7 Tagen zurück. ¦ لم يتم تأكيد الدفع بعد. إذا خُصم المبلغ، تُفتح خطتك خلال 10 دقائق (حدّث الصفحة)، وإلا يُعاد المال خلال 5–7 أيام.
+International payment ( ¦ 海外からのお支払い（ ¦ 境外付款（ ¦ El pago internacional ( ¦ Le paiement international ( ¦ Die internationale Zahlung ( ¦ الدفع الدولي (
+) is coming very soon. For now, ¦ ）はまもなく開始します。今は ¦ ）即将开通。目前请 ¦ ) llega muy pronto. Por ahora, ¦ ) arrive très bientôt. Pour l’instant, ¦ ) kommt sehr bald. Fürs Erste ¦ ) قريب جدًا. حاليًا،
+Paid but not open after 2 minutes? With a payment screenshot, ¦ 支払ったのに2分たっても開かない場合は、支払い画面のスクリーンショットを添えて ¦ 已付款但2分钟后仍未开通？请带上付款截图， ¦ ¿Pagaste y no se abre tras 2 minutos? Con una captura del pago, ¦ Payé mais rien après 2 minutes ? Avec une capture du paiement, ¦ Bezahlt, aber nach 2 Minuten nicht offen? Mit einem Zahlungs-Screenshot ¦ دفعت ولم تُفتح بعد دقيقتين؟ مع لقطة شاشة للدفع،
+paid, my plan did not open. ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+Order: ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+Please enter a valid email. ¦ 正しいメールアドレスを入力してください。 ¦ 请输入有效的邮箱。 ¦ Escribe un correo válido. ¦ Veuillez saisir un e-mail valide. ¦ Bitte gib eine gültige E-Mail ein. ¦ يرجى إدخال بريد إلكتروني صحيح.
+No payment of ¦ 支払い ¦ 未找到 ¦ No encontramos un pago de ¦ Aucun paiement de ¦ Keine Zahlung über ¦ لم نجد دفعة بقيمة
+found with this number + email. If you just paid, try again in a minute. Or, with a payment screenshot, ¦ はこの番号とメールでは見つかりませんでした。支払った直後なら1分後にもう一度お試しください。または支払い画面のスクリーンショットを添えて ¦ 的付款（此号码+邮箱）。如果刚付款，请1分钟后再试。或带上付款截图， ¦ con este número y correo. Si acabas de pagar, inténtalo en un minuto. O, con una captura del pago, ¦ trouvé avec ce numéro et cet e-mail. Si vous venez de payer, réessayez dans une minute. Ou, avec une capture du paiement, ¦ mit dieser Nummer und E-Mail gefunden. Wenn du gerade bezahlt hast, versuch es in einer Minute erneut. Oder mit einem Zahlungs-Screenshot ¦ بهذا الرقم والبريد. إذا دفعت للتو، حاول بعد دقيقة. أو مع لقطة شاشة للدفع،
+Your plan ( ¦ プラン（ ¦ 你的计划（ ¦ Tu plan ( ¦ Votre plan ( ¦ Dein Plan ( ¦ خطتك (
+) is active until ¦ ）の有効期限： ¦ ）有效期至 ¦ ) está activo hasta el ¦ ) est actif jusqu’au ¦ ) ist aktiv bis ¦ ) فعّالة حتى
+) is ready. ¦ ）の準備ができました。 ¦ ）已就绪。 ¦ ) está listo. ¦ ) est prêt. ¦ ) ist fertig. ¦ ) جاهزة.
+This browser does not have your numbers: tap Start and enter them (3 minutes), and the full plan opens. ¦ このブラウザにはあなたの数字がありません。「スタート」をタップして入力すると（3分）、プラン全体が開きます。 ¦ 此浏览器没有你的数据：点“开始”输入（3分钟），完整计划就会打开。 ¦ Este navegador no tiene tus números: toca Empezar e introdúcelos (3 minutos) y se abrirá el plan completo. ¦ Ce navigateur n’a pas vos chiffres : touchez Commencer et saisissez-les (3 minutes), le plan complet s’ouvrira. ¦ Dieser Browser hat deine Zahlen nicht: Tippe auf Start und gib sie ein (3 Minuten), dann öffnet sich der ganze Plan. ¦ هذا المتصفح لا يحوي أرقامك: اضغط ابدأ وأدخلها (3 دقائق) وستُفتح الخطة كاملة.
+Too many tries. Try again in an hour, or ¦ 試行回数が多すぎます。1時間後にもう一度お試しいただくか、 ¦ 尝试次数过多。请1小时后再试，或 ¦ Demasiados intentos. Prueba en una hora, o ¦ Trop de tentatives. Réessayez dans une heure, ou ¦ Zu viele Versuche. Versuch es in einer Stunde erneut oder ¦ محاولات كثيرة. حاول بعد ساعة، أو
+Type your own ¦ 自分で入力 ¦ 自己填写 ¦ Escribe el tuyo ¦ Saisir le vôtre ¦ Selbst eingeben ¦ اكتب بنفسك
+None of these ¦ どれも当てはまらない ¦ 都不是 ¦ Ninguno de estos ¦ Aucun de ceux-ci ¦ Nichts davon ¦ لا شيء مما سبق
+What is it? ¦ それは何ですか？ ¦ 是什么？ ¦ ¿Qué es? ¦ De quoi s’agit-il ? ¦ Was ist es? ¦ ما هو؟
+eg. lottery, gaming, betting app ¦ 例：宝くじ、ゲーム課金、ギャンブルアプリ ¦ 例如：彩票、游戏充值、博彩App ¦ p. ej. lotería, juegos, apuestas ¦ ex. loterie, jeux, paris en ligne ¦ z. B. Lotto, Gaming, Wett-App ¦ مثل: اليانصيب، الألعاب، تطبيقات المراهنة
+then your ¦ その後、毎月の節約 ¦ 然后你每月 ¦ luego tus ¦ puis vos ¦ dann bauen deine ¦ ثم تبدأ تخفيضاتك البالغة
+/month of cuts starts reducing the EMI balance. ¦ がローン残高を減らし始めます。 ¦ 的节省开始减少贷款余额。 ¦ /mes de recortes empiezan a reducir el saldo. ¦ /mois d’économies commencent à réduire le solde du crédit. ¦ /Monat an Einsparungen die Restschuld ab. ¦ شهريًا بتقليل رصيد القرض.
+your cuts help with that. ¦ 節約分がそれを助けます。 ¦ 你的节省会帮上忙。 ¦ tus recortes ayudan con eso. ¦ vos économies y contribuent. ¦ deine Einsparungen helfen dabei. ¦ تخفيضاتك تساعد في ذلك.
+First, the ¦ まず不足分の ¦ 首先，补上缺口 ¦ Primero se cubren los ¦ D’abord, les ¦ Zuerst werden die ¦ أولًا، يُغطّى العجز البالغ
+you are short gets covered. ¦ を埋めます。 ¦ 。 ¦ que te faltan. ¦ qui vous manquent sont couverts. ¦ gedeckt, die dir fehlen. ¦ .
+The remaining ¦ 残りの ¦ 剩下的 ¦ Los restantes ¦ Les ¦ Die restlichen ¦ والمتبقي
+goes to the EMI balance. ¦ はローン残高へ。 ¦ 用于偿还贷款余额。 ¦ van al saldo del préstamo. ¦ restants vont au solde du crédit. ¦ gehen auf die Restschuld. ¦ يذهب إلى رصيد القرض.
+, short ¦ 、不足 ¦ ，缺口 ¦ , faltan ¦ , manque ¦ , es fehlen ¦ ، العجز
+You need ¦ あと ¦ 你还需要 ¦ Necesitas ¦ Il vous faut ¦ Du brauchst ¦ تحتاج
+more: a longer tenure from your lender, or an income idea. Talk to Noor, free. ¦ 必要です。返済期間の延長を借入先に相談するか、収入を増やす方法を。Noorに無料で相談できます。 ¦ ：向贷款机构申请延长期限，或想办法增加收入。可免费找Noor聊聊。 ¦ más: un plazo más largo con tu prestamista o una idea de ingresos. Habla con Noor, gratis. ¦ de plus : un allongement de la durée par votre prêteur, ou une source de revenus. Parlez à Noor, gratuitement. ¦ mehr: eine längere Laufzeit beim Kreditgeber oder eine Einkommensidee. Sprich kostenlos mit Noor. ¦ إضافية: مدة أطول من جهة الإقراض أو فكرة لدخل إضافي. تحدّث إلى نور مجانًا.
+Your EMI only covers the interest. ¦ 返済額が利息分にしかなっていません。 ¦ 你的月供只够付利息。 ¦ Tu cuota solo cubre los intereses. ¦ Votre mensualité ne couvre que les intérêts. ¦ Deine Rate deckt nur die Zinsen. ¦ قسطك يغطي الفائدة فقط.
+The balance never falls. Ask your lender to change the EMI or tenure. Talk to Noor for free, ¦ これでは残高が減りません。返済額か期間の変更を借入先に相談してください。Noorに無料で相談： ¦ 余额永远不会减少。请向贷款机构申请调整月供或期限。免费找Noor聊聊： ¦ El saldo nunca baja. Pide a tu prestamista cambiar la cuota o el plazo. Habla con Noor gratis, ¦ Le solde ne baisse jamais. Demandez à votre prêteur de modifier la mensualité ou la durée. Parlez à Noor gratuitement, ¦ Die Restschuld sinkt nie. Bitte deinen Kreditgeber, Rate oder Laufzeit zu ändern. Sprich kostenlos mit Noor, ¦ الرصيد لا ينخفض أبدًا. اطلب من جهة الإقراض تغيير القسط أو المدة. تحدّث إلى نور مجانًا،
+No EMIs? An emergency-fund jar. ¦ ローンなし？では緊急資金の貯金箱を。 ¦ 没有月供？那就存应急金。 ¦ ¿Sin cuotas? Un bote para emergencias. ¦ Pas de mensualités ? Une cagnotte de secours. ¦ Keine Raten? Ein Notgroschen-Glas. ¦ لا أقساط؟ حصّالة لصندوق الطوارئ.
+Choose your cuts and we will show it. ¦ 節約する項目を選ぶと表示されます。 ¦ 选好要节省的项目，我们就会显示。 ¦ Elige tus recortes y te lo mostramos. ¦ Choisissez vos économies et nous vous le montrons. ¦ Wähle deine Einsparungen, dann zeigen wir es. ¦ اختر تخفيضاتك وسنريك.
+Choose some cuts and the jar fills up. Go back and pick "Half" or "Stop". ¦ 節約項目を選ぶと貯金箱がたまります。戻って「半分」か「やめる」を選んでください。 ¦ 选一些节省项目，罐子就会装满。返回选择“减半”或“戒掉”。 ¦ Elige algunos recortes y el bote se llena. Vuelve y elige «Mitad» o «Dejar». ¦ Choisissez des économies et la cagnotte se remplit. Revenez et choisissez « Moitié » ou « Arrêter ». ¦ Wähle Einsparungen, dann füllt sich das Glas. Geh zurück und wähle „Halb“ oder „Stopp“. ¦ اختر بعض التخفيضات لتمتلئ الحصّالة. ارجع واختر «النصف» أو «توقف».
+Your EMI is only enough for the interest. Fix that first. ¦ 返済額が利息分にしかなりません。まずそこを直しましょう。 ¦ 你的月供只够付利息。先解决这个问题。 ¦ Tu cuota solo alcanza para los intereses. Arregla eso primero. ¦ Votre mensualité ne couvre que les intérêts. Réglez cela d’abord. ¦ Deine Rate reicht nur für die Zinsen. Kläre das zuerst. ¦ قسطك يكفي للفائدة فقط. أصلح ذلك أولًا.
+Get an outstanding statement from your lender. ¦ 借入先から残高証明書をもらう。 ¦ 向贷款机构索取欠款明细。 ¦ Pide a tu prestamista un extracto del saldo pendiente. ¦ Demandez à votre prêteur un relevé du capital restant dû. ¦ Hol dir bei deinem Kreditgeber eine Restschuldaufstellung. ¦ اطلب كشف رصيد متبقٍ من جهة الإقراض.
+Ask whether you can raise the EMI or restructure. ¦ 返済額の増額や条件変更ができるか聞く。 ¦ 询问能否提高月供或重组贷款。 ¦ Pregunta si puedes subir la cuota o reestructurar. ¦ Demandez si vous pouvez augmenter la mensualité ou restructurer. ¦ Frag, ob du die Rate erhöhen oder umschulden kannst. ¦ اسأل إن كان بإمكانك رفع القسط أو إعادة الجدولة.
+Use your cuts, ¦ 節約分（ ¦ 把你的节省（ ¦ Usa tus recortes, ¦ Utilisez vos économies, ¦ Nutze deine Einsparungen, ¦ استخدم تخفيضاتك،
+/month, for this. ¦ /月）をここに充てる。 ¦ /月）用在这上面。 ¦ /mes, para esto. ¦ /mois, pour cela. ¦ /Monat, dafür. ¦ شهريًا، لهذا الغرض.
+WhatsApp Noor, free. ¦ NoorにWhatsAppで無料相談。 ¦ 免费WhatsApp联系Noor。 ¦ Escribe a Noor por WhatsApp, gratis. ¦ Écrivez à Noor sur WhatsApp, gratuitement. ¦ Schreib Noor kostenlos auf WhatsApp. ¦ راسل نور على واتساب مجانًا.
+You have no EMIs. Put this saving into an emergency fund first, then invest. ¦ ローンはありません。この節約分をまず緊急資金に、その後投資へ。 ¦ 你没有月供。先把这笔节省存为应急金，再去投资。 ¦ No tienes cuotas. Pon este ahorro primero en un fondo de emergencia y luego invierte. ¦ Vous n’avez pas de mensualités. Placez d’abord cette épargne dans un fonds de secours, puis investissez. ¦ Du hast keine Raten. Leg diese Ersparnis zuerst als Notgroschen an, dann investiere. ¦ ليس لديك أقساط. ضع هذا الادخار أولًا في صندوق طوارئ، ثم استثمر.
+Set up an automatic ¦ 毎月 ¦ 每月设置自动转账 ¦ Programa una transferencia automática de ¦ Mettez en place un virement automatique de ¦ Richte jeden Monat eine automatische Überweisung von ¦ أعدّ تحويلًا تلقائيًا بقيمة
+transfer to a separate account every month. ¦ を別口座へ自動で振り替える設定をする。 ¦ 到一个单独的账户。 ¦ a una cuenta aparte cada mes. ¦ vers un compte séparé chaque mois. ¦ auf ein separates Konto ein. ¦ إلى حساب منفصل كل شهر.
+Once 6 months of expenses are saved, invest the same amount monthly. ¦ 生活費6か月分がたまったら、同じ額を毎月投資する。 ¦ 存够6个月开支后，每月投资同样金额。 ¦ Cuando tengas 6 meses de gastos ahorrados, invierte la misma cantidad cada mes. ¦ Une fois 6 mois de dépenses épargnés, investissez le même montant chaque mois. ¦ Sobald 6 Monatsausgaben gespart sind, investiere monatlich denselben Betrag. ¦ بعد ادخار مصاريف 6 أشهر، استثمر المبلغ نفسه شهريًا.
+Before buying anything new on EMI, check with Noor. ¦ 新たにローンで何か買う前に、Noorに相談する。 ¦ 分期买新东西之前，先问问Noor。 ¦ Antes de comprar algo nuevo a plazos, consúltalo con Noor. ¦ Avant tout nouvel achat à crédit, parlez-en à Noor. ¦ Bevor du etwas Neues auf Raten kaufst, frag Noor. ¦ قبل شراء أي شيء جديد بالتقسيط، استشر نور.
+13 EMIs instead of 12. Once a year, ¦ 年12回ではなく13回返済。年に1回、 ¦ 一年还13期而不是12期。每年一次， ¦ 13 cuotas en vez de 12. Una vez al año, ¦ 13 mensualités au lieu de 12. Une fois par an, ¦ 13 Raten statt 12. Einmal im Jahr ¦ 13 قسطًا بدل 12. مرة في السنة،
+. Your cuts already go to the EMI balance, so this comes from a ¦ 。節約分はすでに残高に回っているので、これは ¦ 。你的节省已用于偿还余额，所以这笔来自 ¦ . Tus recortes ya van al saldo, así que esto sale de ¦ . Vos économies vont déjà au solde, donc cela vient d’une ¦ . Deine Einsparungen gehen schon auf die Restschuld, also kommt das aus ¦ . تخفيضاتك تذهب أصلًا إلى رصيد القرض، لذا يأتي هذا من
+bonus, raise or festival money ¦ ボーナスや昇給分から ¦ 奖金、加薪或节日红包 ¦ un bono, una subida o una paga extra ¦ prime, augmentation ou d’un treizième mois ¦ Bonus, Gehaltserhöhung oder Weihnachtsgeld ¦ مكافأة أو زيادة أو عيدية
+Cuts only ¦ 節約のみ ¦ 仅节省 ¦ Solo recortes ¦ Économies seules ¦ Nur Einsparungen ¦ التخفيضات فقط
+1 extra EMI a year only ¦ 年1回の追加返済のみ ¦ 仅每年多还一期 ¦ Solo 1 cuota extra al año ¦ Seulement 1 mensualité en plus par an ¦ Nur 1 Extra-Rate pro Jahr ¦ قسط إضافي واحد سنويًا فقط
+Cuts + 1 extra EMI from a bonus ¦ 節約＋ボーナスで年1回追加返済 ¦ 节省 + 用奖金多还一期 ¦ Recortes + 1 cuota extra con un bono ¦ Économies + 1 mensualité en plus grâce à une prime ¦ Einsparungen + 1 Extra-Rate aus dem Bonus ¦ التخفيضات + قسط إضافي من مكافأة
+Interest total ¦ 利息の合計 ¦ 利息总额 ¦ Intereses totales ¦ Intérêts totaux ¦ Zinsen gesamt ¦ إجمالي الفائدة
+sooner · ¦ 早く · ¦ 提前 · ¦ antes · ¦ plus tôt · ¦ früher · ¦ أبكر ·
+less interest ¦ 利息が減る ¦ 少付利息 ¦ menos de intereses ¦ d’intérêts en moins ¦ weniger Zinsen ¦ فائدة أقل
+No change. Choose your cuts. ¦ 変化なし。節約項目を選んでください。 ¦ 没有变化。请选择节省项目。 ¦ Sin cambios. Elige tus recortes. ¦ Aucun changement. Choisissez vos économies. ¦ Keine Änderung. Wähle deine Einsparungen. ¦ لا تغيير. اختر تخفيضاتك.
+a recurring deposit ¦ 積立預金 ¦ 零存整取 ¦ un depósito periódico ¦ un livret d’épargne ¦ ein Sparplan ¦ وديعة متكررة
+a savings account ¦ 普通預金口座 ¦ 储蓄账户 ¦ una cuenta de ahorro ¦ un compte épargne ¦ ein Sparkonto ¦ حساب توفير
+Tell your lender: ¦ 借入先に伝えること： ¦ 告诉贷款机构： ¦ Dile a tu prestamista: ¦ Dites à votre prêteur : ¦ Sag deinem Kreditgeber: ¦ قل لجهة الإقراض:
+“part-prepayment, reduce the tenure, keep the EMI the same” ¦ 「一部繰り上げ返済、期間短縮型で、返済額は据え置き」 ¦ “部分提前还款，缩短期限，月供不变” ¦ «amortización parcial, reducir el plazo, mantener la cuota» ¦ « remboursement anticipé partiel, réduire la durée, garder la même mensualité » ¦ „Sondertilgung, Laufzeit verkürzen, Rate gleich lassen“ ¦ «سداد مبكر جزئي، تقليل المدة، إبقاء القسط كما هو»
+. Get a receipt. ¦ 。受領書をもらいましょう。 ¦ 。记得拿收据。 ¦ . Pide un justificante. ¦ . Demandez un reçu. ¦ . Lass dir eine Quittung geben. ¦ . احصل على إيصال.
+Floating-rate loans usually have no prepayment charge. Confirm with your lender. ¦ 変動金利ローンは通常、繰り上げ返済手数料がかかりません。借入先にご確認ください。 ¦ 浮动利率贷款通常没有提前还款手续费。请向贷款机构确认。 ¦ Los préstamos a tipo variable no suelen tener comisión por amortizar. Confírmalo con tu prestamista. ¦ Les prêts à taux variable n’ont souvent pas de frais de remboursement anticipé. Vérifiez avec votre prêteur. ¦ Kredite mit variablem Zins haben meist keine Gebühr für Sondertilgung. Kläre das mit deinem Kreditgeber. ¦ القروض ذات الفائدة المتغيرة عادةً بلا رسوم سداد مبكر. تأكد من جهة الإقراض.
+Hi Noor, I am ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+. I made a Mentell money plan. ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+My cuts can save ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+/month. ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+EMI-free: ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+I need help. ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+Didn’t download? ¦ ダウンロードされない？ ¦ 没有下载？ ¦ ¿No se descargó? ¦ Pas téléchargé ? ¦ Nicht heruntergeladen? ¦ لم يتم التنزيل؟
+Open PDF ¦ PDFを開く ¦ 打开PDF ¦ Abrir PDF ¦ Ouvrir le PDF ¦ PDF öffnen ¦ افتح PDF
+The PDF didn’t finish (slow internet?). Try again, or open in Chrome. ¦ PDFの作成が完了しませんでした（通信が遅い？）。もう一度試すか、Chromeで開いてください。 ¦ PDF未完成（网速慢？）。请重试，或在Chrome中打开。 ¦ El PDF no terminó (¿internet lento?). Inténtalo de nuevo o ábrelo en Chrome. ¦ Le PDF n’a pas abouti (connexion lente ?). Réessayez ou ouvrez dans Chrome. ¦ Das PDF wurde nicht fertig (langsames Internet?). Versuch es erneut oder öffne es in Chrome. ¦ لم يكتمل ملف PDF (إنترنت بطيء؟). حاول مجددًا أو افتحه في كروم.
+Open in Safari ¦ Safariで開く ¦ 在Safari中打开 ¦ Abrir en Safari ¦ Ouvrir dans Safari ¦ In Safari öffnen ¦ افتح في سفاري
+Open in your browser ¦ ブラウザで開く ¦ 在浏览器中打开 ¦ Abrir en tu navegador ¦ Ouvrir dans votre navigateur ¦ Im Browser öffnen ¦ افتح في متصفحك
+Take your plan to ¦ プランを移す先： ¦ 把计划转到 ¦ Lleva tu plan a ¦ Emportez votre plan dans ¦ Nimm deinen Plan mit nach ¦ انقل خطتك إلى
+Open in ¦ 開く： ¦ 在此打开： ¦ Abre en ¦ Ouvrez dans ¦ Öffne in ¦ افتح في
+so your plan is never lost ¦ （プランをなくさないために） ¦ ，计划就不会丢失 ¦ para no perder nunca tu plan ¦ pour ne jamais perdre votre plan ¦ , damit dein Plan nie verloren geht ¦ حتى لا تضيع خطتك أبدًا
+Payment done ✓. To keep your plan after ¦ 支払い完了 ✓。 ¦ 付款完成 ✓。为了在关闭 ¦ Pago hecho ✓. Para conservar tu plan cuando cierres ¦ Paiement effectué ✓. Pour garder votre plan après la fermeture de ¦ Zahlung erledigt ✓. Damit dein Plan bleibt, wenn ¦ تم الدفع ✓. للاحتفاظ بخطتك بعد إغلاق
+is closed, open it in ¦ を閉じてもプランを残すには、今すぐ ¦ 后保留计划，请现在在 ¦ , ábrelo ahora en ¦ , ouvrez-le maintenant dans ¦ geschlossen wird, öffne ihn jetzt in ¦ ، افتحها الآن في
+now. No login needed, your plan comes along. ¦ で開いてください。ログイン不要で、プランも一緒に移ります。 ¦ 中打开。无需登录，计划会一起带过去。 ¦ . No hace falta iniciar sesión, tu plan viene contigo. ¦ . Pas besoin de connexion, votre plan suit. ¦ . Kein Login nötig, dein Plan kommt mit. ¦ . لا حاجة لتسجيل الدخول، خطتك تنتقل معك.
+You are inside ¦ 今は ¦ 你现在在 ¦ Estás dentro del navegador de ¦ Vous êtes dans le navigateur de ¦ Du bist im Browser von ¦ أنت داخل متصفح
+'s browser. Once ¦ のアプリ内ブラウザにいます。 ¦ 的内置浏览器中。一旦关闭 ¦ . Cuando cierres ¦ . Une fois ¦ . Sobald ¦ . بمجرد إغلاق
+is closed, this page and the plan you pay for can be hard to find again. ¦ を閉じると、このページと購入したプランが見つけにくくなることがあります。 ¦ ，这个页面和你购买的计划可能很难再找到。 ¦ , esta página y el plan que pagas pueden ser difíciles de encontrar. ¦ fermé, cette page et le plan payé peuvent être difficiles à retrouver. ¦ geschlossen ist, sind diese Seite und dein bezahlter Plan schwer wiederzufinden. ¦ ، قد يصعب العثور على هذه الصفحة والخطة التي تدفع لها.
+Did not open? Tap ⋮ at the top, then "Open in Chrome". ¦ 開かない？上の⋮をタップし、「Chromeで開く」を選んでください。 ¦ 没打开？点顶部⋮，再选“在Chrome中打开”。 ¦ ¿No se abrió? Toca ⋮ arriba y luego «Abrir en Chrome». ¦ Rien ne s’ouvre ? Touchez ⋮ en haut, puis « Ouvrir dans Chrome ». ¦ Nicht geöffnet? Oben auf ⋮ tippen, dann „In Chrome öffnen“. ¦ لم يفتح؟ اضغط ⋮ في الأعلى ثم «فتح في كروم».
+Copied. Open ¦ コピーしました。 ¦ 已复制。打开 ¦ Copiado. Abre ¦ Copié. Ouvrez ¦ Kopiert. Öffne ¦ تم النسخ. افتح
+and paste it ¦ を開いて貼り付けてください ¦ 并粘贴 ¦ y pégalo ¦ et collez-le ¦ und füge ihn ein ¦ والصقه
+Could not copy. Use ••• → Open in browser ¦ コピーできませんでした。••• → ブラウザで開く を使ってください ¦ 无法复制。请用 ••• → 在浏览器中打开 ¦ No se pudo copiar. Usa ••• → Abrir en navegador ¦ Copie impossible. Utilisez ••• → Ouvrir dans le navigateur ¦ Kopieren fehlgeschlagen. Nutze ••• → Im Browser öffnen ¦ تعذّر النسخ. استخدم ••• ← فتح في المتصفح
+Welcome back ¦ おかえりなさい ¦ 欢迎回来 ¦ Bienvenido de nuevo ¦ Bon retour ¦ Willkommen zurück ¦ مرحبًا بعودتك
+New password ¦ 新しいパスワード ¦ 新密码 ¦ Nueva contraseña ¦ Nouveau mot de passe ¦ Neues Passwort ¦ كلمة مرور جديدة
+New password (6+ letters/numbers) ¦ 新しいパスワード（6文字以上の英数字） ¦ 新密码（至少6位字母或数字） ¦ Nueva contraseña (6+ letras/números) ¦ Nouveau mot de passe (6 caractères min.) ¦ Neues Passwort (mind. 6 Zeichen) ¦ كلمة مرور جديدة (6 أحرف أو أرقام على الأقل)
+New here? Create an account ¦ はじめての方はアカウント作成 ¦ 新用户？创建账号 ¦ ¿Eres nuevo? Crea una cuenta ¦ Nouveau ? Créez un compte ¦ Neu hier? Konto erstellen ¦ جديد هنا؟ أنشئ حسابًا
+Password needs at least 6 letters or numbers. ¦ パスワードは6文字以上の英数字が必要です。 ¦ 密码至少需要6位字母或数字。 ¦ La contraseña necesita al menos 6 letras o números. ¦ Le mot de passe doit contenir au moins 6 caractères. ¦ Das Passwort braucht mindestens 6 Zeichen. ¦ تحتاج كلمة المرور إلى 6 أحرف أو أرقام على الأقل.
+This number already has an account. Tap “Log in”. ¦ この番号はすでに登録済みです。「ログイン」をタップしてください。 ¦ 此号码已有账号。请点“登录”。 ¦ Este número ya tiene cuenta. Toca «Iniciar sesión». ¦ Ce numéro a déjà un compte. Touchez « Se connecter ». ¦ Diese Nummer hat schon ein Konto. Tippe auf „Einloggen“. ¦ هذا الرقم لديه حساب بالفعل. اضغط «تسجيل الدخول».
+No account for this number. Tap “Create account”. ¦ この番号のアカウントはありません。「アカウント作成」をタップしてください。 ¦ 此号码没有账号。请点“创建账号”。 ¦ No hay cuenta con este número. Toca «Crear cuenta». ¦ Aucun compte pour ce numéro. Touchez « Créer un compte ». ¦ Kein Konto für diese Nummer. Tippe auf „Konto erstellen“. ¦ لا يوجد حساب لهذا الرقم. اضغط «إنشاء حساب».
+Wrong password. ¦ パスワードが違います。 ¦ 密码错误。 ¦ Contraseña incorrecta. ¦ Mot de passe incorrect. ¦ Falsches Passwort. ¦ كلمة المرور خاطئة.
+Wrong recovery code. ¦ 復元コードが違います。 ¦ 恢复码错误。 ¦ Código de recuperación incorrecto. ¦ Code de récupération incorrect. ¦ Falscher Wiederherstellungscode. ¦ رمز الاسترداد خاطئ.
+Your password was reset. Tap “Create account” and set a new one. ¦ パスワードがリセットされました。「アカウント作成」をタップして新しく設定してください。 ¦ 密码已重置。请点“创建账号”设置新密码。 ¦ Tu contraseña se restableció. Toca «Crear cuenta» y elige una nueva. ¦ Votre mot de passe a été réinitialisé. Touchez « Créer un compte » et choisissez-en un nouveau. ¦ Dein Passwort wurde zurückgesetzt. Tippe auf „Konto erstellen“ und setze ein neues. ¦ تمت إعادة تعيين كلمة المرور. اضغط «إنشاء حساب» وعيّن كلمة جديدة.
+Server busy. Try again in a minute. ¦ サーバーが混み合っています。1分後にお試しください。 ¦ 服务器繁忙。请1分钟后再试。 ¦ Servidor ocupado. Inténtalo en un minuto. ¦ Serveur occupé. Réessayez dans une minute. ¦ Server ausgelastet. Versuch es in einer Minute. ¦ الخادم مشغول. حاول بعد دقيقة.
+Server problem. Please try again in a little while. ¦ サーバーに問題があります。しばらくしてからお試しください。 ¦ 服务器出现问题。请稍后再试。 ¦ Problema del servidor. Inténtalo en un rato. ¦ Problème de serveur. Réessayez dans un moment. ¦ Serverproblem. Bitte versuch es gleich noch einmal. ¦ مشكلة في الخادم. يرجى المحاولة بعد قليل.
+Looks like no internet. Check and try again. ¦ インターネットに接続されていないようです。確認してもう一度お試しください。 ¦ 似乎没有网络。请检查后重试。 ¦ Parece que no hay internet. Revísalo e inténtalo de nuevo. ¦ Pas de connexion internet, semble-t-il. Vérifiez et réessayez. ¦ Anscheinend kein Internet. Prüfe es und versuch es erneut. ¦ يبدو أنه لا يوجد إنترنت. تحقق وحاول مجددًا.
+Enter the 6-digit recovery code. No code? WhatsApp Noor. ¦ 6桁の復元コードを入力してください。コードがない場合はNoorにWhatsAppを。 ¦ 请输入6位恢复码。没有恢复码？WhatsApp联系Noor。 ¦ Introduce el código de 6 dígitos. ¿No lo tienes? Escribe a Noor por WhatsApp. ¦ Saisissez le code à 6 chiffres. Pas de code ? Écrivez à Noor sur WhatsApp. ¦ Gib den 6-stelligen Code ein. Kein Code? Schreib Noor auf WhatsApp. ¦ أدخل رمز الاسترداد المكون من 6 أرقام. لا رمز؟ راسل نور على واتساب.
+tries left. ¦ 回残っています。 ¦ 次机会。 ¦ intentos restantes. ¦ essais restants. ¦ Versuche übrig. ¦ محاولات متبقية.
+No code either? WhatsApp Noor. ¦ コードもない？NoorにWhatsAppを。 ¦ 也没有恢复码？WhatsApp联系Noor。 ¦ ¿Tampoco tienes el código? Escribe a Noor por WhatsApp. ¦ Pas de code non plus ? Écrivez à Noor sur WhatsApp. ¦ Auch keinen Code? Schreib Noor auf WhatsApp. ¦ لا رمز أيضًا؟ راسل نور على واتساب.
+Too many wrong tries. Try again in ¦ 間違いが多すぎます。次の試行まで ¦ 错误次数过多。请在 ¦ Demasiados intentos fallidos. Prueba de nuevo en ¦ Trop d’essais erronés. Réessayez dans ¦ Zu viele Fehlversuche. Versuch es erneut in ¦ محاولات خاطئة كثيرة. حاول مجددًا بعد
+minutes. Forgot the password? WhatsApp Noor. ¦ 分。パスワードを忘れた場合はNoorにWhatsAppを。 ¦ 分钟后再试。忘记密码？WhatsApp联系Noor。 ¦ minutos. ¿Olvidaste la contraseña? Escribe a Noor por WhatsApp. ¦ minutes. Mot de passe oublié ? Écrivez à Noor sur WhatsApp. ¦ Minuten. Passwort vergessen? Schreib Noor auf WhatsApp. ¦ دقيقة. نسيت كلمة المرور؟ راسل نور على واتساب.
+How many cigarettes did you skip? ¦ 何本がまんしましたか？ ¦ 你少抽了几支烟？ ¦ ¿Cuántos cigarrillos te saltaste? ¦ Combien de cigarettes évitées ? ¦ Wie viele Zigaretten hast du ausgelassen? ¦ كم سيجارة تركت؟
+How many times did you skip? ¦ 何回がまんしましたか？ ¦ 你省掉了几次？ ¦ ¿Cuántas veces te lo saltaste? ¦ Combien de fois avez-vous évité ? ¦ Wie oft hast du verzichtet? ¦ كم مرة تركت؟
+How many cups? ¦ 何杯？ ¦ 几杯？ ¦ ¿Cuántas tazas? ¦ Combien de tasses ? ¦ Wie viele Tassen? ¦ كم كوبًا؟
+How many orders? ¦ 何回の注文？ ¦ 几单？ ¦ ¿Cuántos pedidos? ¦ Combien de commandes ? ¦ Wie viele Bestellungen? ¦ كم طلبًا؟
+How many apps cancelled? ¦ いくつ解約しましたか？ ¦ 取消了几个App？ ¦ ¿Cuántas apps cancelaste? ¦ Combien d’applis résiliées ? ¦ Wie viele Apps gekündigt? ¦ كم تطبيقًا ألغيت؟
+How many times? ¦ 何回？ ¦ 几次？ ¦ ¿Cuántas veces? ¦ Combien de fois ? ¦ Wie oft? ¦ كم مرة؟
+How many things did you not buy? ¦ いくつ買わずにすみましたか？ ¦ 你少买了几样东西？ ¦ ¿Cuántas cosas no compraste? ¦ Combien d’achats évités ? ¦ Wie viele Dinge hast du nicht gekauft? ¦ كم شيئًا لم تشترِ؟
+This month: ¦ 今月： ¦ 本月： ¦ Este mes: ¦ Ce mois-ci : ¦ Diesen Monat: ¦ هذا الشهر:
+cigarettes skipped. About ¦ 本がまん。約 ¦ 支烟没抽。大约 ¦ cigarrillos evitados. Unas ¦ cigarettes évitées. Environ ¦ Zigaretten ausgelassen. Etwa ¦ سيجارة تُركت. نحو
+of life back (one cigarette ≈ 20 minutes, UCL research). ¦ の命を取り戻しました（1本 ≈ 20分、UCLの研究）。 ¦ 的寿命回来了（每支烟 ≈ 20分钟，UCL研究）。 ¦ de vida recuperadas (un cigarrillo ≈ 20 minutos, estudio de UCL). ¦ de vie regagnées (une cigarette ≈ 20 minutes, étude UCL). ¦ Lebenszeit zurück (eine Zigarette ≈ 20 Minuten, UCL-Studie). ¦ من العمر استعدتها (السيجارة ≈ 20 دقيقة، أبحاث UCL).
+Keep cutting: within weeks breathing gets easier and stairs feel lighter. ¦ 減らし続けましょう。数週間で呼吸がラクになり、階段も軽く感じます。 ¦ 继续减少：几周内呼吸更顺畅，爬楼梯也更轻松。 ¦ Sigue reduciendo: en semanas respirarás mejor y las escaleras pesarán menos. ¦ Continuez : en quelques semaines, la respiration s’améliore et les escaliers semblent plus légers. ¦ Mach weiter: In wenigen Wochen atmest du leichter und Treppen fallen leichter. ¦ استمر في التقليل: خلال أسابيع يصبح التنفس أسهل والسلالم أخف.
+If you stop fully: heart rate normal in 20 minutes, carbon monoxide in the blood normal in 12 hours, lungs better in 2–12 weeks (WHO). ¦ 完全にやめると、20分で心拍数が正常に、12時間で血中の一酸化炭素が正常に、2〜12週間で肺の機能が改善します（WHO）。 ¦ 如果完全戒掉：20分钟心率恢复正常，12小时血液中一氧化碳恢复正常，2–12周肺功能改善（WHO）。 ¦ Si lo dejas del todo: pulso normal en 20 minutos, monóxido de carbono en sangre normal en 12 horas, pulmones mejor en 2–12 semanas (OMS). ¦ Si vous arrêtez complètement : rythme cardiaque normal en 20 minutes, monoxyde de carbone sanguin normal en 12 heures, poumons améliorés en 2 à 12 semaines (OMS). ¦ Wenn du ganz aufhörst: Puls normal nach 20 Minuten, Kohlenmonoxid im Blut normal nach 12 Stunden, Lunge besser nach 2–12 Wochen (WHO). ¦ إذا توقفت تمامًا: نبض طبيعي خلال 20 دقيقة، أول أكسيد الكربون في الدم طبيعي خلال 12 ساعة، رئتان أفضل خلال 2–12 أسبوعًا (منظمة الصحة العالمية).
+Deeper sleep tonight. You wake up fresh. ¦ 今夜はぐっすり。すっきり目覚められます。 ¦ 今晚睡得更沉，醒来神清气爽。 ¦ Esta noche dormirás mejor. Despertarás fresco. ¦ Sommeil plus profond ce soir. Réveil en forme. ¦ Heute Nacht tieferer Schlaf. Du wachst frisch auf. ¦ نوم أعمق الليلة. تستيقظ منتعشًا.
+without drinks: rest days for your liver. ¦ お酒なし：肝臓の休息日です。 ¦ 没喝酒：肝脏得到了休息。 ¦ sin alcohol: días de descanso para tu hígado. ¦ sans alcool : des jours de repos pour votre foie. ¦ ohne Alkohol: Ruhetage für deine Leber. ¦ بلا مشروبات: أيام راحة لكبدك.
+Fewer late-night fights, more peace at home. ¦ 夜のケンカが減り、家庭がより穏やかに。 ¦ 深夜争吵更少，家里更和睦。 ¦ Menos peleas de noche, más paz en casa. ¦ Moins de disputes le soir, plus de paix à la maison. ¦ Weniger Streit spät abends, mehr Frieden zu Hause. ¦ خلافات ليلية أقل، وسلام أكثر في المنزل.
+spoons less sugar (one cup outside ≈ 2 spoons, estimate). ¦ 杯分の砂糖を減らしました（外での1杯 ≈ 小さじ2、推定）。 ¦ 勺糖少吃了（外面一杯 ≈ 2勺，估算）。 ¦ cucharadas menos de azúcar (una taza fuera ≈ 2 cucharadas, estimación). ¦ cuillères de sucre en moins (une tasse dehors ≈ 2 cuillères, estimation). ¦ Löffel weniger Zucker (eine Tasse unterwegs ≈ 2 Löffel, Schätzung). ¦ ملاعق سكر أقل (الكوب في الخارج ≈ ملعقتان، تقدير).
+spoons less sugar. Fewer afternoon slumps. ¦ さじ分の砂糖が減りました。午後のだるさも減ります。 ¦ 勺糖少吃了。下午不再犯困。 ¦ cucharadas menos de azúcar. Menos bajones por la tarde. ¦ cuillères de sucre en moins. Moins de coups de barre l’après-midi. ¦ Löffel weniger Zucker. Weniger Nachmittagstiefs. ¦ ملاعق سكر أقل. خمول أقل بعد الظهر.
+Home food: less oil, salt and sugar. Easier weight control. ¦ 家のごはんは油・塩・砂糖が控えめ。体重管理もラクに。 ¦ 家常菜：少油少盐少糖，更容易控制体重。 ¦ Comida casera: menos aceite, sal y azúcar. Más fácil controlar el peso. ¦ Cuisine maison : moins d’huile, de sel et de sucre. Poids plus facile à gérer. ¦ Selbst gekocht: weniger Öl, Salz und Zucker. Leichter das Gewicht halten. ¦ طعام المنزل: زيت وملح وسكر أقل. التحكم بالوزن أسهل.
+This month you cooked at home ¦ 今月の自炊回数： ¦ 本月在家做饭 ¦ Este mes cocinaste en casa ¦ Ce mois-ci, vous avez cuisiné ¦ Diesen Monat hast du zu Hause gekocht: ¦ هذا الشهر طبخت في المنزل
+Fewer impulse snacks, less junk at home. ¦ 衝動的なお菓子が減り、家のジャンクフードも減ります。 ¦ 冲动买零食更少，家里垃圾食品也更少。 ¦ Menos picoteo por impulso, menos comida basura en casa. ¦ Moins de grignotage impulsif, moins de malbouffe à la maison. ¦ Weniger Spontan-Snacks, weniger Junkfood zu Hause. ¦ وجبات اندفاعية أقل، وأطعمة غير صحية أقل في المنزل.
+Less late-night screen. Sleep earlier, sharper mornings. ¦ 夜の画面時間が減り、早く眠れて朝がシャキッと。 ¦ 晚上少看屏幕，早睡，早上更清醒。 ¦ Menos pantalla de noche. Duermes antes y amaneces más despejado. ¦ Moins d’écran le soir. Coucher plus tôt, matins plus vifs. ¦ Weniger Bildschirm am Abend. Früher schlafen, klarere Morgen. ¦ شاشة أقل ليلًا. نوم أبكر وصباح أنشط.
+Family time at home, for less. ¦ 家族と家で、安く楽しい時間を。 ¦ 在家陪家人，花得更少。 ¦ Tiempo en familia en casa, por menos. ¦ Des moments en famille à la maison, pour moins cher. ¦ Familienzeit zu Hause, für weniger Geld. ¦ وقت عائلي في المنزل بتكلفة أقل.
+Money goes only where you planned. No regret, no clutter. ¦ お金は計画どおりにだけ使われます。後悔もモノも増えません。 ¦ 钱只花在计划内。不后悔，不囤杂物。 ¦ El dinero va solo a lo que planeaste. Sin arrepentimiento ni trastos. ¦ L’argent va seulement là où vous l’avez prévu. Pas de regrets, pas de désordre. ¦ Geld fließt nur dahin, wo du es geplant hast. Keine Reue, kein Kram. ¦ المال يذهب فقط حيث خططت. لا ندم ولا فوضى.
+About 15 minutes of walking (estimate). WHO says 150 minutes a week. This week ≈ ¦ 約15分のウォーキング（推定）。WHOの推奨は週150分。今週 ≈ ¦ 约15分钟步行（估算）。WHO建议每周150分钟。本周 ≈ ¦ Unos 15 minutos de caminata (estimación). La OMS recomienda 150 minutos a la semana. Esta semana ≈ ¦ Environ 15 minutes de marche (estimation). L’OMS recommande 150 minutes par semaine. Cette semaine ≈ ¦ Etwa 15 Minuten Gehen (Schätzung). Die WHO empfiehlt 150 Minuten pro Woche. Diese Woche ≈ ¦ نحو 15 دقيقة مشي (تقدير). توصي منظمة الصحة العالمية بـ150 دقيقة أسبوعيًا. هذا الأسبوع ≈
+saved. Put it in your emergency fund. ¦ を節約。緊急資金に回しましょう。 ¦ 已省下。把它存入应急金。 ¦ ahorrados. Ponlos en tu fondo de emergencia. ¦ économisés. Mettez-les dans votre fonds de secours. ¦ gespart. Leg es in deinen Notgroschen. ¦ وفّرتها. ضعها في صندوق الطوارئ.
+days of your EMI. Put it on the EMI balance and your EMI-free date moves closer. ¦ 日分の返済額に相当。残高の返済に回せば、完済日が近づきます。 ¦ 天的月供。用来偿还余额，还清日期就会提前。 ¦ días de tu cuota. Ponlo en el saldo y tu fecha sin cuotas se acerca. ¦ jours de mensualité. Versez-le sur le solde et votre date sans mensualités se rapproche. ¦ Tage deiner Rate. Zahl es auf die Restschuld ein, und dein ratenfreies Datum rückt näher. ¦ يومًا من قسطك. ضعه على رصيد القرض فيقترب موعد تحررك من الأقساط.
+saved. Save ¦ を節約。あと ¦ 已省下。再省 ¦ ahorrados. Ahorra ¦ économisés. Économisez ¦ gespart. Spar noch ¦ وفّرتها. وفّر
+more to cover one full day of your EMI. ¦ で返済1日分になります。 ¦ 就够一天的月供了。 ¦ más para cubrir un día entero de tu cuota. ¦ de plus pour couvrir une journée entière de mensualité. ¦ , um einen ganzen Tag deiner Rate zu decken. ¦ إضافية لتغطي يومًا كاملًا من قسطك.
+days in a row on the plan. Money in your control, less worry. ¦ 日連続で計画どおり。お金を自分で管理でき、不安も減ります。 ¦ 天连续按计划执行。钱在掌控中，担忧更少。 ¦ días seguidos con el plan. Dinero bajo control, menos preocupación. ¦ jours d’affilée sur le plan. L’argent sous contrôle, moins de soucis. ¦ Tage in Folge nach Plan. Geld im Griff, weniger Sorgen. ¦ يومًا متتاليًا على الخطة. المال تحت سيطرتك، وقلق أقل.
+A small step, but your money comes under your control. That is peace of mind. ¦ 小さな一歩でも、お金が自分の手に戻ってきます。それが心の安らぎです。 ¦ 一小步，但钱开始由你掌控。这就是安心。 ¦ Un paso pequeño, pero tu dinero queda bajo tu control. Eso es tranquilidad. ¦ Un petit pas, mais votre argent passe sous votre contrôle. C’est la tranquillité d’esprit. ¦ Ein kleiner Schritt, aber dein Geld kommt unter deine Kontrolle. Das ist Seelenfrieden. ¦ خطوة صغيرة، لكن مالك يصبح تحت سيطرتك. هذه هي راحة البال.
+of life back ¦ の命を取り戻した ¦ 的寿命回来了 ¦ de vida recuperadas ¦ de vie regagnées ¦ Lebenszeit zurück ¦ من العمر استعدتها
+You walked ¦ 歩いた ¦ 你走路了 ¦ Caminaste ¦ Vous avez marché ¦ Du bist gegangen ¦ مشيت
+You cooked at home ¦ 自炊した ¦ 你在家做饭了 ¦ Cocinaste en casa ¦ Vous avez cuisiné ¦ Du hast selbst gekocht ¦ طبخت في المنزل
+cups · ¦ 杯 · ¦ 杯 · ¦ tazas · ¦ tasses · ¦ Tassen · ¦ أكواب ·
+spoons less sugar ¦ さじ分の砂糖が減った ¦ 勺糖少吃了 ¦ cucharadas menos de azúcar ¦ cuillères de sucre en moins ¦ Löffel weniger Zucker ¦ ملاعق سكر أقل
+Tea / coffee outside skip ¦ 外でのお茶・コーヒーをがまん ¦ 少喝外面的茶 / 咖啡 ¦ Té / café fuera evitado ¦ Thé / café dehors évité ¦ Tee / Kaffee unterwegs ausgelassen ¦ تركت الشاي / القهوة في الخارج
+Food delivery skipped ¦ デリバリーをがまん ¦ 少点了外卖 ¦ Pedido a domicilio evitado ¦ Livraison de repas évitée ¦ Essenslieferung ausgelassen ¦ تركت طلب توصيل الطعام
+/ 150 minutes ¦ / 150分 ¦ / 150分钟 ¦ / 150 minutos ¦ / 150 minutes ¦ / 150 Minuten ¦ / 150 دقيقة
+Cooked at home ¦ 自炊 ¦ 在家做饭 ¦ Cocinado en casa ¦ Cuisiné à la maison ¦ Selbst gekocht ¦ طبخ في المنزل
+Walking (this week) ¦ ウォーキング（今週） ¦ 步行（本周） ¦ Caminar (esta semana) ¦ Marche (cette semaine) ¦ Gehen (diese Woche) ¦ المشي (هذا الأسبوع)
+days on plan ¦ 日間計画どおり ¦ 天按计划执行 ¦ días con el plan ¦ jours sur le plan ¦ Tage nach Plan ¦ يومًا على الخطة
+Great, ¦ すごい、 ¦ 太棒了， ¦ ¡Genial, ¦ Bravo, ¦ Super, ¦ رائع يا
+stays in your pocket. Fire on. ¦ があなたの手元に残ります。連続記録継続中。 ¦ 留在你的口袋里。保持连续。 ¦ se quedan en tu bolsillo. Racha encendida. ¦ restent dans votre poche. La flamme continue. ¦ bleiben in deiner Tasche. Weiter so. ¦ يبقى في جيبك. الشعلة مستمرة.
+days on fire. This is how the EMI balance falls. ¦ 日連続。こうしてローン残高が減っていきます。 ¦ 天连续。贷款余额就是这样减少的。 ¦ días en racha. Así baja el saldo del préstamo. ¦ jours d’affilée. C’est ainsi que le solde du crédit baisse. ¦ Tage in Folge. So sinkt die Restschuld. ¦ يومًا متتاليًا. هكذا ينخفض رصيد القرض.
+more to unlock 50% off. ¦ 貯めると50%オフが解放されます。 ¦ 即可解锁5折。 ¦ más para desbloquear el 50 % de descuento. ¦ de plus pour débloquer 50 % de réduction. ¦ mehr, um 50 % Rabatt freizuschalten. ¦ إضافية لفتح خصم 50%.
+50% off unlocked. Don’t let the fire go out. ¦ 50%オフ解放済み。連続記録を途切れさせないで。 ¦ 已解锁5折。别让连续中断。 ¦ 50 % de descuento desbloqueado. No dejes que se apague la racha. ¦ 50 % de réduction débloqués. Ne laissez pas la flamme s’éteindre. ¦ 50 % Rabatt freigeschaltet. Lass die Serie nicht abreißen. ¦ تم فتح خصم 50%. لا تدع الشعلة تنطفئ.
+Fire on today too. 50% off is already yours. ¦ 今日も連続記録継続。50%オフはもうあなたのものです。 ¦ 今天也保持连续。5折已经是你的了。 ¦ Racha encendida también hoy. El 50 % de descuento ya es tuyo. ¦ La flamme continue aujourd’hui aussi. Les 50 % de réduction sont déjà à vous. ¦ Auch heute dabei. 50 % Rabatt gehören dir schon. ¦ الشعلة مستمرة اليوم أيضًا. خصم 50% أصبح لك.
+saved today. One more chance this evening. ¦ 今日節約しました。夜にもう一度チャンスがあります。 ¦ 今天已省下。今晚还有一次机会。 ¦ ahorrados hoy. Otra oportunidad esta noche. ¦ économisés aujourd’hui. Encore une chance ce soir. ¦ heute gespart. Heute Abend gibt es noch eine Chance. ¦ وفّرتها اليوم. فرصة أخرى هذا المساء.
+saved today. See you tomorrow morning. ¦ 今日節約しました。また明日の朝に。 ¦ 今天已省下。明早见。 ¦ ahorrados hoy. Nos vemos mañana por la mañana. ¦ économisés aujourd’hui. À demain matin. ¦ heute gespart. Bis morgen früh. ¦ وفّرتها اليوم. نراك صباح الغد.
+Forgot to log yesterday? Tap "I saved", pick Yesterday, and your ¦ 昨日の記録を忘れた？「節約した」をタップして「昨日」を選べば、 ¦ 昨天忘记记录？点“我省了”，选“昨天”，你的 ¦ ¿Olvidaste registrar ayer? Toca «Ahorré», elige Ayer y tu racha de ¦ Oublié de noter hier ? Touchez « J’ai économisé », choisissez Hier, et votre série de ¦ Gestern vergessen einzutragen? Tippe auf „Gespart“, wähle Gestern, und deine ¦ نسيت التسجيل أمس؟ اضغط «وفّرت» واختر أمس، وتعود سلسلتك ذات
+-day streak comes back. ¦ 日連続の記録が戻ります。 ¦ 天连续记录就会回来。 ¦ días vuelve. ¦ jours revient. ¦ -Tage-Serie kommt zurück. ¦ يومًا.
+Good morning, ¦ おはようございます、 ¦ 早上好， ¦ Buenos días, ¦ Bonjour, ¦ Guten Morgen, ¦ صباح الخير يا
+. One small saving today keeps the fire on. ¦ さん。今日も小さな節約で連続記録を続けましょう。 ¦ 。今天省一点，就能保持连续。 ¦ . Un pequeño ahorro hoy mantiene la racha. ¦ . Une petite économie aujourd’hui garde la flamme. ¦ . Eine kleine Ersparnis heute hält die Serie am Laufen. ¦ . ادخار صغير اليوم يُبقي الشعلة مشتعلة.
+-day streak. Skip one food order at lunch and log it here. ¦ 日連続中。お昼のデリバリーを1回やめて、ここに記録しましょう。 ¦ 天连续。午饭少点一次外卖，并在这里记录。 ¦ días de racha. Sáltate un pedido de comida al mediodía y regístralo aquí. ¦ jours d’affilée. Évitez une commande de repas ce midi et notez-la ici. ¦ -Tage-Serie. Lass mittags eine Essensbestellung weg und trag sie hier ein. ¦ يومًا متتاليًا. اترك طلب طعام واحدًا على الغداء وسجّله هنا.
+Skip eating out at lunch and log it here. ¦ お昼の外食をやめて、ここに記録しましょう。 ¦ 午饭不在外面吃，并在这里记录。 ¦ No comas fuera al mediodía y regístralo aquí. ¦ Évitez le resto ce midi et notez-le ici. ¦ Iss mittags nicht auswärts und trag es hier ein. ¦ لا تأكل في الخارج على الغداء وسجّل ذلك هنا.
+The fire is going out. Keep your ¦ 連続記録が途切れそうです。 ¦ 连续快中断了。保住你的 ¦ La racha se apaga. Mantén tu racha de ¦ La flamme s’éteint. Gardez votre série de ¦ Die Serie droht zu reißen. Halte deine ¦ الشعلة تنطفئ. حافظ على سلسلتك ذات
+-day streak: even ¦ 日連続を守るには、 ¦ 天连续：哪怕只省 ¦ días: incluso ¦ jours : même ¦ -Tage-Serie: Schon ¦ يومًا: حتى
+saved is enough. ¦ の節約で十分です。 ¦ 也够了。 ¦ ahorrados bastan. ¦ économisés suffisent. ¦ gespart reichen. ¦ موفّرة تكفي.
+Nothing logged today. Skipped a tea? That counts too. ¦ 今日はまだ記録がありません。お茶を1杯がまんした？それも立派な節約です。 ¦ 今天还没记录。少喝了一杯茶？那也算。 ¦ Nada registrado hoy. ¿Te saltaste un té? También cuenta. ¦ Rien de noté aujourd’hui. Un thé évité ? Ça compte aussi. ¦ Heute noch nichts eingetragen. Einen Tee ausgelassen? Das zählt auch. ¦ لا شيء مسجّل اليوم. تركت كوب شاي؟ هذا يُحتسب أيضًا.
+saved → ¦ 節約 → ¦ 省下 → ¦ ahorrados → ¦ économisés → ¦ gespart → ¦ وفّرتها ←
+closer! ¦ 近づきました！ ¦ 更近了！ ¦ más cerca! ¦ plus proche ! ¦ näher! ¦ أقرب!
+day on fire ¦ 日連続 ¦ 天连续 ¦ día en racha ¦ jour d’affilée ¦ Tag in Folge ¦ يوم متتالٍ
+50% off unlocked. ¦ 50%オフ解放済み。 ¦ 已解锁5折。 ¦ 50 % de descuento desbloqueado. ¦ 50 % de réduction débloqués. ¦ 50 % Rabatt freigeschaltet. ¦ تم فتح خصم 50%.
+Half-price subscription when the Mentell app launches. Saved on your number. ¦ Mentellアプリ公開時にサブスクが半額に。あなたの番号に保存済みです。 ¦ Mentell App上线时订阅半价。已绑定你的号码。 ¦ Suscripción a mitad de precio cuando salga la app de Mentell. Guardado en tu número. ¦ Abonnement à moitié prix au lancement de l’appli Mentell. Enregistré sur votre numéro. ¦ Abo zum halben Preis, wenn die Mentell-App startet. Auf deiner Nummer gespeichert. ¦ اشتراك بنصف السعر عند إطلاق تطبيق Mentell. محفوظ على رقمك.
+Save and log ¦ 今月 ¦ 本月省下并记录 ¦ Ahorra y registra ¦ Économisez et notez ¦ Spare und trag ¦ وفّر وسجّل
+this month for ¦ を節約・記録すると ¦ ，即可享受 ¦ este mes para obtener un ¦ ce mois-ci pour obtenir ¦ diesen Monat ein für ¦ هذا الشهر لتحصل على
+50% off ¦ 50%オフ ¦ 5折优惠 ¦ 50 % de descuento ¦ 50 % de réduction ¦ 50 % Rabatt ¦ خصم 50%
+the Mentell app subscription. ¦ でMentellアプリのサブスクが使えます。 ¦ 的Mentell App订阅。 ¦ en la suscripción de la app de Mentell. ¦ sur l’abonnement à l’appli Mentell. ¦ auf das Mentell-App-Abo. ¦ على اشتراك تطبيق Mentell.
+(yesterday) ¦ （昨日） ¦ （昨天） ¦ (ayer) ¦ (hier) ¦ (gestern) ¦ (أمس)
+(sending) ¦ （送信中） ¦ （发送中） ¦ (enviando) ¦ (envoi) ¦ (wird gesendet) ¦ (جارٍ الإرسال)
+Delete entry ¦ 記録を削除 ¦ 删除记录 ¦ Borrar registro ¦ Supprimer l’entrée ¦ Eintrag löschen ¦ حذف الإدخال
+Nothing logged today. Tap above. ¦ 今日はまだ記録がありません。上をタップしてください。 ¦ 今天还没记录。点上方开始。 ¦ Nada registrado hoy. Toca arriba. ¦ Rien de noté aujourd’hui. Touchez ci-dessus. ¦ Heute noch nichts eingetragen. Tippe oben. ¦ لا شيء مسجّل اليوم. اضغط في الأعلى.
+What did you spend on? ¦ 何に使いましたか？ ¦ 你花在了什么上？ ¦ ¿En qué gastaste? ¦ Sur quoi avez-vous dépensé ? ¦ Wofür hast du ausgegeben? ¦ على ماذا أنفقت؟
+City, work and whether you would pay: choose all three. ¦ 都市、仕事、支払いの意思：3つすべて選んでください。 ¦ 城市、工作、是否愿意付费：三项都要选。 ¦ Ciudad, trabajo y si pagarías: elige las tres. ¦ Ville, travail et si vous paieriez : choisissez les trois. ¦ Stadt, Arbeit und ob du zahlen würdest: Wähle alle drei. ¦ المدينة والعمل وهل ستدفع: اختر الثلاثة.
+Add an EMI, or tap “I have no EMIs”. ¦ 返済を追加するか、「ローンはない」をタップしてください。 ¦ 添加一笔月供，或点“我没有月供”。 ¦ Añade una cuota o toca «No tengo cuotas». ¦ Ajoutez une mensualité ou touchez « Je n’ai pas de mensualités ». ¦ Füge eine Rate hinzu oder tippe auf „Ich habe keine Raten“. ¦ أضف قسطًا أو اضغط «ليس لدي أقساط».
+A way to save up to ¦ 最大 ¦ 最多可节省 ¦ Una forma de ahorrar hasta ¦ Un moyen d’économiser jusqu’à ¦ Ein Weg, bis zu ¦ طريقة لتوفير حتى
+in interest ¦ の利息を節約する方法 ¦ 的利息 ¦ en intereses ¦ d’intérêts ¦ Zinsen zu sparen ¦ من الفائدة
+Your receipt comes on WhatsApp to ¦ 領収書はWhatsAppで届きます： ¦ 收据将通过WhatsApp发送至 ¦ Tu recibo llega por WhatsApp al ¦ Votre reçu arrive sur WhatsApp au ¦ Dein Beleg kommt per WhatsApp an ¦ يصلك الإيصال على واتساب إلى
+Use the same number on the payment page. ¦ 支払いページでも同じ番号を使ってください。 ¦ 请在付款页面使用同一号码。 ¦ Usa el mismo número en la página de pago. ¦ Utilisez le même numéro sur la page de paiement. ¦ Nutze auf der Zahlungsseite dieselbe Nummer. ¦ استخدم الرقم نفسه في صفحة الدفع.
+This number is not registered in your UPI app. Try another app: GPay, PhonePe or Paytm. ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+Time ran out. Try again and approve in your UPI app within 2 minutes. ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+Something went wrong. Try again, or use another payment method. ¦ 問題が発生しました。もう一度試すか、別の支払い方法をお使いください。 ¦ 出了点问题。请重试，或换一种付款方式。 ¦ Algo salió mal. Inténtalo de nuevo o usa otro método de pago. ¦ Un problème est survenu. Réessayez ou utilisez un autre moyen de paiement. ¦ Etwas ist schiefgelaufen. Versuch es erneut oder nutze eine andere Zahlungsart. ¦ حدث خطأ. حاول مجددًا أو استخدم طريقة دفع أخرى.
+Hi Noor, my ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+payment did not complete ( ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+Please send me a payment link. ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+My plan shows I could be EMI-free by ¦ - ¦ - ¦ - ¦ - ¦ - ¦ -
+days · One-time · No auto-debit ¦ 日間 · 1回払い · 自動引き落としなし ¦ 天 · 一次性付款 · 不自动扣款 ¦ días · Pago único · Sin cargos automáticos ¦ jours · Paiement unique · Sans prélèvement automatique ¦ Tage · Einmalig · Keine automatische Abbuchung ¦ يومًا · دفعة واحدة · بلا خصم تلقائي
+· One-time ¦ · 1回払い ¦ · 一次性付款 ¦ · Pago único ¦ · Paiement unique ¦ · Einmalig ¦ · دفعة واحدة
+Your plan is only inside ¦ プランは今 ¦ 你的计划只保存在 ¦ Tu plan solo está dentro de ¦ Votre plan n’est que dans ¦ Dein Plan ist nur in ¦ خطتك موجودة فقط داخل
+Closing it loses the page. Save it in ¦ を閉じるとページが失われます。保存先： ¦ 关闭后页面会丢失。请保存到 ¦ Al cerrarlo pierdes la página. Guárdalo en ¦ La fermer fait perdre la page. Enregistrez-le dans ¦ Beim Schließen geht die Seite verloren. Speichere ihn in ¦ إغلاقه يُفقدك الصفحة. احفظها في
+Save my plan ¦ プランを保存 ¦ 保存我的计划 ¦ Guardar mi plan ¦ Enregistrer mon plan ¦ Meinen Plan sichern ¦ احفظ خطتي
+Open my plan in ¦ プランを開く： ¦ 在此打开我的计划： ¦ Abrir mi plan en ¦ Ouvrir mon plan dans ¦ Meinen Plan öffnen in ¦ افتح خطتي في
+See my plan here ¦ ここでプランを見る ¦ 在这里查看计划 ¦ Ver mi plan aquí ¦ Voir mon plan ici ¦ Plan hier ansehen ¦ اعرض خطتي هنا
+Your 30-day plan ended on ¦ 30日プランの終了日： ¦ 你的30天计划已于以下日期结束： ¦ Tu plan de 30 días terminó el ¦ Votre plan de 30 jours a pris fin le ¦ Dein 30-Tage-Plan endete am ¦ انتهت خطتك لمدة 30 يومًا في
+Your numbers, plan and tracker are all saved. Renew to keep the same plan for 30 more days. ¦ 数字・プラン・記録はすべて保存されています。更新すると同じプランをさらに30日間使えます。 ¦ 你的数据、计划和记账都已保存。续订即可继续使用30天。 ¦ Tus números, plan y registro están guardados. Renueva para mantener el mismo plan 30 días más. ¦ Vos chiffres, votre plan et votre suivi sont enregistrés. Renouvelez pour garder le même plan 30 jours de plus. ¦ Deine Zahlen, dein Plan und dein Tracker sind gespeichert. Verlängere, um denselben Plan 30 weitere Tage zu behalten. ¦ أرقامك وخطتك ومتابعتك كلها محفوظة. جدّد لتحتفظ بالخطة نفسها 30 يومًا إضافية.
+Renew for ¦ 更新： ¦ 续订： ¦ Renovar por ¦ Renouveler pour ¦ Verlängern für ¦ جدّد مقابل
+· 30 days ¦ · 30日間 ¦ · 30天 ¦ · 30 días ¦ · 30 jours ¦ · 30 Tage ¦ · 30 يومًا
+this week alone. ¦ （今週だけで）。 ¦ （仅本周）。 ¦ solo esta semana. ¦ rien que cette semaine. ¦ allein diese Woche. ¦ هذا الأسبوع وحده.
+Opening your tracker… ¦ 記録帳を開いています… ¦ 正在打开记账本… ¦ Abriendo tu registro… ¦ Ouverture de votre suivi… ¦ Dein Tracker öffnet sich… ¦ جارٍ فتح متابعتك…
+Quick entry ¦ クイック入力 ¦ 快速记录 ¦ Entrada rápida ¦ Saisie rapide ¦ Schnelleintrag ¦ إدخال سريع
+saving logged. ¦ の節約を記録しました。 ¦ 的节省已记录。 ¦ de ahorro registrados. ¦ d’économie notés. ¦ Ersparnis eingetragen. ¦ ادخار مسجّل.
+spend logged. ¦ の支出を記録しました。 ¦ 的支出已记录。 ¦ de gasto registrados. ¦ de dépense notés. ¦ Ausgabe eingetragen. ¦ إنفاق مسجّل.
+Payment found. Your 30 days ended on ¦ 支払いが見つかりました。30日間の期限は ¦ 已找到付款。你的30天已于 ¦ Pago encontrado. Tus 30 días terminaron el ¦ Paiement trouvé. Vos 30 jours ont pris fin le ¦ Zahlung gefunden. Deine 30 Tage endeten am ¦ تم العثور على الدفعة. انتهت أيامك الثلاثون في
+. Renew below and your plan stays exactly as it is. ¦ に終了しました。下で更新すれば、プランはそのまま続きます。 ¦ 结束。在下方续订，计划保持不变。 ¦ . Renueva abajo y tu plan sigue igual. ¦ . Renouvelez ci-dessous et votre plan reste identique. ¦ . Verlängere unten, und dein Plan bleibt genau so. ¦ . جدّد بالأسفل وتبقى خطتك كما هي تمامًا.
+We found a payment for this number, but it is not active now. ¦ この番号の支払いは見つかりましたが、現在は有効ではありません。 ¦ 找到了此号码的付款，但目前未生效。 ¦ Encontramos un pago con este número, pero ahora no está activo. ¦ Nous avons trouvé un paiement pour ce numéro, mais il n’est plus actif. ¦ Wir haben eine Zahlung für diese Nummer gefunden, aber sie ist gerade nicht aktiv. ¦ وجدنا دفعة لهذا الرقم، لكنها غير فعّالة الآن.
+This link has expired. Please WhatsApp Noor. ¦ このリンクは期限切れです。NoorにWhatsAppしてください。 ¦ 此链接已过期。请WhatsApp联系Noor。 ¦ Este enlace ha caducado. Escribe a Noor por WhatsApp. ¦ Ce lien a expiré. Écrivez à Noor sur WhatsApp. ¦ Dieser Link ist abgelaufen. Bitte schreib Noor auf WhatsApp. ¦ انتهت صلاحية هذا الرابط. يرجى مراسلة نور على واتساب.
+Gift unlocked! ¦ ギフトが開きました！ ¦ 礼物已解锁！ ¦ ¡Regalo desbloqueado! ¦ Cadeau débloqué ! ¦ Geschenk freigeschaltet! ¦ تم فتح الهدية!
+your full plan is free. No login needed. ¦ プラン全体が無料です。ログイン不要。 ¦ 你的完整计划免费。无需登录。 ¦ tu plan completo es gratis. Sin iniciar sesión. ¦ votre plan complet est gratuit. Sans connexion. ¦ dein ganzer Plan ist gratis. Kein Login nötig. ¦ خطتك الكاملة مجانية. بلا تسجيل دخول.
+your full plan is free till ¦ プラン全体が無料です。期限： ¦ 你的完整计划免费，有效期至 ¦ tu plan completo es gratis hasta el ¦ votre plan complet est gratuit jusqu’au ¦ dein ganzer Plan ist gratis bis ¦ خطتك الكاملة مجانية حتى
+. No login needed. ¦ 。ログイン不要。 ¦ 。无需登录。 ¦ . Sin iniciar sesión. ¦ . Sans connexion. ¦ . Kein Login nötig. ¦ . بلا تسجيل دخول.
+Currency: ¦ 通貨： ¦ 货币： ¦ Moneda: ¦ Devise : ¦ Währung: ¦ العملة:
+Your numbers stay the same, only the money sign changes. ¦ 数字はそのままで、通貨記号だけが変わります。 ¦ 数字不变，只改变货币符号。 ¦ Tus números no cambian, solo el símbolo de moneda. ¦ Vos chiffres restent les mêmes, seul le symbole change. ¦ Deine Zahlen bleiben gleich, nur das Währungszeichen ändert sich. ¦ أرقامك تبقى كما هي، يتغيّر رمز العملة فقط.
