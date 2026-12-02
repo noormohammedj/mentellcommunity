@@ -1,17 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mentell.co.in/</loc><lastmod>2026-11-07</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://mentell.co.in/financial/</loc><lastmod>2026-11-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mentell.co.in/physical/</loc><lastmod>2026-11-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mentell.co.in/mental/</loc><lastmod>2026-11-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mentell.co.in/business/</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mentell.co.in/coaching/</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mentell.co.in/class/</loc><lastmod>2026-11-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mentell.co.in/about/</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://mentell.co.in/privacy/</loc><lastmod>2026-11-07</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://mentell.co.in/en/</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mentell.co.in/hi/</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mentell.co.in/terms/</loc><lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://mentell.co.in/refund/</loc><lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://mentell.co.in/contact/</loc><lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mentell.co.in/</loc>
+    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/financial/</loc>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://mentell.co.in/financial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mentell.co.in/en/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mentell.co.in/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mentell.co.in/en/"/>
+    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/guides/</loc>
+    <lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/guides/how-to-get-out-of-debt/</loc>
+    <lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/physical/</loc>
+    <lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/mental/</loc>
+    <lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/business/</loc>
+    <lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/coaching/</loc>
+    <lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/class/</loc>
+    <lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/about/</loc>
+    <lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/contact/</loc>
+    <lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/privacy/</loc>
+    <lastmod>2026-11-07</lastmod><changefreq>yearly</changefreq><priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/terms/</loc>
+    <lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://mentell.co.in/refund/</loc>
+    <lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.2</priority>
+  </url>
 </urlset>
