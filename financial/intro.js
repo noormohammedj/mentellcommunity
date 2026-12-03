@@ -245,6 +245,9 @@
 
     gear.addEventListener('click', function (e) { e.stopPropagation(); var o = panel.hidden; panel.hidden = !o; gear.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     el.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !gear.contains(e.target)) { panel.hidden = true; gear.setAttribute('aria-expanded', 'false'); } });
+    /* [v12] first visit: a small note with an arrow to the gear, in this page's language (/lang-hint.js) */
+    var langHint = function () { if (!closed && window.MentellLangHint) window.MentellLangHint.attach(gear, LANG, { page: 'money', delay: lite ? 600 : 2400 }); };
+    if (window.MentellLangHint) langHint(); else { var hs = document.createElement('script'); hs.src = '/lang-hint.js?v=1'; hs.onload = langHint; document.head.appendChild(hs); }
 
     [].slice.call(el.querySelectorAll('.kr-cur select')).forEach(function (cs) { cs.addEventListener('click', function (e) { e.stopPropagation(); }); cs.addEventListener('change', function (e) { e.stopPropagation(); if (MMA && MMA.set) MMA.set(cs.value); }); });
     var paidBtn = el.querySelector('.kr-paid');

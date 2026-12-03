@@ -242,6 +242,7 @@ html body{background:#D3EAFA;margin:0}
   <p class="x-legal">© 2026 Mentell, Tamil Nadu. Estimates only, not financial or medical advice. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/shipping/">Delivery</a></p>
 </div></footer>
 
+<script src="/lang-hint.js?v=1" defer></script>
 <script>
 (function(){
   var T = {
@@ -331,6 +332,11 @@ html body{background:#D3EAFA;margin:0}
 
   apply(lang);
   if (document.readyState === 'complete') intro(); else window.addEventListener('load', intro);
+
+  /* first visit: a small note with an arrow to the gear, in the visitor's language (/lang-hint.js) */
+  var hint = null;
+  function langHint(){ if (window.MentellLangHint) hint = MentellLangHint.attach(gear, lang, { page: 'home', delay: reduce ? 600 : 2200 }); }
+  if (window.MentellLangHint) langHint(); else { var hs = document.querySelector('script[src^="/lang-hint.js"]'); if (hs) hs.addEventListener('load', langHint); }
 })();
 </script>
 </body>
