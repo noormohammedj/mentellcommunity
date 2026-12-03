@@ -1,0 +1,76 @@
+/* Jodi Kuruvi: the savings buddy card on the tracker's Today tab (/jodi/jodi.js). Tokens only, so it follows the site theme. v2 */
+.jd{margin:14px 0 4px;padding:16px;border-radius:18px;background:var(--m-card);color:var(--m-ink);box-shadow:0 1px 0 var(--m-line)}
+.td-pane[data-pane="today"][hidden] ~ .jd{display:none}
+.jd[hidden]{display:none}
+.jd-h{margin:0 0 6px;font-family:var(--m-font-display,inherit);font-size:20px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.jd-h svg{width:26px;height:22px;flex:none}
+.jd p{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--m-ink-soft)}
+.jd-note{font-size:12.5px!important;color:var(--m-muted)!important;margin:10px 0 0!important}
+.jd .td-btn{width:100%}
+.jd-row{display:flex;gap:8px}
+.jd-row>*{flex:1}
+.jd-mate{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.jd-av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--m-font-display,inherit);font-weight:800;font-size:20px;background:var(--m-tint);color:var(--m-ink);border:2.5px solid var(--m-line)}
+.jd-av.on{border-color:var(--m-aqua-deep);background:var(--m-aqua);color:var(--m-ink)}
+.jd-av.full{border-color:var(--m-purple);box-shadow:0 0 0 3px var(--m-cream),0 0 0 5px var(--m-purple)}
+.jd-who{min-width:0}
+.jd-who b{display:block;font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jd-who span{font-size:13.5px;color:var(--m-ink-soft)}
+.jd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.jd-chips span{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--m-tint);color:var(--m-ink)}
+.jd-msg{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:var(--m-tint);color:var(--m-ink);font-size:14px}
+.jd-link{background:none;border:0;padding:6px 0 0;font:inherit;font-size:13px;color:var(--m-muted);text-decoration:underline;cursor:pointer}
+.jd .td-btn[disabled]{opacity:.55;cursor:default}
+
+/* safety card, shown once */
+.jd-safe{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:12px;border-radius:14px;background:var(--m-tint);border:1.5px solid var(--m-aqua-deep)}
+.jd-safe>svg{width:26px;height:26px;flex:none;margin-top:2px}
+.jd-safe b{display:block;font-size:15px;margin:0 0 4px}
+.jd-safe p{font-size:13.5px;margin:0 0 10px}
+
+/* boxes: flight, nest, chirps */
+.jd-box{margin:0 0 10px;padding:12px;border-radius:14px;background:var(--m-tint)}
+.jd-box>small,.jd-flight small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--m-muted);margin:0 0 6px}
+.jd-flight{display:flex;gap:12px;align-items:center}
+.jd-birds{display:flex;flex:none}
+.jd-birds svg{width:30px;height:24px}
+.jd-birds svg+svg{margin-inline-start:-6px;transform:translateY(-6px)}
+.jd-flight b{display:block;font-family:var(--m-font-display,inherit);font-size:18px;font-weight:800;line-height:1.2}
+.jd-rest{display:block;font-size:12.5px;color:var(--m-ink-soft);margin-top:3px}
+.jd-rest.used{color:var(--m-purple-deep,var(--m-purple));font-weight:700}
+.jd-q{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;margin:0 0 6px}
+.jd-q>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jd-dots{display:flex;gap:5px;flex:none}
+.jd-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--m-line);background:var(--m-card)}
+.jd-dots i.on{background:var(--m-aqua);border-color:var(--m-aqua-deep)}
+.jd-nest p{font-size:13px;margin:6px 0 4px}
+.jd-nest.done{background:var(--m-yellow)}
+.jd-nest.done p{color:var(--m-ink);font-weight:700}
+.jd-twigs{font-size:12.5px;color:var(--m-ink-soft)}
+.jd-new{font-style:normal;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:var(--m-purple);color:#fff;letter-spacing:0;text-transform:none}
+.jd-empty{font-size:13.5px!important;margin:0!important}
+.jd-c{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 6px}
+.jd-c span{max-width:85%;padding:7px 11px;border-radius:14px 14px 14px 4px;background:var(--m-card);color:var(--m-ink);font-size:14px;line-height:1.35}
+.jd-c time{font-size:11px;color:var(--m-muted);margin:2px 4px 0}
+.jd-c.me{align-items:flex-end}
+.jd-c.me span{background:var(--m-purple);color:#fff;border-radius:14px 14px 4px 14px}
+[dir="rtl"] .jd-c span{border-radius:14px 14px 4px 14px}
+[dir="rtl"] .jd-c.me span{border-radius:14px 14px 14px 4px}
+
+/* chirp tray */
+.jd-tray{margin:0 0 6px;padding:10px;border-radius:14px;border:1.5px solid var(--m-line);background:var(--m-card)}
+.jd-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.jd-tabs::-webkit-scrollbar{display:none}
+.jd-tabs button{flex:none;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--m-line);background:var(--m-card);color:var(--m-ink);cursor:pointer}
+.jd-tabs button.on{background:var(--m-ink);color:var(--m-card);border-color:var(--m-ink)}
+.jd-phr{display:flex;flex-wrap:wrap;gap:6px}
+.jd-phr button{font:inherit;font-size:14px;text-align:start;padding:8px 12px;border-radius:14px;border:0;background:var(--m-tint);color:var(--m-ink);cursor:pointer}
+.jd-phr button:active{background:var(--m-aqua)}
+.jd-hint{font-size:13.5px!important;margin:4px 0!important}
+
+/* report */
+.jd-report{margin:6px 0 0;padding:12px;border-radius:14px;border:1.5px solid var(--m-line)}
+.jd-report b{display:block;font-size:15px;margin:0 0 4px}
+.jd-report p{font-size:13.5px}
+.jd-report .td-btn{margin:0 0 6px}
+.jd-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
