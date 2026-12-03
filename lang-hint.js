@@ -21,15 +21,13 @@
     ja: ['あなたの言語で読めます', '歯車アイコンをタップして、使いやすい言語を選んでください。', 'OK']
   };
   var CSS = '' +
-    '.mlh{position:absolute;z-index:8;width:min(272px,calc(100vw - 32px));padding:14px 16px 12px;background:#FFFBF0;color:var(--m-ink,#0B2545);' +
+    '.mlh{position:absolute;z-index:8;width:max-content;max-width:calc(100vw - 32px);padding:12px 14px 12px 18px;background:#FFFBF0;color:var(--m-ink,#0B2545);' +
       'border:2.5px solid var(--m-ink,#0B2545);border-radius:20px;box-shadow:4px 5px 0 rgba(11,37,69,.14);font:500 15px/1.45 var(--m-font,Hind,system-ui,sans-serif);' +
       'opacity:0;transform:translateY(8px) rotate(-1deg);transition:opacity .35s ease,transform .45s cubic-bezier(.3,.7,.3,1);pointer-events:auto;text-align:start}' +
     '.mlh.on{opacity:1;transform:none}' +
-    '.mlh b{display:block;font:700 17px/1.2 var(--m-font,Hind,system-ui,sans-serif);margin:0 22px 4px 0}' +
+    '.mlh b{display:block;font:700 17px/1.2 var(--m-font,Hind,system-ui,sans-serif);margin:0 30px 0 0;white-space:nowrap}' +
     '.mlh[dir=rtl] b{margin:0 0 4px 22px}' +
-    '.mlh p{margin:0 0 10px}' +
-    '.mlh-ok{font:700 14px/1 var(--m-font,Hind,system-ui,sans-serif);padding:9px 16px;border-radius:999px;border:2px solid var(--m-ink,#0B2545);background:var(--m-sun,#FFC233);color:var(--m-ink,#0B2545);cursor:pointer}' +
-    '.mlh-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--m-ink-soft,#3D5878);font:400 22px/1 system-ui,sans-serif;cursor:pointer;border-radius:50%}' +
+    '.mlh-x{position:absolute;top:50%;margin-top:-16px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--m-ink-soft,#3D5878);font:400 22px/1 system-ui,sans-serif;cursor:pointer;border-radius:50%}' +
     '.mlh[dir=rtl] .mlh-x{right:auto;left:6px}' +
     '.mlh-x:hover{background:rgba(11,37,69,.07)}' +
     '.mlh-arrow{position:absolute;right:6px;bottom:100%;width:46px;height:50px;overflow:visible;pointer-events:none;color:var(--m-ink,#0B2545)}' +
@@ -51,20 +49,19 @@
     var force = /[?&]langhint\b/.test(location.search);   // ?langhint shows it again (for checking)
     var seen = lsGet(KEY);
     if (!force && (seen === 'done' || seen === '2')) return null;
-    var t = T[lang] || T.en, rtl = lang === 'ar';
+    // 3 Dec 2026, Noor: one plain English line for everyone (a visitor who can't read the page can still read this)
+    var t = ['Change language here'], rtl = false;
     var host = gear.offsetParent || gear.parentNode, timers = [], gone = false;
 
     if (!document.getElementById('mlhCss')) { var st = document.createElement('style'); st.id = 'mlhCss'; st.textContent = CSS; document.head.appendChild(st); }
     var box = document.createElement('div');
-    box.className = 'mlh'; box.setAttribute('role', 'status'); box.setAttribute('lang', lang === 'ta' ? 'en' : lang);
+    box.className = 'mlh'; box.setAttribute('role', 'status'); box.setAttribute('lang', 'en');
     if (rtl) box.setAttribute('dir', 'rtl');
     box.innerHTML =
       '<svg class="mlh-arrow" viewBox="0 0 46 50" aria-hidden="true"><path d="M8 48 C 10 30, 18 16, 33 8"/><path d="M22 7 L 34 7 L 31 19"/></svg>' +
       '<button type="button" class="mlh-x" aria-label="Close">×</button>' +
-      '<b></b><p></p><button type="button" class="mlh-ok"></button>';
+      '<b></b>';
     box.querySelector('b').textContent = t[0];
-    box.querySelector('p').textContent = t[1];
-    box.querySelector('.mlh-ok').textContent = t[2];
     var ring = document.createElement('span'); ring.className = 'mlh-ring';
 
     function place() {
@@ -94,7 +91,6 @@
     function onGear() { hide('gear'); }
 
     box.querySelector('.mlh-x').addEventListener('click', function (e) { e.stopPropagation(); hide('x'); });
-    box.querySelector('.mlh-ok').addEventListener('click', function (e) { e.stopPropagation(); hide('ok'); });
     box.addEventListener('click', function (e) { e.stopPropagation(); });
     gear.addEventListener('click', onGear, true);
 
@@ -109,7 +105,7 @@
       ga('lang_hint_show', { lang: lang, page: opts.page || location.pathname });
     }, opts.delay == null ? 1800 : opts.delay));
 
-    return { hide: hide, lang: function (l) { if (T[l] && !gone) { t = T[l]; box.querySelector('b').textContent = t[0]; box.querySelector('p').textContent = t[1]; box.querySelector('.mlh-ok').textContent = t[2]; } } };
+    return { hide: hide, lang: function () {} };
   }
 
   window.MentellLangHint = { attach: attach, words: T };
