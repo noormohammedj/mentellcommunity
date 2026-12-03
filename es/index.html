@@ -2624,6 +2624,7 @@ window.MENTELL_API = {
   myLogs: ()=>myLogs(), istDay: o=>istDay(o), inr: n=>inr(n), plans: ()=>plans(), roadState: ()=>roadState(), roadDate: (s,m)=>roadDate(s,m),
   dateIn: (m,c)=>dateIn(m,c), monthSaved: ()=>monthSaved(), chipsFor: k=>chipsFor(k), validEmis: ()=>validEmis(), AMT: (a,b)=>AMT(a,b),
   commitEntry: (k,c,a,d,n,h)=>commitEntry(k,c,a,d,n,h), goTo: name=>go(SCREENS.indexOf(name)),
+  db: (fn,args)=>dbCall(fn,args), signedIn: ()=>!!(TRK && TRK.refresh),
   get LT(){ return LT; }, get SAVE_TARGET(){ return SAVE_TARGET; }, get cur(){ return RG.s; }, get name(){ return (TD&&TD.name) || (TRK&&TRK.name) || ''; }
 };
 function renderTracker(){
@@ -3202,5 +3203,8 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
 })();
 
 </script>
+<!-- Jodi savings buddy (/jodi/jodi.js), kept apart from the head scripts -->
+<script src="/jodi/words.js?v=1" defer></script>
+<script src="/jodi/jodi.js?v=2" data-lang="es" defer></script>
 </body>
 </html>

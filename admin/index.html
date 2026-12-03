@@ -38,6 +38,7 @@ button:disabled{opacity:.5;cursor:default}
 .tip{background:var(--surface);padding:12px;font-size:14px;margin-top:14px}
 @media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
+<script src="/jodi/words.js?v=1"></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">mentell</a><button class="link" id="out" hidden>Logout</button></header>
@@ -71,6 +72,9 @@ button:disabled{opacity:.5;cursor:default}
     <h2 id="ppH">PayPal (outside India, $2.99)</h2>
     <p class="muted small">Most PayPal buyers open on their own. Here: PayPal orders still waiting (last 7 days) and PayPal payments we could not match to anyone (last 14 days). Check the payment in your PayPal app first, then tap <b>Mark paid</b>: their plan opens on their phone within seconds.</p>
     <div id="ppList"><p class="muted small">…</p></div>
+    <h2 id="jdH">Jodi reports</h2>
+    <p class="muted small">Jodi users who blocked and reported their Jodi. Two different reports pause that person's Jodi until you decide. Below each: the last chirps between them (preset phrases only, nobody can type). <b>No problem</b> closes the report and un-pauses them; <b>Ban from Jodi</b> stops Jodi for them for good (their plan keeps working). Act within 24 hours.</p>
+    <div id="jdList"><p class="muted small">…</p></div>
     <h2 id="giftH">Free access link</h2>
     <p class="muted small">For someone who can't pay here (abroad, no UPI), goodwill, or a creator. The link opens the full money plan on their phone. No Indian number needed. Days count from the first time they open it. (The daily tracker login still needs an Indian number.)</p>
     <input id="gName" maxlength="60" placeholder="Name">
@@ -336,6 +340,28 @@ async function loadGifts(){
     });
   }catch(e){ $('#gList').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
+/* [v36, 3 Dec 2026] Jodi reports (supabase/migrations/20261203_jodi_chirps.sql). Chirp words: English copy of /jodi/words.js */
+async function loadJodi(){
+  const box = $('#jdList');
+  const W = (window.MENTELL_JODI_WORDS || {}).en || {C:{}, reasons:{}};
+  try{
+    const rows = await rpc('admin_jodi_reports', {}) || [];
+    box.innerHTML = rows.length ? '' : '<p class="muted small">No open reports.</p>';
+    rows.forEach(r => { const c = document.createElement('div'); c.className = 'card';
+      const chirps = (r.chirps || []).map(x => `<div class="small">${x.from_reported ? '<b>' + esc(r.reported_name || 'Reported') + ':</b>' : esc(r.reporter_name || 'Reporter') + ':'} ${esc(String(W.C[x.code] || ('#' + x.code)).replace('{n}', x.n == null ? '' : x.n))} <span class="muted">${esc(ago(x.at))}</span></div>`).join('') || '<p class="muted small">No chirps between them.</p>';
+      c.innerHTML = `<div class="row"><span class="name">${esc(r.reported_name || 'No name')}</span><span class="muted small">${esc(ago(r.created_at))}</span></div>
+        <div class="facts">${esc([(W.reasons[r.reason] || r.reason), 'reported by ' + (r.reporter_name || 'someone'), r.reports_total + ' report(s) in total', r.paused ? 'Jodi paused' : ''].filter(Boolean).join(' · '))}</div>
+        <div style="margin:8px 0">${chirps}</div>
+        <div class="row"><button data-a="ok">No problem</button><button data-a="ban">Ban from Jodi</button></div>`;
+      c.querySelectorAll('button').forEach(btn => btn.addEventListener('click', async e => {
+        const act = e.currentTarget.getAttribute('data-a');
+        if (act === 'ban' && !confirm('Stop Jodi for ' + (r.reported_name || 'this person') + ' for good?')) return;
+        c.querySelectorAll('button').forEach(x => x.disabled = true);
+        try{ await rpc('admin_jodi_review', {p_id:r.id, p_action:act}); loadJodi(); }catch(x){ alert(x.message); c.querySelectorAll('button').forEach(y => y.disabled = false); }
+      }));
+      box.appendChild(c); });
+  }catch(e){ box.innerHTML = /admin_jodi_reports|function/.test(e.message) ? '<p class="muted small">Jodi database step not run yet.</p>' : `<p class="err">${esc(e.message)}</p>`; }
+}
 /* [v35, 2 Dec 2026] PayPal buyers the server could not match by itself */
 async function loadPaypal(){
   const box = $('#ppList');
@@ -369,7 +395,7 @@ async function start(){
     $('#login').hidden = true; $('#app').hidden = false; $('#out').hidden = false;
     if (!ok){ $('#list').innerHTML = '<p class="tip">Indha login admin illa. Supabase SQL Editor-la indha login number-oda admin line-a run pannunga (UPLOAD-STEPS.md paarunga).</p>'; $('#stats').innerHTML = ''; return; }
     if (CAMPAIGN) $('#sheet').hidden = false;
-    load(); loadGifts(); loadPaypal();
+    load(); loadGifts(); loadPaypal(); loadJodi();
   }catch(e){ T = null; keep(); $('#login').hidden = false; $('#app').hidden = true; }
 }
 if (T) start();

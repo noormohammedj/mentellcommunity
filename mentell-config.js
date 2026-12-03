@@ -27,6 +27,9 @@ window.MENTELL_CONFIG = {
      true = everything goes back to how it was before 22 Nov 2026 (free result, then ₹99).
      /mental/ and /business/ have no paid tier, so this switch does not touch them. */
   freeTier: false,
+  /* [v36, 3 Dec 2026] JODI KURUVI (savings buddy on the tracker's Today tab, /jodi/jodi.js).
+     false = the whole Jodi card disappears on every page at once (the kill switch). Data stays in the database. */
+  jodi: true,
   /* [v16.2] Where the ₹99 is paid: the Mentell Razorpay Payment Page (full pages.razorpay.com address,
      so the phone can be pre-filled; the short link is rzp.io/rzp/bLStKNl3). The page's payment is matched
      to the buyer by phone through the Razorpay webhook. '' = pay inside the page with Razorpay Checkout. */
