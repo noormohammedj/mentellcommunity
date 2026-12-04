@@ -69,6 +69,13 @@ button:disabled{opacity:.5;cursor:default}
     <div id="sList"></div>
     </section>
 
+    <section id="waBox" hidden>
+    <h2>WhatsApp bot · Mentell number</h2>
+    <p class="small muted" id="waStats"></p>
+    <p class="muted small">Messages the bot couldn't answer. Reply from your own WhatsApp (opens ready), then tap <b>Done</b>.</p>
+    <div id="waList"></div>
+    </section>
+
     <h2 id="ppH">PayPal (outside India, $2.99)</h2>
     <p class="muted small">Most PayPal buyers open on their own. Here: PayPal orders still waiting (last 7 days) and PayPal payments we could not match to anyone (last 14 days). Check the payment in your PayPal app first, then tap <b>Mark paid</b>: their plan opens on their phone within seconds.</p>
     <div id="ppList"><p class="muted small">…</p></div>
@@ -206,8 +213,26 @@ function render(){
 async function loadNotify(){
   try{ const n = await rpc('admin_notify_stats', {}); $('#nStats').textContent = 'Automatic messages: WhatsApp ' + (n.whatsapp_on ? 'on' : 'off') + ', email ' + (n.email_on ? 'on' : 'off') + ' · sent in 24 h: ' + n.sent_today + ' · waiting: ' + n.waiting + ' · scheduled: ' + n.scheduled + ' · failed (7 days): ' + n.failed; }catch(e){}
 }
+/* [29 Nov 2026] WhatsApp bot (supabase/functions/whatsapp): stats + messages it handed to Noor */
+async function loadWa(){
+  let st; try{ st = await rpc('admin_wa_stats', {}); }catch(e){ return; }   // not set up yet: section stays hidden
+  $('#waBox').hidden = false;
+  $('#waStats').textContent = `Buyers ${st.buyers} · daily check-in on ${st.checkin_on} · checked in today ${st.checkins_today} · retry links (7 days) ${st.retries_7d}, paid after ${st.recovered_7d} · STOP ${st.opted_out} · failed (7 days) ${st.failed_7d}`;
+  const box = $('#waList'); box.innerHTML = '';
+  let rows = []; try{ rows = await rpc('admin_wa_inbox', {}) || []; }catch(e){}
+  if (!rows.length){ box.innerHTML = '<p class="muted small">Nothing waiting.</p>'; return; }
+  rows.forEach(r => {
+    const c = document.createElement('div'); c.className = 'card';
+    const when = new Date(r.at).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'});
+    c.innerHTML = `<div class="row"><div class="name">${esc(r.name || '+' + r.phone)}</div><div class="small muted">${esc(when)}</div></div>
+      <div class="msg">${esc(r.text)}</div><p class="small muted">${r.buyer ? 'Buyer' : 'Not a buyer'}${r.streak ? ' · streak ' + r.streak : ''}</p>
+      <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(r.phone)}?text=${encodeURIComponent('Hi ' + (r.name || '') + ', Noor here from Mentell. ')}">WhatsApp</a><button class="ghost" data-a="done">Done</button></div>`;
+    c.querySelector('[data-a="done"]').addEventListener('click', async e => { e.currentTarget.disabled = true; try{ await rpc('admin_wa_done', {p_phone:r.phone}); c.remove(); }catch(x){ alert(x.message); } });
+    box.appendChild(c);
+  });
+}
 async function load(){
-  loadNotify();
+  loadNotify(); loadWa();
   $('#reload').disabled = true;
   try{ ROWS = (await rpc('admin_followups', {}) || []).filter(r => !(CAMPAIGN && r.stage === 'renew')); $('#when').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'}); render(); if (SHEET && PAID) renderSheet(); }
   catch(e){ if (e.message === 'login'){ $('#app').hidden = true; $('#login').hidden = false; } else $('#list').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
