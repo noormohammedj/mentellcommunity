@@ -71,6 +71,27 @@ create policy "leads_insert" on public.<leads_table>
 > Test every change in the Supabase dashboard before and after, and confirm the
 > live site + the admin still work. RLS mistakes can silently break reads.
 
+## Live probe result (4 Dec 2026)
+
+A read-only, count-only probe was run against the live REST API using the
+**public** key (exactly what an attacker/AI would have). Findings:
+
+- `leads`, `accounts`, `buyers`, `money`, `tracker`, `tokens`, `sessions`,
+  `refunds`, `paypal` and similar names → **404**: not exposed to the public
+  REST schema at all. Good — they can't be read or enumerated with the key.
+- `orders`, `profiles`, `payments`, `logs` → reachable, but return **0 rows**
+  to the public key. RLS is filtering every row. Safe today, **but** these sit
+  in the exposed `public` schema, so RLS is the only thing protecting them —
+  keep it on, and consider revoking anon grants since the site reads via RPC.
+- The OpenAPI schema listing requires the **secret** key — nobody can
+  enumerate your tables with the public one.
+- All real reads/writes go through RPC functions (`log_lead`, `order_status`).
+
+**Bottom line: no data leak via the public key.** This SQL audit still gives the
+per-policy view (which policies, which roles) when run with dashboard access —
+worth doing once to confirm no `anon` SELECT policy exists on the reachable
+tables.
+
 ## Known state (from the repo, 4 Dec 2026)
 
 The Jodi tables (`jodi_pairs`, `jodi_status`, `jodi_days`, `jodi_chirps`,
