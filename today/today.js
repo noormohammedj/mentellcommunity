@@ -12,7 +12,7 @@
    Rules: real numbers only, colours from /mentell-theme.css, no emoji, no shaming, no cash value
    on grains, reduced motion gets a still state. Rest days live in localStorage (td_rest), so they
    are per device for now.
-   Use: <link rel="stylesheet" href="/today/today.css?v=2">
+   Use: <link rel="stylesheet" href="/today/today.css?v=3">
         <script src="/today/today.js?v=1" data-lang="ta|en|hi" defer></script>
    ===================================================================== */
 (function () {
@@ -245,7 +245,7 @@
 
   function css() {
     if (document.querySelector('link[href*="/today/today.css"]')) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/today/today.css?v=2'; document.head.appendChild(l);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/today/today.css?v=3'; document.head.appendChild(l);
   }
 
   /* ---------- game state, all derived from the logs (so every device agrees) ---------- */
@@ -257,10 +257,11 @@
       if (!l || !l.date) return; var d = String(l.date).slice(0, 10);
       var o = by[d] = by[d] || { save: 0, spend: 0, n: 0, amt: 0 };
       o[l.kind === 'spend' ? 'spend' : 'save']++; o.n++; if (l.kind !== 'spend') o.amt += (+l.amount || 0);
+      if (l.kind !== 'spend' && /^Skipped /.test(l.cat || '')) o.skip = 1;   // [v5] a nightly Skip check-in is a full day
     });
     return by;
   }
-  function dayState(o) { return !o ? null : (o.n >= 3 || (o.save && o.spend)) ? 'full' : 'half'; }
+  function dayState(o) { return !o ? null : (o.skip || o.n >= 3 || (o.save && o.spend)) ? 'full' : 'half'; }
   var MILES = { 3: 20, 7: 50, 14: 100, 21: 150, 30: 300 };
   function game() {
     var p = P(), logs = p.logs(), today = p.today(0), by = byDay(logs), rs = {};
@@ -290,7 +291,7 @@
     var week = [];
     for (var k = -6; k <= 0; k++) {
       var wd = p.today(k), ws = dayState(by[wd]);
-      week.push({ d: wd, s: ws || (rs[wd] ? 'rest' : k < 0 ? 'miss' : 'empty'), today: k === 0, dow: new Date(wd + 'T00:00:00Z').getUTCDay() });
+      week.push({ d: wd, s: ws || (rs[wd] ? 'rest' : k < 0 && logs.length && wd >= first ? 'miss' : 'empty'), today: k === 0, dow: new Date(wd + 'T00:00:00Z').getUTCDay() });
     }
     var y = p.today(-1), yMissed = !by[y] && !rs[y] && dnum(y) >= dnum(first) && logs.length > 0;
     var lvl = Math.min(5, 1 + Math.floor(logged / 6));
@@ -394,7 +395,13 @@
       return '<span class="td-d"><i class="' + w.s + (w.today ? ' now' : '') + '" title="' + w.d + '"></i>' + esc(T.week[w.dow]) + '</span>';
     }).join('');
     var pane = $('[data-pane="today"]', root);
-    pane.innerHTML =
+    /* [v5] ta/en/hi: the Today tab is the Money Audit + nightly Skip check-in (/today/skip.js). No grains or levels there. */
+    var SK = window.MentellSkip;
+    if (SK && SK.on()) pane.innerHTML = SK.html(G, { scene: '<div class="td-scene sky-' + sky() + (G.todayState === 'empty' && !free ? ' sad' : '') + '">' +
+        '<span class="td-sun" aria-hidden="true" style="top:' + Math.round(150 - Math.max(0, Math.min(100, G.pct || 0)) * 1.3) + 'px"></span>' +
+        '<div class="td-pct"><span>' + Math.round(G.pct * 100) + '<small>%</small></span><em>' + esc(T.freedom) + '</em></div>' +
+        cageSVG(G.pct, locksLeft(R), free) + birdHTML(free ? 'out' : '') + '</div>', flame: FLAME, week: '<div class="td-week" aria-label="7 days">' + weekHTML + '</div>' });
+    else pane.innerHTML =
       '<div class="td-chips"><span class="td-chip' + (G.streak ? ' on' : '') + '">' + FLAME + esc(T.streak(G.streak)) + '</span><span class="td-chip">' + GRAIN + '<b>' + G.grains + '</b> ' + esc(T.grains) + '</span></div>' +
       '<div class="td-scene sky-' + sky() + (G.todayState === 'empty' && !free ? ' sad' : '') + '">' +
         '<span class="td-sun" aria-hidden="true" style="top:' + Math.round(150 - Math.max(0, Math.min(100, G.pct || 0)) * 1.3) + 'px"></span>' +   // [v2] the sun climbs as freedom grows
@@ -549,7 +556,7 @@
 
   /* ---------- wire into the page: the page calls render() after drawing the tracker, before()/after() around each log ---------- */
   function before() { var G = game(), R = plan().R; return { g: G.grains, lvl: G.level, road: R ? R.gain : null }; }
-  function after(b, entry) { try { if (entry) reward(b, entry); } catch (e) {} }
+  function after(b, entry) { if (window.MentellToday && window.MentellToday.quiet) return; try { if (entry) reward(b, entry); } catch (e) {} }
   function boot() {
     /* the old "log yesterday" button (Progress tab) opens the new sheet */
     document.addEventListener('mentell:log-yesterday', function (e) { e.stopImmediatePropagation(); openSheet('save', true); }, true);
@@ -557,6 +564,6 @@
     if (s && s.offsetParent && window.MENTELL_API) render();
     setInterval(function () { if (root && sec && sec.offsetParent && !(sh && !sh.hidden)) render(); }, 60000);
   }
-  window.MentellToday = { v: 1, lang: LANG, render: function () { try { render(); } catch (e) { if (window.console) console.warn('today', e); } }, before: before, after: after, game: game, open: openSheet };
+  window.MentellToday = { v: 5, lang: LANG, render: function () { try { render(); } catch (e) { if (window.console) console.warn('today', e); } }, before: before, after: after, game: game, open: openSheet, rest: function (d) { var r = rests(); if (r.indexOf(d) < 0) r.push(d); lsSet('td_rest', JSON.stringify(r.slice(-60))); }, quiet: false };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

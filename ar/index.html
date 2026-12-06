@@ -46,7 +46,7 @@
 <script src="/i18n/ar.js?v=1"></script>
 <script src="/friends/friends.js?v=5" defer></script>
 <script src="/companion/companion.js?v=5" data-lang="ar" defer></script>
-<script src="/today/today.js?v=4" data-lang="ar" defer></script>
+<script src="/today/today.js?v=5" data-lang="ar" defer></script>
 <script src="/financial/intro.js?v=13" data-lang="ar" defer></script>
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=4" data-lang="ar" defer></script>
@@ -57,7 +57,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mentell-theme.css?v=2">
 <link rel="stylesheet" href="/companion/companion.css?v=3">
-<link rel="stylesheet" href="/today/today.css?v=2">
+<link rel="stylesheet" href="/today/today.css?v=3">
 <script defer src="https://cdn.jsdelivr.net/npm/motion@14.3.0/dist/motion.js"></script>
 <style>
 /* ===== Mentell Money page styles =====
@@ -2624,6 +2624,11 @@ window.MENTELL_API = {
   myLogs: ()=>myLogs(), istDay: o=>istDay(o), inr: n=>inr(n), plans: ()=>plans(), roadState: ()=>roadState(), roadDate: (s,m)=>roadDate(s,m),
   dateIn: (m,c)=>dateIn(m,c), monthSaved: ()=>monthSaved(), chipsFor: k=>chipsFor(k), validEmis: ()=>validEmis(), AMT: (a,b)=>AMT(a,b),
   commitEntry: (k,c,a,d,n,h)=>commitEntry(k,c,a,d,n,h), goTo: name=>go(SCREENS.indexOf(name)),
+  /* [v36] Money Audit + nightly Skip check-in (/today/skip.js): the plan's own numbers, and habits written back to the plan */
+  audit: ()=>({salary:+S.salary||0, emi:totEMI(), exp:totExp(), left:leftover(), expList:EXPENSES.map(e=>[e.id, e.n, +S.exp[e.id]||0]).filter(x=>x[2]>0),
+    loans:validEmis().map(l=>({type:l.type, rate:+l.rate||0, balance:+l.balance||0, emi:+l.emi||0})), otherName:S.otherName||'',
+    habits:HABITS.map(h=>{ const v=S.habits[h.id]||{}; return {id:h.id, n:h.n, other:!!h.other, f:h.f, on:!!v.on, a:+(v.a!=null?v.a:(h.a?h.a.def:1))||0, b:+(v.b!=null?v.b:h.b.def)||0, amin:h.a?h.a.min:1, amax:h.a?h.a.max:1, bmin:h.b.min, bmax:h.b.max, bstep:h.b.step, spend:habitSpend(h.id)}; })}),
+  setHabit: (id,on,a,b)=>{ if (!HB[id]) return; const v = S.habits[id] = Object.assign({}, S.habits[id]||{}); v.on = !!on; if (a!=null) v.a = +a; if (b!=null) v.b = +b; save(); },
   db: (fn,args)=>dbCall(fn,args), signedIn: ()=>!!(TRK && TRK.refresh),
   get LT(){ return LT; }, get SAVE_TARGET(){ return SAVE_TARGET; }, get cur(){ return RG.s; }, get name(){ return (TD&&TD.name) || (TRK&&TRK.name) || ''; }
 };
