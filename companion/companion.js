@@ -164,7 +164,7 @@
   function proofHTML(dark) {
     if (!COUNT) return '';
     var n = String(COUNT), d = '';
-    for (var i = 0; i < n.length; i++) d += digitHTML('0');
+    for (var i = 0; i < n.length; i++) d += digitHTML(n[i]);   // [v41] never shows 000: the real number from the start
     return '<div class="mc-proof' + (dark ? ' mc-dark' : '') + '" data-mc-n="' + n + '" role="img" aria-label="' + esc(COUNT + '+ ' + String((SC.words && SC.words[LANG]) || T.buyers).replace(/\*\*/g, '')) + '">' +
       '<div class="mc-flip" aria-hidden="true">' + d + '<b class="mc-plus">+</b></div><p class="mc-words" aria-hidden="true"><span class="pf-txt">' + words() + '</span></p></div>';
   }
@@ -186,7 +186,7 @@
     var ds = [].slice.call(box.querySelectorAll('.mc-d')), target = box.getAttribute('data-mc-n');
     function show(n, anim) { var s = String(n); while (s.length < target.length) s = '0' + s; ds.forEach(function (d, i) { setDigit(d, s[i], anim); }); }
     function finish() { show(+target, false); box.classList.add('done'); setTimeout(function () { box.classList.add('tick'); }, 600); }
-    if (reduced) return finish();
+    return finish();   // [v41] no count-up from 000
     var steps = 24, i = 0, N = +target;
     (function step() {
       i++; var t = i / steps, e = 1 - Math.pow(1 - t, 3);   // fast at first, settling on the real number
@@ -432,7 +432,7 @@
   css();
   function boot() {
     css();
-    var pw = document.getElementById('pwWhat');
+    var pw = document.getElementById('pwStoryAt') || document.getElementById('pwWhat');   // [v41] the story sits under the Pay button
     if (pw) story(pw);
     [].slice.call(document.querySelectorAll('[data-proof]')).forEach(proof);   // welcome + Rs99 screen
     arm(document);
