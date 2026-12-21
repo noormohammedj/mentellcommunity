@@ -22,7 +22,7 @@ window.MENTELL_CONFIG = {
   /* [v26, 22 Nov 2026] FREE TIER SWITCH. false = no free results anywhere (launch test):
        /financial/, /en/, /hi/: the ₹99 screen comes straight after the expenses; the 'where you
          stand' result, habits and cuts open only after paying.
-       /physical/: the FREE diet chart card is hidden; only the ₹499 plan and 1:1 training show.
+       /physical/: the FREE diet chart card is hidden; only the ₹499 plan shows.
        home page: the 'Free' labels on the Money and Body cards switch to the paid wording.
      true = everything goes back to how it was before 22 Nov 2026 (free result, then ₹99).
      /mental/ and /business/ have no paid tier, so this switch does not touch them. */
@@ -82,24 +82,7 @@ window.MENTELL_CONFIG = {
  
   /* Razorpay Payment Links (public links, not keys) */
   loanPlanPaymentLink: 'https://rzp.io/rzp/bLStKNl3',      // ₹99 Mentell plan: Razorpay Payment Page "Close EMI soon with plan" (31 Oct 2026)
-  coachingPaymentLink: 'https://rzp.io/rzp/O6mVchGk',      // coaching (quantity page). Redirect: https://mentell.co.in/financial/?coaching=1#coaching
- 
-  /* Coaching offer */
-  coachingPrice: 4999,              // used only when coachingInstalmentPrice is 0
-  coachingInstalmentPrice: 1667,    // MUST equal the per-unit price on the Razorpay page. Full price shown = this × coachingInstalments
-  coachingDays: 90,
-  coachingInstalments: 3,
-  // Value breakdown shown on the page. Set "worth" only to a TRUE number (what you charge
-  // or would charge for that part on its own). Leave it '' to show no amount.
-  coachingIncludes: [
-    { title: 'Weekly accountability', desc: '', worth: '' },
-    { title: 'Personal strategy for your numbers', desc: '', worth: '' },
-    { title: 'Expense review', desc: '', worth: '' },
-    { title: 'Loan optimisation', desc: '', worth: '' },
-    { title: 'Habit building', desc: '', worth: '' },
-    { title: 'WhatsApp support from Noor', desc: '', worth: '' },
-    { title: 'Financial wellness coaching', desc: '', worth: '' }
-  ],
+
  
   /* [v30, 30 Nov 2026] SALES PROOF: one line shown on the intro, the welcome screen and the Rs99 screen,
      in the page's language. Keep it TRUE: Razorpay showed 150+ paid Rs99 plans in November 2026.
@@ -151,20 +134,12 @@ window.MENTELL_CONFIG = {
   /* [v40] Proof inside the money funnel: ONLY entries with permission:true are shown, first name + city only,
      never a phone number. */
   funnelProof: [
-    // Noor confirmed 21 Dec 2026 that all three gave permission. First initial + city only; no savings amounts
+    // Noor confirmed 21 Dec 2026 that these people gave permission (a third, about coaching, was dropped when coaching was removed). First initial + city only; no savings amounts
     // in the funnel (results differ, nothing is guaranteed).
     { name: 'K., Chennai', ta: 'Leak calculator paathu shock aayitten, evalo kaasu waste pannitu irundhu irukkean. Thanks bro.', permission: true },
-    { name: 'M., Madurai', ta: 'En husband-ku nerya loan irukku, enna panna-nu theriyaama irundhom. Coaching neriya help pannudhu, ippo nimmadhiya thoongaraaru.', permission: true },
     { name: 'A., Coimbatore', ta: 'Eppo paaru tension-aave irukkum, ippo dhaan konjam nimmadhiya irukku.', permission: true }
   ],
 
-  /* Real reviews ONLY, with the person's permission. Empty = review section hidden.
-     Example: { name: 'Karthik, Chennai', text: '...', saved: '₹1,800/month' } */
-  reviews: [
-    { name: 'Karthik, Chennai', text: 'Leak calculator paathu shock aayitten, evalo kaasu waste pannitu irundhu irukkean, Thanks Bor', saved: '₹3,709/month' },
-    { name: 'MathiMagil, Madurai', text: 'en husband ku nerila loan irukku bro, adha enna panna nu theyriyama irundhom, unga 1:1 coaching neriya help pannuthu, he is able to sleep peacefully now.', saved: '₹6,800/month' },
-    { name: 'Aarthi, Coimbatore', text: 'eppo paaru tension aavae irukkum, ippo dhan konjam nimadhiya irukku.', saved: '₹2,500/month' }
-  ],
  
   /* ₹99 payment check + "Restore my plan" (/financial/). Paste the /exec URL of the
      SEPARATE 'Mentell Payments Endpoint' script here (see PAYMENTS-SETUP.md).
@@ -185,7 +160,7 @@ window.MENTELL_CONFIG = {
   /* Products sold through Razorpay Payment Links, keyed by the link's last part.
      Used by the analytics layer below to send begin_checkout / purchase with the
      right ₹ value on pages that don't track payments themselves (/physical/).
-     financial.html tracks its own ₹99 / coaching payments, so they are not listed.
+     financial.html tracks its own ₹99 payments, so it is not listed.
      If you change a price on Razorpay, change it here too. */
   analyticsProducts: {
     'jfq9RaF': { id: 'diet_plan_499', name: 'Custom Diet Chart', price: 499, page: 'physical' }
