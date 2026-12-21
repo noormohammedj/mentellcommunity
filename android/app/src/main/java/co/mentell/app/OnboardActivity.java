@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /** First run: pick a language, meet Kuruvi, add loans (or skip). */
@@ -19,7 +20,7 @@ public class OnboardActivity extends BaseActivity {
     }
 
     private void languageStep() {
-        TextView mark = Ui.text(this, "Mentell", 34, 800, Ui.PURPLE);
+        LinearLayout mark = Ui.brand(this, 46);
         mark.setGravity(Gravity.CENTER);
         page.addView(mark, Ui.lpMargin(this, -1, -2, 40));
         TextView q = Ui.text(this, "Choose your language\nமொழியைத் தேர்ந்தெடுக்கவும் · भाषा चुनें", 17, 600, Ui.INK);
@@ -38,6 +39,7 @@ public class OnboardActivity extends BaseActivity {
     }
 
     private void introStep() {
+        page.addView(Ui.brand(this, 30));
         kuruvi = new KuruviView(this);
         kuruvi.setTapLines(getResources().getStringArray(R.array.kuruvi_tap));
         kuruvi.setState(1, Freedom.BARS, true, false);

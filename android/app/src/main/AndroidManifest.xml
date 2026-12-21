@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- v1 asks for only these. No internet, no contacts, no SMS (SMS is phase 2, a separate build). -->
+    <!-- v1.2 (Dec 2026): INTERNET for the Mentell API (account, sync, Google Play purchase check). Google Play Billing adds
+         com.android.vending.BILLING itself. No contacts, no SMS (SMS is phase 2, a separate build). -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="true"
+        android:usesCleartextTraffic="false"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
@@ -28,6 +31,7 @@
         <activity android:name=".OnboardActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".LoansActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".SettingsActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".PlanActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
 
         <receiver android:name=".Reminders$Receiver" android:exported="false">
             <intent-filter>

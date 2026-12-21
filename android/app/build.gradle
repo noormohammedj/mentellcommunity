@@ -16,8 +16,8 @@ android {
         applicationId 'in.co.mentell.app'   // permanent once uploaded to Play
         minSdk 26
         targetSdk 36                         // Play requires API 36 for new apps from 31 Aug 2026
-        versionCode 2
-        versionName '1.1.0'
+        versionCode 3
+        versionName '1.2.0'
     }
 
     signingConfigs {
@@ -53,4 +53,9 @@ android {
         // Lint needs extra SDK data; keep release builds from failing on a missing lint jar.
         checkReleaseBuilds false
     }
+}
+
+dependencies {
+    // Google Play Billing (Rs99 plan inside the app; the purchase is checked on the server, see supabase/functions/api/play.ts)
+    implementation 'com.android.billingclient:billing:9.2.1'
 }

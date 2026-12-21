@@ -69,6 +69,7 @@ public abstract class BaseActivity extends Activity {
         }
         TextView t = Ui.text(this, title, 24, 800, Ui.INK);
         row.addView(t, Ui.weight(1));
+        row.addView(Ui.logo(this, 34));   // the Mentell mark on every screen
         page.addView(row);
         page.addView(Ui.gap(this, 14));
     }

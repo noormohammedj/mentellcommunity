@@ -47,7 +47,7 @@
     <string name="kuruvi_out">You logged today! The door is open, I am out!</string>
     <string name="loans_title">Your loans</string>
     <string name="loans_intro">Each loan is one padlock on Kuruvi’s cage. Type what is still left to pay today; update it whenever you like.</string>
-    <string name="loans_privacy">Mentell is a tracker. It does not lend money, and nothing here leaves your phone.</string>
+    <string name="loans_privacy">Mentell is a tracker. It does not lend money. Your loans stay on this phone.</string>
     <string name="loan_add">Add a loan</string>
     <string name="loan_edit">Edit loan</string>
     <string name="loan_name">Name</string>
@@ -65,7 +65,7 @@
     <string name="intro_title">Kuruvi is locked in your loan cage.</string>
     <string name="intro_add">Add my loans</string>
     <string name="intro_skip">Start without loans</string>
-    <string name="intro_note">Free. Works offline. Your money data never leaves this phone.</string>
+    <string name="intro_note">Your EMI-free date is free. Loans stay on this phone. The daily tracker is part of the ₹99 plan.</string>
     <string name="set_language">LANGUAGE</string>
     <string name="set_currency">CURRENCY</string>
     <string name="set_currency_note">Your numbers stay the same, only the money sign changes.</string>
@@ -77,7 +77,7 @@
     <string name="set_sound_h">SOUND</string>
     <string name="set_sound">Kuruvi’s chirps and sounds</string>
     <string name="set_data">YOUR DATA</string>
-    <string name="set_data_body">Loans and entries are stored only on this phone. Mentell has no server copy, so uninstalling the app or tapping Delete removes them.</string>
+    <string name="set_data_body">Loans stay only on this phone. With the ₹99 plan, your saves and spends are also kept in your Mentell account (the same as on mentell.co.in), so a new phone gets them back. Delete removes everything from this phone; to delete your account too, open mentell.co.in/delete-account.</string>
     <string name="set_privacy">Privacy policy</string>
     <string name="set_wipe">Delete all my data</string>
     <string name="set_wipe_q">Delete every loan and entry on this phone? This cannot be undone.</string>
@@ -266,4 +266,35 @@
         <item>prepay</item>
         <item>noor</item>
     </string-array>
+
+    <!-- 22 Dec 2026: Rs99 plan in the app (Google Play Billing) and the Mentell account -->
+    <string name="nav_plan">Plan</string>
+    <string name="lock_title">Daily tracker: ₹99 for 30 days</string>
+    <string name="lock_body">Log every save in one tap, keep your streak, and watch Kuruvi get out of the cage. One payment, no auto-debit. Works here and on mentell.co.in.</string>
+    <string name="lock_cta">See the ₹99 plan</string>
+    <string name="plan_title">Mentell plan</string>
+    <string name="plan_active">Your plan is active until %1$s.</string>
+    <string name="plan_forever">Your plan is active.</string>
+    <string name="plan_ended">Your 30 days ended on %1$s. Renew to keep tracking.</string>
+    <string name="plan_offer">₹99 once for 30 days. No auto-debit, it does not renew by itself. The same plan opens on mentell.co.in.</string>
+    <string name="plan_name">Your name</string>
+    <string name="plan_phone">WhatsApp number</string>
+    <string name="plan_buy">Pay %1$s with Google Play</string>
+    <string name="plan_buy_plain">Pay with Google Play</string>
+    <string name="plan_working">One moment…</string>
+    <string name="plan_paid">Paid. Your tracker is open.</string>
+    <string name="plan_pending">Payment is still pending with your bank. The plan opens on its own when it completes.</string>
+    <string name="plan_cancelled">Payment cancelled. Nothing was charged.</string>
+    <string name="plan_failed">That did not work (%1$s). Please try again, or WhatsApp Noor.</string>
+    <string name="plan_bad_phone">Please type your 10-digit WhatsApp number.</string>
+    <string name="plan_restore_title">Paid on mentell.co.in already?</string>
+    <string name="plan_restore_body">Type the number and the email you gave on the Razorpay page. Your plan and tracker open here.</string>
+    <string name="plan_email">Email on the Razorpay receipt</string>
+    <string name="plan_restore">Open my plan</string>
+    <string name="plan_restore_none">No paid plan found for that number and email.</string>
+    <string name="plan_signed_in">Signed in as %1$s</string>
+    <string name="plan_sync">Sync now</string>
+    <string name="plan_synced">Synced %1$s</string>
+    <string name="plan_sign_out">Sign out on this phone</string>
+    <string name="plan_refund">Refunds for Google Play payments: Google Play, Order history.</string>
 </resources>
