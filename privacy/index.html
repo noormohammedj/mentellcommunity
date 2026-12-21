@@ -29,6 +29,10 @@ table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
 td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
 th{font-weight:700}
 a{color:var(--ink)}
+.sum{border:2px solid var(--ink);padding:14px 16px;margin:18px 0 26px}
+.sum h2{margin:0 0 8px;font-size:22px}.sum ul{margin:0 0 12px}.sum li{margin:4px 0}
+.sum .ta{font-family:'Hind Madurai','Noto Sans Tamil','Hind',system-ui,sans-serif}
+.sum hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 </style>
 <link rel="canonical" href="https://mentell.co.in/privacy/">
 <meta name="robots" content="index,follow">
@@ -45,35 +49,61 @@ a{color:var(--ink)}
 <header class="top"><a href="/">mentell</a></header>
 <main>
 <h1>Privacy policy</h1>
-<p class="small">Mentell website (mentell.co.in) and the Mentell Android app. Last updated 3 December 2026.</p>
+<p class="small">Mentell website (mentell.co.in) and the Mentell Android app. Last updated 21 December 2026.</p>
 
 <p>Mentell is run by Noor Mohammed J, Tamil Nadu, India (contact: WhatsApp <a href="https://wa.me/919629843122">+91 96298 43122</a>, email <a href="mailto:noormohammed.j@gmail.com">noormohammed.j@gmail.com</a>). This page says, in plain words, what we keep about you, why, where, and how you remove it. We follow India's Digital Personal Data Protection Act, 2023.</p>
+
+<section class="sum" id="summary" aria-labelledby="sumH">
+<h2 id="sumH">Short version / சுருக்கம்</h2>
+<ul lang="ta-Latn">
+<li>Calculator-la neenga podra EMI, salary, selavu: indha phone-la mattum save aagum.</li>
+<li>Plan vaanga peyar + WhatsApp kudutha apram: peyar, number, salary, EMI, selavu Mentell database-ku (Supabase, Mumbai) varum. Plan save panna, Noor help panna mattum.</li>
+<li>WhatsApp: plan link, receipt, help messages (service). Offer / video messages neenga tick panna mattum. "STOP" anuppunaa niruthuvom.</li>
+<li>Google Analytics-ku peyar, number, amount pogaadhu. Reel / link source mattum.</li>
+<li>Delete panna: WhatsApp-la "DELETE" anuppunga, illa <a href="/delete-account/">delete page</a>.</li>
+</ul>
+<hr>
+<ul lang="ta" class="ta">
+<li>கணக்கீட்டில் நீங்கள் போடும் EMI, சம்பளம், செலவுகள்: இந்த ஃபோனில் மட்டும் சேமிக்கப்படும்.</li>
+<li>திட்டம் வாங்க பெயர் + WhatsApp கொடுத்த பிறகு: பெயர், எண், சம்பளம், EMI, செலவுகள் Mentell database-க்கு (Supabase, மும்பை) வரும். திட்டத்தை சேமிக்கவும் Noor உதவவும் மட்டும்.</li>
+<li>WhatsApp: திட்ட லிங்க், ரசீது, உதவி செய்திகள் (சேவை). ஆஃபர் / வீடியோ செய்திகள் நீங்கள் டிக் செய்தால் மட்டும். "STOP" அனுப்பினால் நிறுத்துவோம்.</li>
+<li>Google Analytics-க்கு பெயர், எண், தொகை போகாது. ரீல் / லிங்க் மூலம் மட்டும்.</li>
+<li>நீக்க: WhatsApp-ல் "DELETE" அனுப்புங்கள், அல்லது <a href="/delete-account/">நீக்கும் பக்கம்</a>.</li>
+</ul>
+<p class="small">The full policy in English is below and is the version that applies.</p>
+</section>
 
 <h2>What we keep, and why</h2>
 <table>
 <tr><th>What</th><th>Why</th></tr>
-<tr><td>Your name and WhatsApp number</td><td>Your login, and so Noor can help you with your plan on WhatsApp.</td></tr>
+<tr><td>Calculator answers before you give your name (EMIs, salary, expenses, habits)</td><td>Saved <b>only in your browser</b> (localStorage) so a refresh does not lose them. Nothing is sent to us at this point.</td></tr>
+<tr><td>Your name and WhatsApp number, with your calculator answers, when you continue on the ₹99 screen</td><td>Sent to Mentell's database so we can open your plan after payment, send your plan link and receipt, and so Noor can help on WhatsApp. This happens even if you do not finish paying, so Noor can send you a link to pick up where you left off. If you do not want that, message "DELETE" and we remove it.</td></tr>
+<tr><td>WhatsApp consent</td><td><b>Service messages</b> (plan link, receipt, payment help, renewal reminder) are part of the plan you ask for. <b>Marketing messages</b> (new videos, offers) are sent only if you tick that box on the ₹99 screen. Reply "STOP" any time to end either.</td></tr>
+<tr><td>Your name and WhatsApp number (tracker account)</td><td>Your login, and so Noor can help you with your plan on WhatsApp.</td></tr>
 <tr><td>Your password</td><td>Only a scrambled (hashed) form, so we can check it. Nobody at Mentell can read it.</td></tr>
 <tr><td>Your money plan: EMIs, salary, house expenses, habits</td><td>To work out your EMI-free date and saving plan, and to show it on your other phone or the website.</td></tr>
-<tr><td>Daily tracker entries ("I saved", "I spent")</td><td>Your streak, monthly total and the 50% launch offer.</td></tr>
+<tr><td>Daily tracker entries ("I saved", "I spent")</td><td>Your streak, monthly total and the "save ₹2,000 in a month, next 30 days free" reward.</td></tr>
 <tr><td><b>Jodi (savings buddy)</b>, only if you invite a friend or accept an invite: your first name, whether you logged today, the dates you logged in the last week (never amounts), your streak, freedom % and level, your time zone and language, and the chirps you two send (ready-made phrases only; nobody can type messages, numbers or links)</td><td>So you and your one jodi can see each other's progress, fly together and cheer each other on. Your jodi never sees amounts, loans, categories or your number. Tap "Stop sharing" any time to end it, or "Block or report" to end it for good. Chirps are deleted after 90 days. If you report a jodi, we keep the report and the chirps between you for up to 1 year to keep Jodi safe. Mentell never collects, pools or pays out money between users. Jodi is for adults (18+).</td></tr>
 <tr><td><b>Payments the app reads from notifications</b> (Android app, only if you turn on Notification access): amount, who it was paid to / received from, time, which app or bank sent it, the UPI reference</td><td>To ask you "where did this money go?" and show your month by section. We read only payment apps (PhonePe, Google Pay, Paytm, BHIM and similar) and bank SMS notifications. We do not read chats, WhatsApp, emails or OTPs, and we never ask for your bank password, PIN or account number.</td></tr>
 <tr><td>Body and mind check answers</td><td>Worked out on your phone to show your result. Not sent to us unless you choose to share it.</td></tr>
 <tr><td>Payments you make to Mentell (money plan etc.)</td><td>Through Razorpay in India and PayPal outside India. We receive the payment record (amount, date, your number); we never see your card or UPI PIN.</td></tr>
-<tr><td>Website usage (pages visited, buttons tapped)</td><td>Google Analytics, to improve the site. It does not receive your name, number or money numbers.</td></tr>
+<tr><td>Website usage (pages visited, buttons tapped, which reel or link you came from, a random device id)</td><td>Google Analytics and Mentell's own funnel log, to see which videos help people and to improve the site. They never receive your name, number, salary, EMI or savings amounts; at most a rough range such as "EMI 40–49% of salary".</td></tr>
 </table>
 
 <h2>Where it is kept</h2>
-<p>On your phone, and in Mentell's database on Supabase (a cloud database service), protected so that each person can see only their own data (plus the few progress details your jodi shares with you, if you have one). We do not sell your data, and we do not share it with anyone for advertising. Service providers who run parts of Mentell for us: Supabase (database and login), Razorpay (payments), Google (website analytics, Play Store).</p>
+<p>On your phone, and in Mentell's database on Supabase (a cloud database service), protected so that each person can see only their own data (plus the few progress details your jodi shares with you, if you have one). We do not sell your data, and we do not share it with anyone for advertising. Service providers who run parts of Mentell for us: Supabase (database and login, servers in Mumbai, India), Razorpay (payments in India; the Money Plan payment page shows "Mentell", registered business name Mentell Community), PayPal (payments outside India), Google (website analytics, Play Store), Meta (WhatsApp, when you message us).</p>
 
 <h2>How long</h2>
-<p>As long as you have an account. When you delete your account, everything about you is removed: login, profile, plan, tracker, caught payments. Records of payments you made to Mentell are kept as accounting requires, with your name and number removed.</p>
+<p>Calculator answers that never left your phone: until you clear your browser. Name, number and plan from the ₹99 screen when you did not buy: until you ask us to delete them (we will add an automatic clean-up; until then, just ask). Account data: as long as you have an account. When you delete your account, everything about you is removed: login, profile, plan, tracker, caught payments. Records of payments you made to Mentell are kept as accounting requires, with your name and number removed.</p>
 
 <h2>Your choices</h2>
 <ul>
 <li><b>Turn off payment reading</b> any time: Android Settings → Notifications → Device &amp; app notifications (Notification access) → Mentell → off.</li>
 <li><b>Delete your account</b>: in the app, Account → Delete my account. Or see <a href="/delete-account/">delete your account</a> (works without the app).</li>
 <li><b>Get a copy</b> of your data or correct it: WhatsApp us; we reply within 7 days.</li>
+<li><b>Delete without an account</b> (you only reached the ₹99 screen): WhatsApp "DELETE" from the same number; we remove your name, number and answers within 7 days.</li>
+<li><b>Stop WhatsApp messages</b>: reply "STOP".</li>
+<li>We never ask for an OTP, UPI PIN, card number or bank password, on WhatsApp or anywhere else. Anyone who does is not Mentell.</li>
 </ul>
 
 <h2>Children</h2>

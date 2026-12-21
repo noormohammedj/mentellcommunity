@@ -69,6 +69,13 @@ button:disabled{opacity:.5;cursor:default}
     <div id="sList"></div>
     </section>
 
+    <h2 id="fnH">Funnel by source (last 14 days)</h2>
+    <p class="muted small">From /mentell-funnel.js (no names or numbers). Unique phones at each step, per day and per source / reel. "Paid (Razorpay)" is the real captured count from the payments table, to check the page events. Needs supabase/migrations/20261221_funnel.sql run once.</p>
+    <div class="acts"><select id="fnDays" style="font:inherit;padding:10px;border:2px solid var(--ink)"><option value="1">Today</option><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select><button class="ghost" id="fnCsv">Download CSV</button></div>
+    <div id="fnList" style="overflow-x:auto"><p class="muted small">…</p></div>
+    <h2 id="rwH">Earned 30 free days</h2>
+    <p class="muted small">Tracker members who saved and logged ₹2,000+ in a month (this month or last). Tap "Make gift link" to fill the free-access form below with 30 days, then send it.</p>
+    <div id="rwList"><p class="muted small">…</p></div>
     <h2 id="ppH">PayPal (outside India, $2.99)</h2>
     <p class="muted small">Most PayPal buyers open on their own. Here: PayPal orders still waiting (last 7 days) and PayPal payments we could not match to anyone (last 14 days). Check the payment in your PayPal app first, then tap <b>Mark paid</b>: their plan opens on their phone within seconds.</p>
     <div id="ppList"><p class="muted small">…</p></div>
@@ -389,13 +396,53 @@ async function loadPaypal(){
       box.appendChild(c); });
   }catch(e){ box.innerHTML = /admin_paypal_pending|function/.test(e.message) ? '<p class="muted small">PayPal database step not run yet.</p>' : `<p class="err">${esc(e.message)}</p>`; }
 }
+/* [v40, 21 Dec 2026] funnel report + "next 30 days free" winners (supabase/migrations/20261221_funnel.sql) */
+let FN = [];
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 + '%' : '-';
+async function loadFunnel(){
+  const box = $('#fnList'), days = +$('#fnDays').value || 14;
+  try{
+    const r = await rpc('admin_funnel_daily', {p_days:days}) || {};
+    FN = r.rows || []; const paid = r.paid_db || {};
+    if (!FN.length){ box.innerHTML = '<p class="muted small">No funnel events yet.</p>'; return; }
+    const bySrc = {};
+    FN.forEach(x => { const k = x.src + (x.reel ? ' · ' + x.reel : ''); const t = bySrc[k] = bySrc[k] || {visitors:0, starts:0, results:0, leads:0, paywall:0, checkouts:0, payments:0, refunds:0};
+      Object.keys(t).forEach(c => t[c] += +x[c] || 0); });
+    const cols = ['visitors','starts','results','leads','paywall','checkouts','payments','refunds'];
+    const head = '<tr><th>Source · reel</th>' + cols.map(c => `<th>${c}</th>`).join('') + '<th>visit→pay</th><th>sales / 1,000 visits</th></tr>';
+    const body = Object.keys(bySrc).sort((a, b) => bySrc[b].visitors - bySrc[a].visitors).map(k => { const t = bySrc[k];
+      return `<tr><td>${esc(k)}</td>${cols.map(c => `<td>${t[c]}</td>`).join('')}<td>${pct(t.payments, t.visitors)}</td><td>${t.visitors ? Math.round(t.payments / t.visitors * 1000) : '-'}</td></tr>`; }).join('');
+    const dayRows = Object.keys(FN.reduce((o, x) => (o[x.day] = 1, o), {})).sort().reverse().map(d => { const rs = FN.filter(x => x.day === d), sum = c => rs.reduce((a, x) => a + (+x[c] || 0), 0);
+      return `<tr><td>${esc(d)}</td>${cols.map(c => `<td>${sum(c)}</td>`).join('')}<td>${pct(sum('payments'), sum('visitors'))}</td><td>${esc(paid[d] || 0)}</td></tr>`; }).join('');
+    box.innerHTML = `<table class="small" style="border-collapse:collapse;width:100%"><thead>${head}</thead><tbody>${body}</tbody></table>
+      <p class="small"><b>By day</b></p><table class="small" style="border-collapse:collapse;width:100%"><thead><tr><th>Day</th>${cols.map(c => `<th>${c}</th>`).join('')}<th>visit→pay</th><th>Paid (Razorpay)</th></tr></thead><tbody>${dayRows}</tbody></table>`;
+  }catch(e){ box.innerHTML = /admin_funnel_daily|function/.test(e.message) ? '<p class="muted small">Funnel database step not run yet (supabase/migrations/20261221_funnel.sql).</p>' : `<p class="err">${esc(e.message)}</p>`; }
+}
+$('#fnDays').addEventListener('change', loadFunnel);
+$('#fnCsv').addEventListener('click', () => {
+  const cols = ['day','src','reel','visitors','starts','results','leads','paywall','checkouts','payments','failed','refunds','wa_clicks'];
+  const csv = [cols.join(',')].concat(FN.map(x => cols.map(c => '"' + String(x[c] ?? '').replace(/"/g, '""') + '"').join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'mentell-funnel.csv'; a.click();
+});
+async function loadWinners(){
+  const box = $('#rwList');
+  try{
+    const rows = await rpc('admin_reward_winners', {}) || [];
+    box.innerHTML = rows.length ? '' : '<p class="muted small">Nobody yet this month.</p>';
+    rows.forEach(w => { const c = document.createElement('div'); c.className = 'card';
+      c.innerHTML = `<div class="row"><span class="name">${esc(w.name || 'No name')}</span><span class="muted small">${esc(w.month)} · saved ₹${esc(Number(w.saved).toLocaleString('en-IN'))}</span></div>
+        <div class="acts"><button class="ghost" data-a="gift">Make gift link (30 days)</button></div>`;
+      c.querySelector('[data-a="gift"]').addEventListener('click', () => { $('#gName').value = w.name || ''; $('#gContact').value = w.phone ? '+' + w.phone : ''; $('#gDays').value = '30'; $('#gReason').value = 'Saved Rs2,000 in ' + w.month + ' (30 free days reward)'; $('#giftH').scrollIntoView({behavior:'smooth'}); });
+      box.appendChild(c); });
+  }catch(e){ box.innerHTML = /admin_reward_winners|function/.test(e.message) ? '<p class="muted small">Funnel database step not run yet.</p>' : `<p class="err">${esc(e.message)}</p>`; }
+}
 async function start(){
   try{
     const ok = await rpc('am_admin', {});
     $('#login').hidden = true; $('#app').hidden = false; $('#out').hidden = false;
     if (!ok){ $('#list').innerHTML = '<p class="tip">Indha login admin illa. Supabase SQL Editor-la indha login number-oda admin line-a run pannunga (UPLOAD-STEPS.md paarunga).</p>'; $('#stats').innerHTML = ''; return; }
     if (CAMPAIGN) $('#sheet').hidden = false;
-    load(); loadGifts(); loadPaypal(); loadJodi();
+    load(); loadGifts(); loadPaypal(); loadJodi(); loadFunnel(); loadWinners();
   }catch(e){ T = null; keep(); $('#login').hidden = false; $('#app').hidden = true; }
 }
 if (T) start();

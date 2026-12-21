@@ -42,6 +42,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mentell Money: EMI-free plan","url":"https://mentell.co.in/en/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","description":"See when your loans end at your current pace, in 3 minutes. Then get a step-by-step plan to close them faster: which loan to pay first, what to cut, and a 30-day tracker.","image":"https://mentell.co.in/og/kuruvi-en-v1.jpg","publisher":{"@type":"Organization","@id":"https://mentell.co.in/#org","name":"Mentell","url":"https://mentell.co.in/","logo":"https://mentell.co.in/icon-512.png","sameAs":["https://www.instagram.com/mentell.community/","https://www.youtube.com/@Noormohammed.j"]}}</script>
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
+<script src="/mentell-offer.js?v=1"></script>
 <script src="/friends/friends.js?v=5" defer></script>
 <script src="/companion/companion.js?v=5" data-lang="en" defer></script>
 <script src="/today/skip-words.js?v=1" defer></script>
@@ -639,8 +640,8 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 <section class="scr form" data-s="join" aria-labelledby="jTitle">
   <h2 id="jTitle">Track it daily</h2>
   <div class="offer" id="jOffer">
-    <div class="big save">50% off</div>
-    <p>In one month, save <b class="saveTarget">₹2,000</b> and log it here. When the Mentell app launches, your subscription is <b>half price</b>. That is real money you save.</p>
+    <div class="big save" id="jOfferBig"></div>
+    <p id="jOfferTxt"></p>
   </div>
   <p class="lede" style="margin-bottom:6px">Log what you save or spend every day. Keep the fire on and your EMIs end sooner.</p>
   <div class="fld" id="jNameF"><label for="jName">Name</label><input class="txt" id="jName" autocomplete="name" maxlength="40"></div>
@@ -1339,7 +1340,7 @@ function go(i, opts){
   $('#count').textContent = i===0 ? '' : `${i} / ${real}`;
   $('#prog').style.width = (i/(SCREENS.length-1)*100)+'%';
   strip(i>=3 && !['calm','pdf','join','tracker'].includes(name));
-  if (name==='body_mind') NEXT_LABEL.body_mind = TRACKER_URL ? (hasSession() ? 'Open my tracker' : 'Track daily, get 50% off') : 'Get my PDF';
+  if (name==='body_mind') NEXT_LABEL.body_mind = TRACKER_URL ? (hasSession() ? 'Open my tracker' : window.MentellOffer.reward('en','label')) : 'Get my PDF';
   $('#back').style.display = (i===0 || name==='tracker') ? 'none' : '';
   const nx = $('#next'); nx.style.display = (name==='pdf' || name==='paywall') ? 'none' : ''; nx.textContent = NEXT_LABEL[name] || 'Next';
   const wsb = $('#wStart'); if (wsb && name==='welcome'){ nx.style.display = 'none'; wsb.textContent = (NEXT_LABEL.welcome || 'Start') + ' →'; }   // [v28] one Start, under the headline
@@ -1562,7 +1563,7 @@ function openCheckout(o){
     const rzp = new Razorpay({
       key:o.key_id, order_id:o.razorpay_order_id, amount:o.amount, currency:o.currency, name:'Mentell', description:o.description,
       prefill:{name:LEAD.name, contact:'+'+LEAD.phone}, notes:{mentell_order:o.order_id}, theme:{color:'#000000'},
-      image:'https://mentell.co.in/apple-touch-icon.png',   // Mentell's logo on the sheet (the Razorpay account's own logo is thedayzero's)
+      image:'https://mentell.co.in/apple-touch-icon.png',   // Mentell's logo on the sheet
       handler:r=>resolve({ok:true, r}), modal:{ondismiss:()=>resolve({dismissed:true}), confirm_close:true}
     });
     rzp.on('payment.failed', e=>resolve({failed:true, why:(e && e.error ? [e.error.reason, e.error.description].join(' ') : '')}));
@@ -2251,7 +2252,7 @@ $('#iosCopy').addEventListener('click', async ()=>{
    Account = WhatsApp number + password, on Supabase since v19 (Edge Function "account",
    tracker_* database functions). Off when CFG.tracker is false.
    Entries are saved on the phone first, then sent; if the network fails they wait
-   in a queue and go next time. The server decides streak, month total and 50% off. */
+   in a queue and go next time. The server decides streak and month total; the reward is 30 free days (mentell-offer.js). */
 const TRK_KEY = 'mentell_trk', TRK_DATA = 'mentell_trk_data', TRK_Q = 'mentell_trk_queue';
 const SAVE_TARGET = AMT(2000, 50), MIN_FIRE = AMT(20, 1);
 let TRK = null, TD = null, joinMode = 'signup', entryKind = 'save';
@@ -2532,8 +2533,8 @@ function monthSaved(){ const m = istDay(0).slice(0,7); return myLogs().filter(l=
 function nudge(justSaved){
   const h = new Date().getHours(), name = (TD&&TD.name)||LEAD.name||'', st = localStreak(), today = sumDay(istDay(0),'save');
   const left = Math.max(0, SAVE_TARGET - monthSaved());
-  if (justSaved) return [`Great, ${name}! ${inr(justSaved)} stays in your pocket. Fire on.`, `${st} days on fire. This is how the EMI balance falls.`, left ? `Save ${inr(left)} more to unlock 50% off.` : '50% off unlocked. Don’t let the fire go out.'][Math.floor(Math.random()*3)];
-  if (TD && TD.qualified && today) return 'Fire on today too. 50% off is already yours.';
+  if (justSaved) return [`Great, ${name}! ${inr(justSaved)} stays in your pocket. Fire on.`, `${st} days on fire. This is how the EMI balance falls.`, left ? window.MentellOffer.reward('en','left',inr(SAVE_TARGET),inr(left)) : window.MentellOffer.reward('en','done')][Math.floor(Math.random()*3)];
+  if (TD && TD.qualified && today) return window.MentellOffer.reward('en','today');
   if (today) return h<17 ? `${inr(today)} saved today. One more chance this evening.` : `${inr(today)} saved today. See you tomorrow morning.`;
   if (sumDay(istDay(-1),'save') < MIN_FIRE){   // [v28] missed yesterday: logging it keeps the streak
     let n = 0; for (let d = -2; sumDay(istDay(d),'save') >= MIN_FIRE; d--) n++;
@@ -2645,8 +2646,7 @@ function renderTracker(){
   renderWell();
   $('#tMonth').textContent = inr(ms) + ' / ' + inr(SAVE_TARGET);
   $('#tMeter').style.width = Math.min(100, ms/SAVE_TARGET*100) + '%';
-  $('#tOffer').innerHTML = q ? '<b>50% off unlocked.</b> Half-price subscription when the Mentell app launches. Saved on your number.'
-    : `Save and log <b>${inr(SAVE_TARGET)}</b> this month for <b>50% off</b> the Mentell app subscription. ${inr(Math.max(0,SAVE_TARGET-ms))} to go.`;
+  $('#tOffer').innerHTML = q ? window.MentellOffer.reward('en','qualified') : window.MentellOffer.reward('en','goal',inr(SAVE_TARGET),inr(Math.max(0,SAVE_TARGET-ms)));
   $('#tSaved').textContent = inr(sumDay(istDay(0),'save')); $('#tSpent').textContent = inr(sumDay(istDay(0),'spend'));
   let cells = '';
   for (let d=-13; d<=0; d++){ const day = istDay(d), s = sumDay(day,'save'); cells += `<span class="day ${s>=MIN_FIRE?'lit':''}" title="${day}">${s>=MIN_FIRE?FLAME:''}<i>${+day.slice(8)}</i></span>`; }
@@ -3163,6 +3163,7 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
   // [v23] phone boxes with country codes, ₹99 / $2, country + language switches
   ['#lPhone','#pwPhone','#rsPhone','#jPhone'].forEach(phoneBox); showPrices();
   $$('.big, #tSaved, #tSpent').forEach(e=>{ if (e.textContent.trim()==='₹0') e.textContent = inr(0); });
+  { const jb=$('#jOfferBig'), jt=$('#jOfferTxt'); if (jb) jb.textContent = window.MentellOffer.reward('en','big'); if (jt) jt.innerHTML = window.MentellOffer.reward('en','join',inr(SAVE_TARGET)); }   // [v40] 30 free days reward
   $$('.saveTarget').forEach(e=>e.textContent = inr(SAVE_TARGET));
   const wl = document.querySelector('.scr[data-s="welcome"]');
   if (wl) wl.insertAdjacentHTML('beforeend', `<p class="small rgline">Country: <select id="rgSel" aria-label="Country and currency">${Object.keys(REGIONS).map(k=>`<option value="${k}"${k===REGION?' selected':''}>${REGIONS[k].n} (${REGIONS[k].s.trim()})</option>`).join('')}</select></p>`);

@@ -1,0 +1,8 @@
+{
+  "name": "mentell-site",
+  "private": true,
+  "description": "Static site; tests only (no build step).",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
