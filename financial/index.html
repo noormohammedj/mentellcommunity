@@ -565,7 +565,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     </div>
     <div data-offer-box></div>
     <button type="button" class="btn" id="pwPay"><span class="p99"></span> pay panni en EMI-free date paarunga</button>
-    <p class="err" id="pwErr"></p>
+    <p class="err" id="pwErr" role="alert" aria-live="polite"></p>
     <div class="pw-trust"><span id="pwMethods">UPI · Card · Netbanking</span><span id="pwSecure">Razorpay secure</span></div>
     <p class="proof" data-proof hidden></p>
     <p class="small pw-num" id="pwNum" hidden></p>
@@ -1530,11 +1530,11 @@ function renderStand(){
   const l = leftover(), st = standState(), el = $('#standBig');
   el.dataset.v = 0; el.className = 'big ' + (st==='short'?'out':st==='ok'?'save':'');
   countTo(el, Math.abs(l));
-  $('#standLabel').textContent = st==='short' ? 'Every month, you are short by' : 'Every month, after EMI and expenses, left';
-  $('#standRows').innerHTML = `<div class="row"><span>Salary</span><b>${inr(S.salary)}</b></div>
+  $('#standLabel').textContent = st==='short' ? tx('Every month, you are short by', 'ஒவ்வொரு மாதமும் குறைவு') : tx('Every month, after EMI and expenses, left', 'EMI, செலவுகள் போக மாதம் மீதம்');
+  $('#standRows').innerHTML = `<div class="row"><span>${tx('Salary','சம்பளம்')}</span><b>${inr(S.salary)}</b></div>
     <div class="row"><span>EMI</span><b>− ${inr(totEMI())}</b></div>
-    <div class="row"><span>House expenses</span><b>− ${inr(totExp())}</b></div>
-    <div class="row total"><span>${l<0?'Short':'Left'}</span><b>${l<0?'− ':''}${inr(Math.abs(l))}</b></div>`;
+    <div class="row"><span>${tx('House expenses','வீட்டு செலவுகள்')}</span><b>− ${inr(totExp())}</b></div>
+    <div class="row total"><span>${l<0?tx('Short','குறைவு'):tx('Left','மீதம்')}</span><b>${l<0?'− ':''}${inr(Math.abs(l))}</b></div>`;
   $('#standVerdict').textContent = st==='short' ? 'Ovvoru maasamum panam pathaama dhaan odudhu. Idhu dhaan stress-ku kaaranam. Adutha step-la vazhi irukku.' :
     st==='tight' ? 'Maasa kadaisi-la tight-a irukkum. Konjam room create pannalaam.' : 'Room irukku. Adha correct-a use panna EMI seekiram mudiyum.';
   standFree();
@@ -1936,8 +1936,6 @@ async function restorePaid(){
     const u = r.forever ? '' : new Date(r.access_until).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
     $('#rsOkTxt').textContent = (u ? `Unga ${PRICE().label} plan ${u} varaikkum. ` : `Unga ${PRICE().label} plan ready. `) + 'Indha browser-la unga numbers illa: Start tap panni podunga (3 nimisham), plan full-a open aagum.';
     $('#rsOk').hidden = false; $('#rsLink').hidden = true;
-    // [v40] Tanglish <-> Tamil script: redraw this screen's own text
-  document.addEventListener('mentell:script', () => { showPrices(); const nm = SCREENS[cur]; if (nm === 'stand') renderStand(); else if (nm === 'paywall'){ paywallBenefits(plans()); trustBlock(); } });
   go(0, {replace:true});
   }catch(e){
     const m = String(e.message||'');
@@ -3270,6 +3268,12 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
   recheckPaid();   // [v16] refund / expiry since the last visit
   { const ws = $('#wStart'); if (ws) ws.addEventListener('click', ()=>{ track('cta_click', {location:'welcome_inline'}); $('#next').click(); }); }   // [v28] Start right under the headline
   // [v40] the result IS free now: 'Result free.' stays on the welcome screen
+  // [v40] inline check of the name / WhatsApp boxes as soon as they leave the box (not only on Pay)
+  { const ph = $('#pwPhone'), nm = $('#pwName'), er = $('#pwErr');
+    if (ph) ph.addEventListener('blur', () => { if (!ph.value.trim()) return; const RP = readPhone('#pwPhone'); er.textContent = RP.ok ? '' : (RP.err==='in' ? tx('10-digit WhatsApp number podunga (6, 7, 8 or 9-la start aagum).', '10 இலக்க WhatsApp எண்ணைப் போடுங்கள் (6, 7, 8 அல்லது 9-ல் தொடங்கும்).') : PHONE_ERR_INTL); ph.setAttribute('aria-invalid', String(!RP.ok)); });
+    if (nm) nm.addEventListener('blur', () => { const bad = nm.value.trim().length > 0 && nm.value.trim().length < 2; if (bad) er.textContent = tx('Unga peyar podunga.', 'உங்கள் பெயரைப் போடுங்கள்.'); nm.setAttribute('aria-invalid', String(bad)); }); }
+  // [v40] Tanglish <-> Tamil script: redraw this screen's own text
+  document.addEventListener('mentell:script', () => { showPrices(); const nm = SCREENS[cur]; if (nm === 'stand') renderStand(); else if (nm === 'paywall'){ paywallBenefits(plans()); trustBlock(); } });
   go(0, {replace:true});
   // [v34] opened again in the plan's own currency: back to where they were going
   { let mg = ''; try{ mg = sessionStorage.getItem('mm_go') || ''; sessionStorage.removeItem('mm_go'); }catch(e){}

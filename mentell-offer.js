@@ -73,14 +73,14 @@
       en: 'Mentell does not lend money and is not investment advice. It is habits + planning education. All dates are estimates.'
     },
     free: {
-      tl: 'Free: ippo irukura maari pona unga EMI-free date, maasam evlo short / left, habits-la evlo leak.',
-      ta: 'இலவசம்: இப்படியே போனால் உங்கள் EMI முடியும் தேதி, மாதம் எவ்வளவு குறைவு / மீதம், பழக்கங்களில் எவ்வளவு கசிவு.',
-      en: 'Free: your EMI-free date at today\u2019s pace, how much you are short or left each month, and your habit leak.'
+      tl: 'Ippo irukura maari pona unga EMI-free date, maasam evlo short / left, habits-la evlo leak.',
+      ta: 'இப்படியே போனால் உங்கள் EMI முடியும் தேதி, மாதம் எவ்வளவு குறைவு / மீதம், பழக்கங்களில் எவ்வளவு கசிவு.',
+      en: 'Your EMI-free date at today\u2019s pace, how much you are short or left each month, and your habit leak.'
     },
     paid: {
-      tl: '{p}-la: seekiram mudiyura date, edha first close pannanum (loan order), edhai cut pannanum, {d} naal tracker, PDF plan, Noor-kitta WhatsApp support.',
-      ta: '{p}-க்கு: சீக்கிரம் முடியும் தேதி, எந்த கடனை முதலில் மூடணும், எதைக் குறைக்கணும், {d} நாள் டிராக்கர், PDF திட்டம், Noor-இடம் WhatsApp உதவி.',
-      en: 'For {p}: your sooner date, which loan to close first, what to cut, a {d}-day tracker, the PDF plan and WhatsApp support from Noor.'
+      tl: 'Seekiram mudiyura date, edha first close pannanum (loan order), edhai cut pannanum, {d} naal tracker, PDF plan, Noor-kitta WhatsApp support.',
+      ta: 'சீக்கிரம் முடியும் தேதி, எந்த கடனை முதலில் மூடணும், எதைக் குறைக்கணும், {d} நாள் டிராக்கர், PDF திட்டம், Noor-இடம் WhatsApp உதவி.',
+      en: 'Your sooner date, which loan to close first, what to cut, a {d}-day tracker, the PDF plan and WhatsApp support from Noor.'
     }
   };
   // Labels for the "before you pay" box
