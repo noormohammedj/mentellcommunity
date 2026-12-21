@@ -358,7 +358,7 @@ html body{background:#D3EAFA;margin:0}
 (function(){var C=window.MENTELL_CONFIG||{},S=C.salesCount||{},el=document.getElementById('buyersN');if(!el)return;var n=+S.n||0;
 function show(v){if(v>n){n=v;}el.textContent=n+'+';}show(n);
 if(S.live===false||!window.fetch||!/^https:\/\//.test(String(C.supabaseUrl||''))||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
-var k=String(C.supabasePublishableKey||'');fetch(C.supabaseUrl+'/rest/v1/rpc/buyer_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:k,Authorization:'Bearer '+k},body:'{}'})
+var k=String(C.supabasePublishableKey||'');fetch(window.MentellAPI?window.MentellAPI.url('/rest/v1/rpc/buyer_count'):C.supabaseUrl+'/rest/v1/rpc/buyer_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:k,Authorization:'Bearer '+k},body:'{}'})
 .then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});})();</script>
 </body>
 </html>

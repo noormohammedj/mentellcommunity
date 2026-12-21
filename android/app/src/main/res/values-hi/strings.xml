@@ -46,7 +46,7 @@
     <string name="kuruvi_out">आज आपने लिखा! दरवाज़ा खुला, मैं बाहर!</string>
     <string name="loans_title">आपके लोन</string>
     <string name="loans_intro">हर लोन कुरुवी के पिंजरे पर एक ताला है। आज जितना चुकाना बाकी है वो लिखें; कभी भी बदल सकते हैं।</string>
-    <string name="loans_privacy">Mentell एक ट्रैकर है। यह कर्ज़ नहीं देता, और यहाँ का कुछ भी आपके फ़ोन से बाहर नहीं जाता।</string>
+    <string name="loans_privacy">Mentell एक ट्रैकर है। यह कर्ज़ नहीं देता। आपके लोन इसी फ़ोन पर रहते हैं।</string>
     <string name="loan_add">लोन जोड़ें</string>
     <string name="loan_edit">लोन बदलें</string>
     <string name="loan_name">नाम</string>
@@ -64,7 +64,7 @@
     <string name="intro_title">कुरुवी आपके लोन के पिंजरे में बंद है।</string>
     <string name="intro_add">मेरे लोन जोड़ें</string>
     <string name="intro_skip">बिना लोन शुरू करें</string>
-    <string name="intro_note">मुफ़्त। बिना इंटरनेट चलता है। आपका पैसों का डेटा इस फ़ोन से बाहर नहीं जाता।</string>
+    <string name="intro_note">आपकी EMI-फ़्री तारीख़ मुफ़्त है। लोन इसी फ़ोन पर रहते हैं। डेली ट्रैकर ₹99 प्लान में है।</string>
     <string name="set_language">भाषा</string>
     <string name="set_currency">मुद्रा</string>
     <string name="set_currency_note">आपके लिखे नंबर वही रहेंगे, सिर्फ़ मुद्रा का निशान बदलेगा।</string>
@@ -76,7 +76,7 @@
     <string name="set_sound_h">आवाज़</string>
     <string name="set_sound">कुरुवी की चहचहाहट और आवाज़ें</string>
     <string name="set_data">आपका डेटा</string>
-    <string name="set_data_body">लोन और एंट्री सिर्फ़ इसी फ़ोन पर हैं। Mentell के सर्वर पर कोई कॉपी नहीं, इसलिए ऐप हटाने या Delete दबाने से सब मिट जाता है।</string>
+    <string name="set_data_body">लोन सिर्फ़ इसी फ़ोन पर रहते हैं। ₹99 प्लान के साथ आपकी बचत और ख़र्च आपके Mentell अकाउंट में भी रहते हैं (mentell.co.in जैसा), ताकि नए फ़ोन पर वापस मिल जाएँ। Delete दबाने से इस फ़ोन से सब मिट जाता है; अकाउंट भी मिटाने के लिए mentell.co.in/delete-account खोलें।</string>
     <string name="set_privacy">प्राइवेसी पॉलिसी</string>
     <string name="set_wipe">मेरा सारा डेटा मिटाएँ</string>
     <string name="set_wipe_q">इस फ़ोन से हर लोन और एंट्री मिटाएँ? यह वापस नहीं होगा।</string>
@@ -238,4 +238,35 @@
     <string name="rew_share">मैं Mentell के साथ कुरुवी को अपने लोन के पिंजरे से आज़ाद कर रहा/रही हूँ। दिन %1$d। आप भी आज़माएं: %2$s</string>
     <string name="sheet_q">आज क्या हुआ?</string>
     <string name="sheet_log">लिखें</string>
+
+    <!-- 22 Dec 2026: Rs99 plan in the app (Google Play Billing) and the Mentell account -->
+    <string name="nav_plan">प्लान</string>
+    <string name="lock_title">डेली ट्रैकर: ₹99 में 30 दिन</string>
+    <string name="lock_body">हर बचत एक टैप में लिखें, स्ट्रीक बनाए रखें, और कुरुवी को पिंजरे से निकलते देखें। एक बार पेमेंट, कोई ऑटो-डेबिट नहीं। यहाँ और mentell.co.in पर चलता है।</string>
+    <string name="lock_cta">₹99 प्लान देखें</string>
+    <string name="plan_title">Mentell प्लान</string>
+    <string name="plan_active">आपका प्लान %1$s तक चालू है।</string>
+    <string name="plan_forever">आपका प्लान चालू है।</string>
+    <string name="plan_ended">आपके 30 दिन %1$s को ख़त्म हुए। ट्रैकिंग जारी रखने के लिए रिन्यू करें।</string>
+    <string name="plan_offer">₹99 एक बार, 30 दिन के लिए। कोई ऑटो-डेबिट नहीं, अपने आप रिन्यू नहीं होता। यही प्लान mentell.co.in पर भी खुलता है।</string>
+    <string name="plan_name">आपका नाम</string>
+    <string name="plan_phone">WhatsApp नंबर</string>
+    <string name="plan_buy">Google Play से %1$s दें</string>
+    <string name="plan_buy_plain">Google Play से पेमेंट करें</string>
+    <string name="plan_working">एक पल…</string>
+    <string name="plan_paid">पेमेंट हो गया। आपका ट्रैकर खुल गया।</string>
+    <string name="plan_pending">बैंक में पेमेंट अभी बाक़ी है। पूरा होते ही प्लान अपने आप खुल जाएगा।</string>
+    <string name="plan_cancelled">पेमेंट रद्द हुआ। कोई पैसा नहीं कटा।</string>
+    <string name="plan_failed">नहीं हो पाया (%1$s)। फिर कोशिश करें, या Noor को WhatsApp करें।</string>
+    <string name="plan_bad_phone">अपना 10 अंकों का WhatsApp नंबर लिखें।</string>
+    <string name="plan_restore_title">mentell.co.in पर पहले ही पेमेंट किया है?</string>
+    <string name="plan_restore_body">Razorpay पेज पर दिया नंबर और ईमेल लिखें। आपका प्लान और ट्रैकर यहाँ खुल जाएगा।</string>
+    <string name="plan_email">Razorpay रसीद वाला ईमेल</string>
+    <string name="plan_restore">मेरा प्लान खोलें</string>
+    <string name="plan_restore_none">इस नंबर और ईमेल पर कोई पेड प्लान नहीं मिला।</string>
+    <string name="plan_signed_in">%1$s के रूप में साइन इन</string>
+    <string name="plan_sync">अभी सिंक करें</string>
+    <string name="plan_synced">%1$s सिंक हुआ</string>
+    <string name="plan_sign_out">इस फ़ोन से साइन आउट करें</string>
+    <string name="plan_refund">Google Play पेमेंट का रिफ़ंड: Google Play, Order history.</string>
 </resources>

@@ -443,7 +443,7 @@
     }
     var c = null; try { c = JSON.parse(sessionStorage.getItem('mc_buyers') || 'null'); } catch (e) {}
     if (c && Date.now() - c.t < 6e5) return apply(c.n);
-    fetch(url + '/rest/v1/rpc/buyer_count', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key }, body: '{}' })
+    fetch((window.MentellAPI ? window.MentellAPI.url('/rest/v1/rpc/buyer_count') : url + '/rest/v1/rpc/buyer_count'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key }, body: '{}' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (n) { if (typeof n === 'number') { try { sessionStorage.setItem('mc_buyers', JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} apply(n); } })
       .catch(function () {});

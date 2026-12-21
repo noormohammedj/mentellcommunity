@@ -17,6 +17,7 @@ final class Demo {
         Store.setLang(base, lang);
         Context c = Lang.wrap(base);   // category names in the chosen language
         Store.setOnboarded(c);
+        Account.keepOrder(c, "demo", "", true);   // screenshots show the open tracker (debug builds only)
         List<Store.Loan> loans = new ArrayList<>();
         loans.add(loan("Bike loan", 120000, 5200, 11, 5));
         loans.add(loan("Credit card", 45000, 3000, 36, 12));

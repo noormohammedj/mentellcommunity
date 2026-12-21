@@ -49,7 +49,7 @@ public class MainActivity extends BaseActivity {
     private FlipView flipDate, flipCloser;
     private FrameLayout scene;
     private View sun;
-    private LinearLayout roadBox, noLoansBox, recentBox, undoBar, paneToday, paneWay, paneProgress, restBox, nextCard, wayBox;
+    private LinearLayout roadBox, noLoansBox, recentBox, undoBar, paneToday, paneWay, paneProgress, paneLocked, restBox, nextCard, wayBox;
     private TextView nextText;
     private Button fixYesterday, logBtn, restBtn;
     private final List<Button> tabs = new ArrayList<>();
@@ -85,7 +85,11 @@ public class MainActivity extends BaseActivity {
 
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        top.addView(Ui.text(this, "Mentell", 26, 800, Ui.PURPLE), Ui.weight(1));
+        top.addView(Ui.brand(this, 30), Ui.weight(1));
+        Button plan = Ui.chip(this, getString(R.string.nav_plan), false);
+        plan.setOnClickListener(v -> startActivity(new Intent(this, PlanActivity.class)));
+        top.addView(plan);
+        top.addView(Ui.gap(this, 0), new LinearLayout.LayoutParams(Ui.dp(this, 8), 1));
         Button loans = Ui.chip(this, getString(R.string.nav_loans), false);
         loans.setOnClickListener(v -> startActivity(new Intent(this, LoansActivity.class)));
         Button set = Ui.chip(this, getString(R.string.nav_settings), false);
@@ -124,10 +128,25 @@ public class MainActivity extends BaseActivity {
         paneToday = pane(p);
         paneWay = pane(p);
         paneProgress = pane(p);
+        paneLocked = pane(p);
+        buildLocked(paneLocked);
         buildToday(paneToday);
         buildWay(paneWay);
         buildProgress(paneProgress);
-        setTab(Store.tab(this));
+        // the EMI-free date is free; a new person without the plan starts there (same order as the website)
+        setTab(Account.paid(this) ? Store.tab(this) : "way");
+    }
+
+    /** Rs99 plan card shown in place of Today and Progress until the plan is active (Noor, 21 Dec 2026: same as the website). */
+    private void buildLocked(LinearLayout p) {
+        LinearLayout card = Ui.card(this);
+        card.addView(Ui.logo(this, 44));
+        card.addView(Ui.text(this, getString(R.string.lock_title), 20, 800, Ui.INK), Ui.lpMargin(this, -1, -2, 12));
+        card.addView(Ui.text(this, getString(R.string.lock_body), 15, 400, Ui.INK_SOFT), Ui.lpMargin(this, -1, -2, 8));
+        Button go = Ui.button(this, getString(R.string.lock_cta), Ui.YELLOW, Ui.INK);
+        go.setOnClickListener(v -> startActivity(new Intent(this, PlanActivity.class)));
+        card.addView(go, Ui.lpMargin(this, -1, -2, 16));
+        p.addView(card);
     }
 
     private LinearLayout pane(LinearLayout parent) {
@@ -326,17 +345,22 @@ public class MainActivity extends BaseActivity {
             t.setTextColor(on ? Ui.CREAM : Ui.INK_SOFT);
             t.setBackground(Ui.box(on ? Ui.INK : 0x00000000, 0, 0, Ui.dp(this, 10)));
         }
-        paneToday.setVisibility("today".equals(k) ? View.VISIBLE : View.GONE);
+        boolean open = "way".equals(k) || Account.paid(this);
+        paneToday.setVisibility(open && "today".equals(k) ? View.VISIBLE : View.GONE);
         paneWay.setVisibility("way".equals(k) ? View.VISIBLE : View.GONE);
-        paneProgress.setVisibility("progress".equals(k) ? View.VISIBLE : View.GONE);
+        paneProgress.setVisibility(open && "progress".equals(k) ? View.VISIBLE : View.GONE);
+        paneLocked.setVisibility(open ? View.GONE : View.VISIBLE);
+        if (kuruvi != null) kuruvi.setRunning(open && "today".equals(k));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         if (kuruvi == null) return;
-        kuruvi.setRunning(true);
+        setTab(Store.tab(this));   // the plan may have just been bought or ended
         refresh(true);
+        Billing.get(this).resume();   // finish a Play purchase the app was closed during
+        Sync.soon(this);
         askNotifications();
     }
 

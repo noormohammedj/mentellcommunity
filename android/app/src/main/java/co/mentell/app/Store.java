@@ -12,8 +12,9 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Everything the app knows lives here, on the phone only (SharedPreferences, private to the app).
- * Nothing is sent to a server in v1. Android's own backup can restore it on a new phone.
+ * Everything the app knows lives here, on the phone first (SharedPreferences, private to the app).
+ * Since v1.2 (Dec 2026) saves and spends are also kept in the person's Mentell account when they are signed in
+ * (see {@link Sync}); loans and settings stay on the phone.
  *
  * Phase 2 (bank SMS detection) adds entries through {@link #addEntry} with source = "sms",
  * so the tracker, Kuruvi and the payoff date treat them exactly like manual entries.
@@ -185,6 +186,23 @@ public final class Store {
         List<Entry> all = entries(c);
         for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).id.equals(id)) all.remove(i);
         saveEntries(c, all);
+        Sync.noteDelete(c, id);   // the account deletes it too, next sync
+    }
+
+    /** An entry that came from the person's account (logged on the website or another phone). */
+    static void importEntry(Context c, String id, String kind, String cat, double amount, String date) {
+        if (date == null || !date.matches("\\d{4}-\\d{2}-\\d{2}")) return;
+        Entry e = new Entry();
+        e.id = id;
+        e.kind = "spend".equals(kind) ? "spend" : "save";
+        e.cat = cat == null ? "" : cat;
+        e.amount = Math.max(0, amount);
+        e.date = date;
+        e.at = System.currentTimeMillis();
+        e.source = "account";
+        List<Entry> all = entries(c);
+        all.add(e);
+        saveEntries(c, all);
     }
 
     public static double sumDay(List<Entry> list, String date, String kind) {
@@ -312,6 +330,7 @@ public final class Store {
         SharedPreferences.Editor e = sp(c).edit().clear().putString("lang", lang);
         if (cur != null) e.putString("currency", cur);
         e.apply();
+        Account.signOut(c);   // the account itself is deleted from mentell.co.in/delete-account
         Reminders.schedule(c);
     }
 }

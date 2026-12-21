@@ -46,7 +46,7 @@
     <string name="kuruvi_out">Inniku log pannineenga! Kadhavu thirandhuchu, naan veliya!</string>
     <string name="loans_title">Unga loans</string>
     <string name="loans_intro">Ovvoru loan-um Kuruvi cage-la oru poottu. Inniku innum katta vendiya balance-a podunga; eppo venaalum maathalaam.</string>
-    <string name="loans_privacy">Mentell oru tracker. Kadan kudukkaadhu. Inga irukkiradhu edhuvum unga phone-a vittu pogaadhu.</string>
+    <string name="loans_privacy">Mentell oru tracker. Kadan kudukkaadhu. Unga loans indha phone-la mattum irukkum.</string>
     <string name="loan_add">Loan podu</string>
     <string name="loan_edit">Loan maathu</string>
     <string name="loan_name">Peyar</string>
@@ -64,7 +64,7 @@
     <string name="intro_title">Kuruvi unga loan cage-la maatikittu irukku.</string>
     <string name="intro_add">En loans-a podu</string>
     <string name="intro_skip">Loans illaama aarambi</string>
-    <string name="intro_note">Free. Internet illaama-um velai seiyum. Unga panam data indha phone-a vittu pogaadhu.</string>
+    <string name="intro_note">Unga EMI-free date free. Loans indha phone-la mattum. Daily tracker ₹99 plan-la irukku.</string>
     <string name="set_language">MOZHI</string>
     <string name="set_currency">CURRENCY</string>
     <string name="set_currency_note">Neenga type panna numbers maaradhu, money sign mattum maarum.</string>
@@ -76,7 +76,7 @@
     <string name="set_sound_h">SOUND</string>
     <string name="set_sound">Kuruvi-yoda chiv chiv sound</string>
     <string name="set_data">UNGA DATA</string>
-    <string name="set_data_body">Loans, entries indha phone-la mattum irukku. Mentell server-la copy illa. App-a uninstall pannaalo Delete tap pannaalo ellaam pogum.</string>
+    <string name="set_data_body">Loans indha phone-la mattum irukku. ₹99 plan irundha, unga saves, spends unga Mentell account-la-um irukkum (mentell.co.in maadhiri), pudhu phone-la thirumba varum. Delete tap panna indha phone-la ellaam pogum; account-a-um delete panna mentell.co.in/delete-account open pannunga.</string>
     <string name="set_privacy">Privacy policy</string>
     <string name="set_wipe">En data ellaam delete pannu</string>
     <string name="set_wipe_q">Indha phone-la irukkira ella loan, entry-um delete aagum. Thirumba varaadhu. Sariya?</string>
@@ -238,4 +238,35 @@
     <string name="rew_share">Naan Mentell-la en loan cage-la irundhu Kuruvi-a free pannitu irukken. %1$d naal aachu. Neengalum try pannunga: %2$s</string>
     <string name="sheet_q">Inniku enna aachu?</string>
     <string name="sheet_log">Log pannunga</string>
+
+    <!-- 22 Dec 2026: Rs99 plan in the app (Google Play Billing) and the Mentell account -->
+    <string name="nav_plan">Plan</string>
+    <string name="lock_title">Daily tracker: ₹99, 30 naal</string>
+    <string name="lock_body">Ovvoru save-um oru tap-la log pannunga, streak-a vidaadheenga, Kuruvi cage-la irundhu veliya varadha paarunga. Oru thadavai payment, auto-debit illa. Inga-um mentell.co.in-la-um velai seiyum.</string>
+    <string name="lock_cta">₹99 plan paarunga</string>
+    <string name="plan_title">Mentell plan</string>
+    <string name="plan_active">Unga plan %1$s varai active.</string>
+    <string name="plan_forever">Unga plan active.</string>
+    <string name="plan_ended">Unga 30 naal %1$s-la mudinjiduchu. Track panna renew pannunga.</string>
+    <string name="plan_offer">₹99 oru thadavai, 30 naal. Auto-debit illa, thaana renew aagaadhu. Indha plan mentell.co.in-la-um open aagum.</string>
+    <string name="plan_name">Unga peyar</string>
+    <string name="plan_phone">WhatsApp number</string>
+    <string name="plan_buy">Google Play-la %1$s pay pannunga</string>
+    <string name="plan_buy_plain">Google Play-la pay pannunga</string>
+    <string name="plan_working">Konjam wait pannunga…</string>
+    <string name="plan_paid">Pay aachu. Unga tracker open.</string>
+    <string name="plan_pending">Bank-la payment innum pending. Mudinjadhum plan thaana open aagum.</string>
+    <string name="plan_cancelled">Payment cancel aachu. Kaasu edukkala.</string>
+    <string name="plan_failed">Velai seiyala (%1$s). Thirumba try pannunga, illana Noor-ku WhatsApp pannunga.</string>
+    <string name="plan_bad_phone">Unga 10 digit WhatsApp number type pannunga.</string>
+    <string name="plan_restore_title">mentell.co.in-la already pay panniteengala?</string>
+    <string name="plan_restore_body">Razorpay page-la kudutha number, email type pannunga. Unga plan, tracker inga open aagum.</string>
+    <string name="plan_email">Razorpay receipt-la irukkura email</string>
+    <string name="plan_restore">En plan open pannu</string>
+    <string name="plan_restore_none">Indha number, email-ku paid plan illa.</string>
+    <string name="plan_signed_in">%1$s-aa sign in panniyirukkeenga</string>
+    <string name="plan_sync">Ippo sync pannu</string>
+    <string name="plan_synced">%1$s sync aachu</string>
+    <string name="plan_sign_out">Indha phone-la sign out pannu</string>
+    <string name="plan_refund">Google Play payment refund: Google Play, Order history.</string>
 </resources>

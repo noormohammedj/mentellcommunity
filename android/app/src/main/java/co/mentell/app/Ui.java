@@ -193,6 +193,26 @@ public final class Ui {
         return d.format(DateTimeFormatter.ofPattern("d MMM yyyy", loc));
     }
 
+    /** The Mentell mark (white "m" on ink, the same mark as the website's favicon), sized in dp. */
+    public static android.widget.ImageView logo(Context c, float sizeDp) {
+        android.widget.ImageView v = new android.widget.ImageView(c);
+        v.setImageResource(R.drawable.logo_mark);
+        v.setContentDescription("Mentell");
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
+        return v;
+    }
+
+    /** Logo + "mentell" wordmark, for the top of a screen. */
+    public static LinearLayout brand(Context c, float sizeDp) {
+        LinearLayout row = new LinearLayout(c);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(logo(c, sizeDp));
+        TextView w = text(c, "mentell", sizeDp * 0.72f, 800, INK);
+        w.setPadding(dp(c, 8), 0, 0, 0);
+        row.addView(w);
+        return row;
+    }
+
     public static boolean isDark(Context c) {
         return (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
