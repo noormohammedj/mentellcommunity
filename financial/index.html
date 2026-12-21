@@ -458,12 +458,14 @@ body.kv-off .kv-layer{display:none!important}
 body.kv-off .bar-in{padding-right:0}
 /* the bottom bar on the Rs99 screen is a pay button */
 .bar-in #next.pay{flex:1 1 auto;font-weight:800;font-size:16px;white-space:nowrap;padding-left:10px;padding-right:10px}
+@media (max-width:370px){.bar-in #next.pay{font-size:14.5px}body[data-scr="paywall"] #back{min-width:58px}}
 body[data-scr="paywall"] #back{flex:0 0 auto;width:auto;min-width:64px;padding-left:12px;padding-right:12px}
 /* during the free steps the header shows the step count, not the language menu (toggle is on the first + Rs99 screens) */
 body[data-scr]:not([data-scr="welcome"]):not([data-scr="paywall"]) .langs{display:none}
 .script-ta .bar-in #next.pay{white-space:normal;font-size:14px;line-height:1.2}
 [data-s="paywall"] h2#hPay{font-size:clamp(24px,7vw,32px);line-height:1.1}
 footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+html{scroll-padding-top:150px;scroll-padding-bottom:130px}   /* focus/scroll never parks a field under the header or the pay bar */
 footer,footer a{color:var(--ink)}
 footer a{display:inline-block;padding:6px 2px;min-height:32px}
 .pw-refund-top{font-weight:700;margin:6px 0 0}
@@ -509,7 +511,7 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
   <button type="button" class="link" id="loginLink" hidden data-anim>Already tracking? Login</button>
   <div id="rsOk" hidden class="callout"><b>Unlocked ✓</b> <span id="rsOkTxt"></span></div>
   <button type="button" class="link" id="rsLink" hidden><span class="p99"></span> already pay panniteengala? Plan open pannunga</button>
-  <p class="small" data-anim data-tam-html="கணக்கீட்டு பதில்கள் இந்த ஃபோனில் மட்டும் இருக்கும். திட்டம் வாங்க பெயர் + WhatsApp கொடுத்த பிறகுதான் உங்கள் பெயர், எண், சம்பளம், EMI, செலவுகள் Mentell-க்கு (Supabase database, Mumbai) வரும்: திட்டத்தை சேமிக்கவும் Noor உதவவும். <a href=&quot;/privacy/#summary&quot;>விவரம்</a>">Calculator answers indha phone-la mattum irukkum. Plan vaanga peyar + WhatsApp kudutha apram dhaan unga peyar, number, salary, EMI, selavu Mentell-ku (Supabase database, Mumbai) varum: plan save panna, Noor help panna. <a href="/privacy/#summary">Details</a></p>
+  <p class="small" data-anim data-tam-html="கணக்கீட்டு பதில்கள் இந்த ஃபோனில் மட்டும் இருக்கும். ₹99 திரையில் பெயர் + WhatsApp போட்டு தொடர்ந்த பிறகுதான் உங்கள் பெயர், எண், சம்பளம், EMI, செலவுகள் Mentell-க்கு (Supabase database, Mumbai) வரும்: திட்டத்தை சேமிக்கவும் Noor உதவவும். <a href=&quot;/privacy/#summary&quot;>விவரம்</a>">Calculator answers indha phone-la mattum irukkum. ₹99 screen-la peyar + WhatsApp pottu continue panna apram dhaan unga peyar, number, salary, EMI, selavu Mentell-ku (Supabase database, Mumbai) varum: plan save panna, Noor help panna. <a href="/privacy/#summary">Details</a></p>
 </section>
 
 <!-- 2 EMIs -->

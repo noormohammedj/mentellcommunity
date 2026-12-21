@@ -68,7 +68,7 @@ window.MENTELL_CONFIG = {
     legalName: 'Mentell Community',     // registered business name (Noor, 21 Dec 2026). NOT Thedayzero: that is a separate Razorpay account
     lending: false,          // Mentell never gives loans
     continueLabel: '₹299',   // [v41] OPTIONAL continuation after the 30 days, only if the buyer chooses (Noor, 21 Dec 2026). Never automatic.
-    unpaidDeleteDays: 0      // [v41] set to 30 ONLY after the unpaid-lead delete job (supabase/migrations/20261221_unpaid_lead_retention.sql) runs on prod; 0 = the site makes no deletion promise
+    unpaidDeleteDays: 0      // [v41] set to 30 ONLY once a job really deletes unpaid leads after 30 days (not built: needs Noor's OK, it deletes data); 0 = the site makes no deletion promise
   },
 
   /* [v40] TRUST BLOCK on the result + Rs99 screens. Only TRUE, confirmed lines.
