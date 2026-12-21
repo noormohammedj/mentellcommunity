@@ -68,7 +68,7 @@ test('Terms and Refund pages say the same thing as the config', () => {
   const terms = fs.readFileSync(path.join(ROOT, 'terms/index.html'), 'utf8');
   const refund = fs.readFileSync(path.join(ROOT, 'refund/index.html'), 'utf8');
   assert.match(terms, /One-time payment for 30 days/);
-  assert.match(terms, /no auto-renewal and no auto-debit/);
+  assert.match(terms.replace(/<[^>]+>/g, ''), /no auto-renewal and no auto-debit/);
   assert.match(refund, /within <b>7 days of payment<\/b>/);
   assert.match(refund, /no subscription and no auto-debit/);
   for (const p of [terms, refund]) assert.match(p, /data-offer-box|data-offer="/, 'legal page shows the shared offer summary');
