@@ -67,7 +67,7 @@ window.MENTELL_CONFIG = {
     merchantName: 'Mentell',            // the name the Rs99 Razorpay payment page / UPI approval shows (Noor confirmed 21 Dec 2026)
     legalName: 'Mentell Community',     // registered business name (Noor, 21 Dec 2026). NOT Thedayzero: that is a separate Razorpay account
     lending: false,          // Mentell never gives loans
-    unpaidDeleteDays: 0      // [v41] set to 30 ONLY once a job really deletes unpaid leads after 30 days (not built: needs Noor's OK, it deletes data); 0 = the site makes no deletion promise
+    unpaidDeleteDays: 30     // [v41] Noor, 21 Dec 2026: unpaid / not-renewed data is deleted after 30 days by public.run_retention (supabase/migrations/20261221_retention*.sql). Set 0 if that nightly job is ever stopped.
   },
 
   /* [v40] TRUST BLOCK on the result + Rs99 screens. Only TRUE, confirmed lines.
