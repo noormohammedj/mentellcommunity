@@ -49,6 +49,35 @@ window.MENTELL_CONFIG = {
   priceIndia: { minor: 9900, cur: 'INR', label: '\u20B999' },
   priceAbroad: { minor: 299, cur: 'USD', label: '$2.99' },
   paymentPageUrl: 'https://pages.razorpay.com/pl_Tuags50lJ7O4hm/view',
+
+  /* [v40, 21 Dec 2026] THE OFFER: the ONE source of truth for what the money plan costs and what it includes.
+     Noor confirmed 21 Dec 2026: one-time payment, 30 days, no auto-debit, no auto-renewal, 7-day full refund.
+     The paywall, Terms, Refund, FAQ, checkout note and WhatsApp/receipt templates all read from here
+     (window.MentellOffer below). The price itself comes from priceIndia / priceAbroad above.
+     Change a value here only together with the server (grant_for_payment = accessDays) and Razorpay. */
+  offer: {
+    product: 'Mentell Money Plan',
+    accessDays: 30,          // what the server grants per payment
+    oneTime: true,           // true = no subscription
+    autoDebit: false,        // true would need Razorpay Subscriptions / UPI AutoPay: NOT built
+    autoRenew: false,
+    refundDays: 7,           // full refund if asked within this many days of paying
+    refundStartDays: 2,      // working days for us to start a refund
+    refundReachDays: '5–7',  // working days for the bank to show it
+    merchantName: 'Thedayzero',   // the name Razorpay shows on the payment sheet and bank SMS
+    lending: false           // Mentell never gives loans
+  },
+
+  /* [v40] TRUST BLOCK on the result + Rs99 screens. Only TRUE, confirmed lines.
+     A line with ok:false is never shown. Noor must confirm before switching one on. */
+  trust: {
+    photo: '/noor-mohammed-mentell-founder.jpg',
+    name: 'Noor Mohammed J',
+    mission: true,                                    // "Mission: 100,000 men loan-free by end of 2027"
+    ownLoans: { ok: false },                          // "closed his own loans": not written anywhere on the site yet; confirm first
+    career: { ok: false, years: 15, firms: 'EY / Accenture' },   // not on /about/ yet; confirm first
+    onTrack: { ok: false, n: 347, asOf: '20 Dec 2026' }          // "347 people on track": confirm the wording first
+  },
  
   /* Razorpay Payment Links (public links, not keys) */
   loanPlanPaymentLink: 'https://rzp.io/rzp/bLStKNl3',      // ₹99 Mentell plan: Razorpay Payment Page "Close EMI soon with plan" (31 Oct 2026)
@@ -118,6 +147,12 @@ window.MENTELL_CONFIG = {
      never names or numbers. Empty array = strip hidden. */
   recentResults: [608, 1308, 1824, 3709],
  
+  /* [v40] Proof inside the money funnel: ONLY entries with permission:true are shown, first name + city only,
+     never a phone number. As of 21 Dec 2026 none is confirmed, so the funnel shows only the real sales count. */
+  funnelProof: [
+    // { name: 'K., Chennai', ta: 'Leak calculator paathu shock aayitten...', permission: true }
+  ],
+
   /* Real reviews ONLY, with the person's permission. Empty = review section hidden.
      Example: { name: 'Karthik, Chennai', text: '...', saved: '₹1,800/month' } */
   reviews: [
