@@ -21,6 +21,7 @@
   var C = window.MENTELL_CONFIG || {};
   var O = C.offer || {};
   var DAYS = O.accessDays || 30, REF = O.refundDays || 7, MERCHANT = O.merchantName || 'Mentell', LEGAL = O.legalName || 'Mentell Community';
+  var DEL = O.unpaidDeleteDays || 0;   // [v41] days after which unpaid ₹99-screen data is deleted (0 = no promise on the page)
   var WA = String(C.whatsappNumber || '');
   var WA_SHOW = WA.length === 12 ? '+' + WA.slice(0, 2) + ' ' + WA.slice(2, 7) + ' ' + WA.slice(7) : '+' + WA;
 
@@ -43,10 +44,34 @@
       en: '· {d} days · One-time · No auto-debit'
     },
     renew: {
-      tl: 'Auto-debit illa. Thaanaa renew aagaadhu. {d} naal apram access mudiyum; venumna neenga thirumba vaangalaam.',
-      ta: 'ஆட்டோ-டெபிட் இல்லை. தானாக புதுப்பிக்கப்படாது. {d} நாள் முடிந்ததும் அணுகல் முடியும்; வேண்டுமென்றால் மீண்டும் வாங்கலாம்.',
-      en: 'No auto-debit. No auto-renewal. Access ends after {d} days; buy again only if you want to.'
+      tl: 'Auto-debit illa. Thaanaa renew aagaadhu. {d} naal apram access mudiyum; venumna neenga thirumba {p} kattalaam.',
+      ta: 'ஆட்டோ-டெபிட் இல்லை. தானாக புதுப்பிக்கப்படாது. {d} நாள் முடிந்ததும் அணுகல் முடியும்; வேண்டுமென்றால் மீண்டும் {p} கட்டலாம்.',
+      en: 'No auto-debit. No auto-renewal. Access ends after {d} days; pay {p} again only if you want to.'
     },
+    // [v41] Rs99 FAQ above the form (Noor, 21 Dec 2026)
+    faqDaysQ: { tl: '{p} evlo naal?', ta: '{p} எத்தனை நாள்?', en: 'How long is {p}?' },
+    faqDaysA: { tl: '{d} naal. Ore oru thadavai pay.', ta: '{d} நாள். ஒரே ஒரு முறை கட்டணம்.', en: '{d} days. One-time payment.' },
+    faqAutoQ: { tl: 'Auto-debit irukka?', ta: 'ஆட்டோ-டெபிட் இருக்கா?', en: 'Is there auto-debit?' },
+    faqAutoA: { tl: 'Illa. Subscription illa.', ta: 'இல்லை. சந்தா இல்லை.', en: 'No. No subscription.' },
+    faqAfterQ: { tl: '{d} naal apram?', ta: '{d} நாள் கழித்து?', en: 'After {d} days?' },
+    faqAfterA: { tl: 'Thaanaa edhuvum cut aagaadhu. Venumna mattum thirumba {p} kattalaam.', ta: 'தானாக எதுவும் கழிக்கப்படாது. வேண்டுமென்றால் மட்டும் மீண்டும் {p} கட்டலாம்.', en: 'Nothing is charged automatically. Pay {p} again only if you want to.' },
+    faqRefQ: { tl: 'Refund eppadi?', ta: 'பணம் திரும்ப எப்படி?', en: 'How do refunds work?' },
+    faqRefA: { tl: '{r} naal-kulla WhatsApp {w}-ku message pannunga, full {p} refund.', ta: '{r} நாட்களுக்குள் WhatsApp {w}-க்கு செய்தி அனுப்புங்கள், முழு {p} திரும்பக் கிடைக்கும்.', en: 'Message WhatsApp {w} within {r} days for a full {p} refund.' },
+    faqNameQ: { tl: 'Razorpay-la enna name varum?', ta: 'Razorpay-ல் என்ன பெயர் வரும்?', en: 'What name shows on Razorpay?' },
+    faqNameA: { tl: '"{m}" nu varum. Adhu Mentell dhaan; registered business name {l}.', ta: '"{m}" என்று வரும். அது Mentell தான்; பதிவு செய்யப்பட்ட வணிகப் பெயர் {l}.', en: 'It shows "{m}". That is Mentell; the registered business name is {l}.' },
+    // [v41] one line above the pay button: what is saved, when (P0-9)
+    saveLine: {
+      tl: 'Continue panna peyar / WhatsApp + unga answers save aagum. Spam illa. Loan call illa.',
+      ta: 'தொடர்ந்தால் பெயர் / WhatsApp + உங்கள் பதில்கள் சேமிக்கப்படும். ஸ்பேம் இல்லை. கடன் அழைப்பு இல்லை.',
+      en: 'When you continue, your name / WhatsApp + answers are saved. No spam. No loan calls.'
+    },
+    saveLineDel: {
+      tl: 'Continue panna peyar / WhatsApp + unga answers save aagum. Pay pannalana {x} naal-la delete aagidum. Spam illa. Loan call illa.',
+      ta: 'தொடர்ந்தால் பெயர் / WhatsApp + உங்கள் பதில்கள் சேமிக்கப்படும். பணம் செலுத்தவில்லை என்றால் {x} நாளில் நீக்கப்படும். ஸ்பேம் இல்லை. கடன் அழைப்பு இல்லை.',
+      en: 'When you continue, your name / WhatsApp + answers are saved. If you do not pay, they are deleted in {x} days. No spam. No loan calls.'
+    },
+    // [v41] sticky pay bar on the Rs99 screen
+    sticky: { tl: '{p} · {d} naal · Auto-debit illa', ta: '{p} · {d} நாள் · ஆட்டோ-டெபிட் இல்லை', en: '{p} · {d} days · No auto-debit' },
     refund: {
       tl: 'Pidikkalana {r} naal-kulla WhatsApp pannunga, full {p} refund. Kelvi illa.',
       ta: 'பிடிக்கவில்லை என்றால் {r} நாட்களுக்குள் WhatsApp செய்யுங்கள், முழு {p} திரும்பக் கிடைக்கும். கேள்வி இல்லை.',
@@ -100,7 +125,7 @@
   var LABEL = '';   // set by a page that knows the buyer's own price (fill(root, label))
   function sub(s, phone, label) {
     return String(s).replace(/\{p\}/g, label || LABEL || price(phone)).replace(/\{d\}/g, DAYS).replace(/\{r\}/g, REF)
-      .replace(/\{m\}/g, MERCHANT).replace(/\{l\}/g, LEGAL).replace(/\{w\}/g, WA_SHOW);
+      .replace(/\{m\}/g, MERCHANT).replace(/\{l\}/g, LEGAL).replace(/\{w\}/g, WA_SHOW).replace(/\{x\}/g, DEL);
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -186,7 +211,11 @@
       '.mo-toggle button:focus-visible{outline:3px solid var(--m-yellow,#FFC233);outline-offset:-3px}';
     document.head.appendChild(s);
   }
-  function boot() { css(); mountToggles(); applyScript(script()); }
+  function boot() {
+    // [v41] ?script=ta (from the language menu on other pages) opens the Tamil-script version
+    try { var q = new URLSearchParams(location.search).get('script'); if (q === 'ta' || q === 'tl') localStorage.setItem(KEY, q); } catch (e) {}
+    css(); mountToggles(); applyScript(script());
+  }
 
   /* Tracker savings reward (Noor's decision, 21 Dec 2026; replaces the old "50% off the app subscription"):
      save and log the target (Rs2,000) in a calendar month -> the next 30 days free. Noor sends the gift link by
@@ -210,7 +239,7 @@
     return String(d[key] || RW.en[key] || '').replace(/\{t\}/g, t == null ? '' : t).replace(/\{l\}/g, l == null ? '' : l);
   }
 
-  window.MentellOffer = { text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, legal: LEGAL, strings: T, rewards: RW };
+  window.MentellOffer = { deleteDays: DEL, text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, legal: LEGAL, strings: T, rewards: RW };
   window.MentellScript = { get: script, set: setScript, apply: function () { applyScript(script()); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

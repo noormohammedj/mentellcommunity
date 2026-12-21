@@ -50,7 +50,7 @@
 <script src="/today/skip-words.js?v=1" defer></script>
 <script src="/today/skip.js?v=2" data-lang="ar" defer></script>
 <script src="/today/today.js?v=5" data-lang="ar" defer></script>
-<script src="/financial/intro.js?v=13" data-lang="ar" defer></script>
+<!-- [v41] Kuruvi intro dialog removed (21 Dec 2026): it hid the offer and came back on reload. -->
 <script>window.KURUVI_START_CAGED=false;</script>
 <script src="/kuruvi/kuruvi.js?v=4" data-lang="ar" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
@@ -432,7 +432,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <div class="strip-bar"><span class="sb-emi" id="sbEmi"></span><span class="sb-exp" id="sbExp"></span><span id="sbLeft" class="sb-left"></span></div>
     <div class="strip-k" id="stripK"></div>
   </div>
-<nav class="langs" aria-label="Language"><!--LANGS--><select id="langSel" aria-label="Language"><option value="en" data-href="/en/" lang="en">English</option><option value="ta" data-href="/financial/" lang="ta">Tanglish</option><option value="hi" data-href="/hi/" lang="hi">हिन्दी</option><option value="es" data-href="/es/" lang="es">Español</option><option value="fr" data-href="/fr/" lang="fr">Français</option><option value="de" data-href="/de/" lang="de">Deutsch</option><option value="ar" data-href="/ar/" lang="ar" selected>العربية</option><option value="zh" data-href="/zh/" lang="zh-Hans">中文</option><option value="ja" data-href="/ja/" lang="ja">日本語</option></select><!--/LANGS--></nav></header>
+<nav class="langs" aria-label="Language"><!--LANGS--><select id="langSel" aria-label="Language"><option value="en" data-href="/en/" lang="en">English</option><option value="ta" data-href="/financial/" lang="ta">Tanglish</option><option value="ta-script" data-href="/financial/?script=ta" lang="ta">தமிழ்</option><option value="hi" data-href="/hi/" lang="hi">हिन्दी</option><option value="es" data-href="/es/" lang="es">Español</option><option value="fr" data-href="/fr/" lang="fr">Français</option><option value="de" data-href="/de/" lang="de">Deutsch</option><option value="ar" data-href="/ar/" lang="ar" selected>العربية</option><option value="zh" data-href="/zh/" lang="zh-Hans">中文</option><option value="ja" data-href="/ja/" lang="ja">日本語</option></select><!--/LANGS--></nav></header>
 
 <main id="app">
 
@@ -3039,7 +3039,7 @@ async function restoreTry(ph, em){
   if (!(r && r.found) && low !== em) r = await rpcAnon('restore_access', {p_phone:ph, p_email:low});   // capital letters on the Razorpay page
   return r;
 }
-function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace('₹99', PRICE().label) : ''; }
+function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace('₹99', PRICE().label).replace('{n}', (CFG.salesCount || {}).n || '') : ''; }
 function renderProof(){
   const h = proofLine();
   $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span class="pf-txt">' + h + '</span>' : ''; el.hidden = !h; });

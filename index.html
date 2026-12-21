@@ -5,6 +5,9 @@
 <!-- Mentell config + analytics layer: must load before the Google tag -->
 <script src="/mentell-config.js"></script>
 <!-- Google tag (gtag.js) -->
+<script>/* [v41] Instagram traffic lands on /financial/ (keeps ?utm_*, ?reel) */
+(function(){try{var q=location.search,r=document.referrer||'',u=navigator.userAgent||'';
+if(location.pathname==='/'&&(/[?&]utm_source=(ig|instagram)\b/i.test(q)||/instagram\.com/i.test(r)||/Instagram/.test(u)))location.replace('/financial/'+q+location.hash);}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYPL2VHDKP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -152,7 +155,17 @@ html body{background:#D3EAFA;margin:0}
   .pill{background:none;padding:0;margin-top:18px}
   .chip{background:var(--m-tint)}
   .talk{bottom:24px;right:16px}
+  /* [v41] sales hero first on phones, Kuruvi below it */
+  .copy{order:-1;margin-top:0}
+  .floor{display:none}
+  .copy h1{font-size:clamp(40px,12vw,56px) !important;line-height:1}
 }
+.copy .facts{font-weight:700;margin:0 0 14px}
+.copy .offer{font-weight:800;margin:14px 0 6px;font-size:16px}
+.copy .sample{font-size:14px;color:var(--m-muted,#4b5d73);border:1.5px dashed currentColor;padding:6px 10px;margin:0 0 12px}
+.copy .noor{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.copy .noor img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--m-ink)}
+.copy .noor p{margin:0 !important;font-size:15px !important;line-height:1.35}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -213,15 +226,14 @@ html body{background:#D3EAFA;margin:0}
   </div>
 
   <div class="copy">
-    <h1>Mentell</h1>
-    <p data-t="line">Kuruvi flew into an EMI cage. Mentell finds your EMI-free date and opens the cage with one small saving a day.</p>
+    <!-- [v41] 21 Dec 2026: the first phone screen sells the free EMI-free date + the Rs99 plan (Body/Mind/Business moved to the footer) -->
+    <h1 data-t="h1">Free EMI-free date</h1>
+    <p class="facts" data-t="facts">3 minutes · Result free · No WhatsApp needed to see it</p>
     <a class="cta" id="cta" href="/financial/" data-money><span><span data-t="cta">Find my EMI-free date</span><small data-t="ctaSmall">3 minutes to start</small></span> <span aria-hidden="true">→</span></a>
-    <nav class="pill" aria-label="More from Mentell">
-      <a href="/physical/" data-pillar="physical" data-t="pBody">Body</a><i>·</i>
-      <a href="/mental/" data-pillar="mental" data-t="pMind">Mind</a><i>·</i>
-      <a href="/business/" data-pillar="business" data-t="pBiz">Business</a>
-    </nav>
-    <span class="chip"><b>150+</b> <span data-t="chip">joined in November</span></span>
+    <p class="offer" data-t="offer" data-offer-line>₹99 plan · 30 days · No auto-debit · 7-day refund</p>
+    <p class="sample" data-t="sample">Sample: EMI-free date Mar 2031 → with plan Aug 2029 (made-up numbers)</p>
+    <div class="noor"><img src="/noor-mohammed-mentell-founder.jpg" alt="Noor Mohammed J" width="56" height="56" decoding="async"><p><b>Noor Mohammed J</b><br><span data-t="noor">I closed all my own loans. I don't give loans. I give you a plan to close them.</span></p></div>
+    <span class="chip"><b id="buyersN">353+</b> <span data-t="chip">bought the ₹99 plan so far</span></span>
   </div>
 
   <a class="talk" id="talk" href="https://wa.me/919629843122?text=Would%20like%20to%20join%20mentell%20because%20i%20want%20to%20improve%20myself" target="_blank" rel="noopener" data-t="talk">Talk to Noor</a>
@@ -231,8 +243,7 @@ html body{background:#D3EAFA;margin:0}
   <a class="x-brand" href="/">mentell</a>
   <div class="x-cols">
     <div><b>Money</b><a href="/financial/">EMI-free plan</a><a href="/en/">Debt payoff planner (English)</a><a href="/hi/">EMI-free प्लान (हिन्दी)</a><a href="/guides/how-to-get-out-of-debt/">How to get out of debt</a></div>
-    <div><b>Body · Mind</b><a href="/physical/">21-day diet plan</a><a href="/mental/">Burnout check</a></div>
-    <div><b>Business</b><a href="/business/">Leak report</a></div>
+    <div><b>More from Mentell</b><a href="/physical/">Body</a><a href="/mental/">Mind</a><a href="/business/">Business</a></div>
     <div><b>Community</b><a href="https://chat.whatsapp.com/Jqjs0nPE7RY7Rt5lJ3nIKo" target="_blank" rel="noopener">WhatsApp group</a><a href="https://www.instagram.com/mentell.community/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@Noormohammed.j" target="_blank" rel="noopener">YouTube</a></div>
     <div><b>Mentell</b><a href="/about/">About Noor</a><a href="https://wa.me/919629843122" target="_blank" rel="noopener">WhatsApp Noor</a></div>
   </div>
@@ -245,18 +256,24 @@ html body{background:#D3EAFA;margin:0}
   var T = {
     ta: { sub:"Kuruvi-yoda goal", free:"Free pannu", turn:"Ippo unga turn →", subFree:"Kuruvi free aachu!",
       line:"Kuruvi EMI cage-la maatikichu. Mentell unga EMI-free date-a kaatum, dhinam oru chinna saving-la cage-a thirakkum.",
-      cta:"En EMI-free date paarunga", ctaSmall:"3 nimisham podhum", pBody:"Body", pMind:"Mind", pBiz:"Business",
-      chip:"per November-la join pannanga", talk:"Noor kitta pesunga", langH:"Mozhi", sound:"Kuruvi sound", on:"On", off:"Off",
+      cta:"Free EMI-free date paarunga", ctaSmall:"3 nimisham podhum",
+      h1:"Free EMI-free date", facts:"3 nimisham · Result free · WhatsApp thevai illa", offer:"{p} plan · {d} naal · Auto-debit illa · {r} naal refund",
+      sample:"Sample: EMI-free date Mar 2031 → plan-oda Aug 2029 (karpanai numbers)", noor:"Naan en loan ellam close pannen. Loan thara maaten. Close panna plan tharen.", pBody:"Body", pMind:"Mind", pBiz:"Business",
+      chip:"per ippo varaikkum ₹99 plan vaanginaanga", talk:"Noor kitta pesunga", langH:"Mozhi", sound:"Kuruvi sound", on:"On", off:"Off",
       nMoney:"Money: EMI-free plan", nBody:"Body: 21-day diet plan", nMind:"Mind: burnout check", nBiz:"Business: leak report", nAbout:"Noor pathi", money:"/financial/" },
     en: { sub:"Kuruvi's goal", free:"Free me", turn:"Your turn →", subFree:"Kuruvi is free!",
       line:"Kuruvi flew into an EMI cage. Mentell finds your EMI-free date and opens the cage with one small saving a day.",
-      cta:"Find my EMI-free date", ctaSmall:"3 minutes to start", pBody:"Body", pMind:"Mind", pBiz:"Business",
-      chip:"joined in November", talk:"Talk to Noor", langH:"Language", sound:"Kuruvi sound", on:"On", off:"Off",
+      cta:"Find my free EMI-free date", ctaSmall:"3 minutes to start",
+      h1:"Free EMI-free date", facts:"3 minutes · Result free · No WhatsApp needed to see it", offer:"{p} plan · {d} days · No auto-debit · {r}-day refund",
+      sample:"Sample: EMI-free date Mar 2031 → with plan Aug 2029 (made-up numbers)", noor:"I closed all my own loans. I don't give loans. I give you a plan to close them.", pBody:"Body", pMind:"Mind", pBiz:"Business",
+      chip:"bought the ₹99 plan so far", talk:"Talk to Noor", langH:"Language", sound:"Kuruvi sound", on:"On", off:"Off",
       nMoney:"Money: EMI-free plan", nBody:"Body: 21-day diet plan", nMind:"Mind: burnout check", nBiz:"Business: leak report", nAbout:"About Noor", money:"/en/" },
     hi: { sub:"कुरुवी का लक्ष्य", free:"आज़ाद करो", turn:"अब आपकी बारी →", subFree:"कुरुवी आज़ाद है!",
       line:"हमारी कुरुवी EMI के पिंजरे में फँस गई। Mentell आपकी EMI-मुक्त तारीख दिखाता है और रोज़ की छोटी बचत से पिंजरा खोलता है।",
-      cta:"मेरी EMI-मुक्त तारीख देखें", ctaSmall:"शुरू करने में 3 मिनट", pBody:"शरीर", pMind:"मन", pBiz:"बिज़नेस",
-      chip:"लोग नवंबर में जुड़े", talk:"Noor से बात करें", langH:"भाषा", sound:"कुरुवी की आवाज़", on:"चालू", off:"बंद",
+      cta:"मेरी मुफ़्त EMI-मुक्त तारीख देखें", ctaSmall:"शुरू करने में 3 मिनट",
+      h1:"मुफ़्त EMI-मुक्त तारीख", facts:"3 मिनट · नतीजा मुफ़्त · देखने के लिए WhatsApp ज़रूरी नहीं", offer:"{p} प्लान · {d} दिन · ऑटो-डेबिट नहीं · {r} दिन में रिफ़ंड",
+      sample:"नमूना: EMI-मुक्त तारीख Mar 2031 → प्लान से Aug 2029 (काल्पनिक नंबर)", noor:"मैंने अपने सारे लोन खुद चुकाए। मैं लोन नहीं देता। लोन बंद करने का प्लान देता हूँ।", pBody:"शरीर", pMind:"मन", pBiz:"बिज़नेस",
+      chip:"लोगों ने अब तक ₹99 प्लान लिया", talk:"Noor से बात करें", langH:"भाषा", sound:"कुरुवी की आवाज़", on:"चालू", off:"बंद",
       nMoney:"पैसा: EMI-मुक्त प्लान", nBody:"शरीर: 21 दिन का डाइट प्लान", nMind:"मन: बर्नआउट जाँच", nBiz:"बिज़नेस: लीक रिपोर्ट", nAbout:"Noor के बारे में", money:"/hi/" }
   };
   function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -274,7 +291,8 @@ html body{background:#D3EAFA;margin:0}
   function apply(l){
     lang = l; var t = T[l];
     document.documentElement.lang = l === 'hi' ? 'hi' : 'en-IN';
-    document.querySelectorAll('[data-t]').forEach(function(e){ var k = e.getAttribute('data-t'); if (t[k] != null) e.textContent = t[k]; });
+    var OC = (window.MENTELL_CONFIG || {}), OF = OC.offer || {}, OP = (OC.priceIndia && OC.priceIndia.label) || '₹99';
+    document.querySelectorAll('[data-t]').forEach(function(e){ var k = e.getAttribute('data-t'); if (t[k] != null) e.textContent = String(t[k]).replace('{p}', OP).replace('{d}', OF.accessDays || 30).replace('{r}', OF.refundDays || 7); });
     if (isFree) sub.textContent = t.subFree;
     document.querySelectorAll('[data-money]').forEach(function(a){ a.setAttribute('href', t.money); });
     document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
@@ -336,5 +354,11 @@ html body{background:#D3EAFA;margin:0}
   if (window.MentellLangHint) langHint(); else { var hs = document.querySelector('script[src^="/lang-hint.js"]'); if (hs) hs.addEventListener('load', langHint); }
 })();
 </script>
+<script>/* [v41] buyers chip: config total, then the live total from the database (public.buyer_count) */
+(function(){var C=window.MENTELL_CONFIG||{},S=C.salesCount||{},el=document.getElementById('buyersN');if(!el)return;var n=+S.n||0;
+function show(v){if(v>n){n=v;}el.textContent=n+'+';}show(n);
+if(S.live===false||!window.fetch||!/^https:\/\//.test(String(C.supabaseUrl||''))||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
+var k=String(C.supabasePublishableKey||'');fetch(C.supabaseUrl+'/rest/v1/rpc/buyer_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:k,Authorization:'Bearer '+k},body:'{}'})
+.then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});})();</script>
 </body>
 </html>

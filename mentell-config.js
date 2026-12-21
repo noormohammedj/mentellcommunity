@@ -64,9 +64,10 @@ window.MENTELL_CONFIG = {
     refundDays: 7,           // full refund if asked within this many days of paying
     refundStartDays: 2,      // working days for us to start a refund
     refundReachDays: '5–7',  // working days for the bank to show it
-    merchantName: 'Mentell',            // the name the Rs99 Razorpay payment page shows (checked 21 Dec 2026)
+    merchantName: 'Mentell',            // the name the Rs99 Razorpay payment page / UPI approval shows (Noor confirmed 21 Dec 2026)
     legalName: 'Mentell Community',     // registered business name (Noor, 21 Dec 2026). NOT Thedayzero: that is a separate Razorpay account
-    lending: false           // Mentell never gives loans
+    lending: false,          // Mentell never gives loans
+    unpaidDeleteDays: 30     // [v41] Noor, 21 Dec 2026: unpaid / not-renewed data is deleted after 30 days by public.run_retention (supabase/migrations/20261221_retention*.sql). Set 0 if that nightly job is ever stopped.
   },
 
   /* [v40] TRUST BLOCK on the result + Rs99 screens. Only TRUE, confirmed lines.
@@ -77,43 +78,43 @@ window.MENTELL_CONFIG = {
     mission: true,                                    // "Mission: 100,000 men loan-free by end of 2027"
     ownLoans: { ok: true },                           // Noor confirmed 21 Dec 2026
     career: { ok: true, years: 16, firms: 'EY / Accenture' },    // Noor confirmed 21 Dec 2026: 16 years
-    onTrack: { ok: true, n: 450, asOf: '21 Dec 2026' }           // Noor, 21 Dec 2026: 450 people on track. Update n as it grows
+    onTrack: { ok: false }   // 21 Dec 2026: the '450 on track' line is replaced by the live buyer counter (salesCount)
   },
  
   /* Razorpay Payment Links (public links, not keys) */
   loanPlanPaymentLink: 'https://rzp.io/rzp/bLStKNl3',      // ₹99 Mentell plan: Razorpay Payment Page "Close EMI soon with plan" (31 Oct 2026)
 
  
-  /* [v30, 30 Nov 2026] SALES PROOF: one line shown on the intro, the welcome screen and the Rs99 screen,
-     in the page's language. Keep it TRUE: Razorpay showed 150+ paid Rs99 plans in November 2026.
-     **words** = bold. '' = hidden for that language. Live "this week" counts come from the database. */
+  /* [v41, 21 Dec 2026] SALES PROOF + FLIP COUNTER: total people who bought the Rs99 plan, ALL TIME.
+     n = the latest true total (Noor: 353 on 21 Dec 2026). The site also asks the database for the live total
+     (public.buyer_count(), supabase/migrations/20261221_buyer_count.sql) and shows whichever is higher, so the
+     number grows by itself after every sale. {n} = the number, **words** = bold, '' = hidden for that language. */
   salesProof: {
-    ta: '**150+ per** November-la indha EMI-free plan vaanginaanga.',
-    en: '**150+ people** bought this EMI-free plan in November.',
-    hi: 'नवंबर में **150+ लोगों** ने यह EMI-मुक्त प्लान लिया।',
-    ja: '11月だけで**150人以上**がこの完済プランを購入しました。',
-    zh: '仅11月就有**150多人**购买了这份还清贷款计划。',
-    es: '**Más de 150 personas** compraron este plan para salir de deudas en noviembre.',
-    fr: '**Plus de 150 personnes** ont acheté ce plan de remboursement en novembre.',
-    de: '**Über 150 Menschen** haben diesen Schuldenfrei-Plan im November gekauft.',
-    ar: 'اشترى **أكثر من 150 شخصًا** خطة سداد الديون هذه في نوفمبر.'
+    ta: 'Ippo varaikkum **{n}+ per** indha ₹99 EMI-free plan vaanginaanga.',
+    en: '**{n}+ people** have bought this ₹99 EMI-free plan so far.',
+    hi: 'अब तक **{n}+ लोगों** ने यह ₹99 EMI-मुक्त प्लान लिया है।',
+    ja: 'これまでに**{n}人以上**がこの完済プランを購入しました。',
+    zh: '至今已有**{n}多人**购买了这份还清贷款计划。',
+    es: '**Más de {n} personas** ya compraron este plan para salir de deudas.',
+    fr: '**Plus de {n} personnes** ont déjà acheté ce plan de remboursement.',
+    de: '**Über {n} Menschen** haben diesen Schuldenfrei-Plan schon gekauft.',
+    ar: 'اشترى **أكثر من {n} شخصًا** خطة سداد الديون هذه حتى الآن.'
   },
 
-  /* [v31, 30 Nov 2026] FLIP COUNTER (/companion/companion.js): the buyers count shown as flip-calendar digits
-     with "+" and one line under it, on the intro, welcome and Rs99 screens. TRUE number only: Razorpay showed
-     154 paid Rs99 plans in November 2026, so 150 + "+". n: 0 = hide the counter (the salesProof line shows instead). */
   salesCount: {
-    n: 150,
+    n: 353,
+    asOf: '21 Dec 2026',
+    live: true,   // false = never ask the database, show n only
     words: {
-      ta: 'November maasam mattum **150+ per** nambi vaanginaanga.',
-      en: 'Trusted and bought by **150+ buyers** in November alone.',
-      hi: 'सिर्फ़ नवंबर में **150+ ख़रीदारों** ने भरोसा करके लिया।',
-      ja: '11月だけで**150人以上**の方に選ばれました。',
-      zh: '仅11月就有**150多位**用户信任并购买。',
-      es: 'Elegido por **más de 150 personas** solo en noviembre.',
-      fr: 'Choisi par **plus de 150 personnes** rien qu’en novembre.',
-      de: 'Allein im November von **über 150 Menschen** gekauft.',
-      ar: 'وثق به واشتراه **أكثر من 150 شخصًا** في نوفمبر وحده.'
+      ta: 'Ippo varaikkum **{n}+ per** ₹99 plan vaanginaanga.',
+      en: '**{n}+ people** have bought the ₹99 plan so far.',
+      hi: 'अब तक **{n}+ लोगों** ने ₹99 प्लान लिया है।',
+      ja: 'これまでに**{n}人以上**が購入しました。',
+      zh: '至今已有**{n}多位**用户购买。',
+      es: '**Más de {n} personas** ya lo compraron.',
+      fr: '**Plus de {n} personnes** l’ont déjà acheté.',
+      de: 'Schon von **über {n} Menschen** gekauft.',
+      ar: 'اشتراه **أكثر من {n} شخصًا** حتى الآن.'
     }
   },
 

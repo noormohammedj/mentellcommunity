@@ -40,6 +40,7 @@ test('the config holds the one confirmed offer', () => {
 });
 
 test('no page promises a subscription, Rs299/month, auto-debit or a 50%-off app deal', () => {
+  // Noor, 21 Dec 2026: one and only ₹99. No ₹299 anywhere.
   const bad = [
     [/(₹|Rs\.?|INR)\s?299\b/i, 'Rs299'],
     [/299\s*\/\s*(month|mo|maasam)/i, '299 a month'],
@@ -83,7 +84,7 @@ test('every money page loads the shared offer file and uses it for the price lin
   const ta = fs.readFileSync(path.join(ROOT, 'financial/index.html'), 'utf8');
   assert.match(ta, /id="pwPer" data-offer="per"/);
   assert.match(ta, /data-offer-box/);
-  assert.match(ta, /class="small pw-refund" data-offer="refund"/);
+  assert.match(ta, /class="pw-refund pw-refund-top" data-offer="refund"/);
 });
 
 test('offer sentences render the same facts in Tanglish, Tamil script and English', () => {
