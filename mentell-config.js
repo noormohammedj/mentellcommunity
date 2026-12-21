@@ -149,9 +149,13 @@ window.MENTELL_CONFIG = {
   recentResults: [608, 1308, 1824, 3709],
  
   /* [v40] Proof inside the money funnel: ONLY entries with permission:true are shown, first name + city only,
-     never a phone number. As of 21 Dec 2026 none is confirmed, so the funnel shows only the real sales count. */
+     never a phone number. */
   funnelProof: [
-    // { name: 'K., Chennai', ta: 'Leak calculator paathu shock aayitten...', permission: true }
+    // Noor confirmed 21 Dec 2026 that all three gave permission. First initial + city only; no savings amounts
+    // in the funnel (results differ, nothing is guaranteed).
+    { name: 'K., Chennai', ta: 'Leak calculator paathu shock aayitten, evalo kaasu waste pannitu irundhu irukkean. Thanks bro.', permission: true },
+    { name: 'M., Madurai', ta: 'En husband-ku nerya loan irukku, enna panna-nu theriyaama irundhom. Coaching neriya help pannudhu, ippo nimmadhiya thoongaraaru.', permission: true },
+    { name: 'A., Coimbatore', ta: 'Eppo paaru tension-aave irukkum, ippo dhaan konjam nimmadhiya irukku.', permission: true }
   ],
 
   /* Real reviews ONLY, with the person's permission. Empty = review section hidden.

@@ -1604,7 +1604,7 @@ function trustBlock(){
     <div><b>${esc(T0.name||'Noor Mohammed J')}</b>, Mentell<br><span class="small">${lines.map(esc).join('<br>')}</span>
     <p class="small notloan">${esc(window.MentellOffer ? MentellOffer.text('notLoan') : '')}</p></div>`;
   const pv = $('#pwVoices'), vs = (CFG.funnelProof || []).filter(v => v && v.permission === true && v.ta && v.name);
-  if (pv){ pv.hidden = !vs.length; pv.innerHTML = vs.slice(0,3).map(v => `<blockquote>"${esc(v.ta)}"<cite>${esc(v.name)}</cite></blockquote>`).join(''); }
+  if (pv){ pv.hidden = !vs.length; pv.innerHTML = `<p class="small"><b>${esc(tx('Mentell use pannavanga sonnadhu (avanga permission-oda)', 'Mentell பயன்படுத்தியவர்கள் சொன்னது (அவர்கள் அனுமதியுடன்)'))}</b></p>` + vs.slice(0,3).map(v => `<blockquote>"${esc(v.ta)}"<cite>${esc(v.name)}</cite></blockquote>`).join('') + `<p class="small">${esc(tx('Ovvoruthar result-um vera. Endha result-um guarantee illa.', 'ஒவ்வொருவரின் முடிவும் வேறு. எந்த முடிவுக்கும் உத்தரவாதம் இல்லை.'))}</p>`; }
 }
 function showPay(state){
   if (state === 'failed') funnel('payment_failed', {});
