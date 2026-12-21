@@ -51,6 +51,13 @@ The Android app is native Java (not a web wrapper). It reaches the internet only
      encrypted in transit; users can request deletion (mentell.co.in/delete-account); not shared; not for ads.
    - Privacy policy URL stays https://mentell.co.in/privacy/app/ (updated in this change).
    - Financial features declaration: "personal finance tracker", no loans offered.
+   - App access: Today and Progress need the ₹99 plan, so reviewers need a way in. Give a test WhatsApp number and
+     email whose plan is open (a free gift order made in admin), with the steps: Plan, "Paid on mentell.co.in
+     already?", type the number and email, Open my plan. Without this the review is usually rejected.
+   - Account deletion: in-app Settings, "Delete my account" (WhatsApp request) and the web page
+     https://mentell.co.in/delete-account/ (enter this URL in the Data safety form).
+   - Content rating questionnaire; target audience 18+; Ads: no.
+   - Release order: deploy the API (steps 1-2) BEFORE 1.2.0 reaches anyone, or the Plan screen cannot reach the server.
 
 ## Routes (summary)
 
