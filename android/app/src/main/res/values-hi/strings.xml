@@ -269,4 +269,6 @@
     <string name="plan_synced">%1$s सिंक हुआ</string>
     <string name="plan_sign_out">इस फ़ोन से साइन आउट करें</string>
     <string name="plan_refund">Google Play पेमेंट का रिफ़ंड: Google Play, Order history.</string>
+    <string name="set_delete_account">मेरा अकाउंट मिटाएँ</string>
+    <string name="set_delete_account_q">इससे Mentell को WhatsApp पर आपका अकाउंट, प्लान और ट्रैकर डेटा मिटाने का अनुरोध जाएगा। हम 7 दिन में मिटाकर WhatsApp पर बताएँगे। पेमेंट रिकॉर्ड सिर्फ़ क़ानून के हिसाब से रखे जाते हैं।</string>
 </resources>

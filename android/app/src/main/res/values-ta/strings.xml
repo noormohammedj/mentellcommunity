@@ -269,4 +269,6 @@
     <string name="plan_synced">%1$s sync aachu</string>
     <string name="plan_sign_out">Indha phone-la sign out pannu</string>
     <string name="plan_refund">Google Play payment refund: Google Play, Order history.</string>
+    <string name="set_delete_account">En account-a delete pannu</string>
+    <string name="set_delete_account_q">Unga account, plan, tracker data delete panna Mentell-ku WhatsApp-la request pogum. 7 naalukkulla delete panni WhatsApp-la solluvom. Payment records mattum sattam sollura varai irukkum.</string>
 </resources>
