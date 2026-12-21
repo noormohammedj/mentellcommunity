@@ -97,8 +97,9 @@
     help: { tl: 'Help', ta: 'உதவி', en: 'Help' }
   };
 
-  function sub(s, phone) {
-    return String(s).replace(/\{p\}/g, price(phone)).replace(/\{d\}/g, DAYS).replace(/\{r\}/g, REF)
+  var LABEL = '';   // set by a page that knows the buyer's own price (fill(root, label))
+  function sub(s, phone, label) {
+    return String(s).replace(/\{p\}/g, label || LABEL || price(phone)).replace(/\{d\}/g, DAYS).replace(/\{r\}/g, REF)
       .replace(/\{m\}/g, MERCHANT).replace(/\{w\}/g, WA_SHOW);
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -107,26 +108,27 @@
   var KEY = 'mentell_script';
   function script() { try { return localStorage.getItem(KEY) === 'ta' ? 'ta' : 'tl'; } catch (e) { return 'tl'; } }
 
-  function text(key, sc, phone) {
+  function text(key, sc, phone, label) {
     var t = T[key] || L[key]; if (!t) return '';
     sc = sc || script();
-    return sub(t[sc] || t.tl || t.en, phone);
+    return sub(t[sc] || t.tl || t.en, phone, label);
   }
-  function box(sc, phone) {
+  function box(sc, phone, label) {
     sc = sc || script();
     function row(k, v) { return '<div class="mo-row"><span>' + esc(sub(L[k][sc] || L[k].en)) + '</span><b>' + esc(v) + '</b></div>'; }
     return '<div class="mo-box" role="group" aria-label="' + esc(L.head[sc]) + '">' +
       '<b class="mo-head">' + esc(L.head[sc]) + '</b>' +
-      row('amount', price(phone)) +
+      row('amount', label || LABEL || price(phone)) +
       row('time', sub(L.days[sc])) +
       row('autodebit', sub(L.no[sc])) +
       row('refund', sub(L.refundV[sc])) +
       row('name', MERCHANT) +
       row('help', 'WhatsApp ' + WA_SHOW) +
-      '<p class="mo-note">' + esc(text('merchant', sc, phone)) + '</p>' +
+      '<p class="mo-note">' + esc(text('merchant', sc, phone, label)) + '</p>' +
       '</div>';
   }
-  function fill(root) {
+  function fill(root, label) {
+    if (label) LABEL = label;
     root = root || document;
     var sc = script(), els = root.querySelectorAll('[data-offer]'), i;
     for (i = 0; i < els.length; i++) {
