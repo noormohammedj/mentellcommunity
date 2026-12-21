@@ -3,7 +3,7 @@
 --   (a) people who reached the Rs99 screen but never paid, and
 --   (b) buyers whose access ended 30+ days ago and who did not renew,
 -- once they have also been inactive for 30 days. Admins are never touched.
--- KEPT: payments, orders, entitlements (refunds, tax, accounting) with the name/number removed from payments.
+-- KEPT: payments and orders (refunds, tax, accounting): their link to the person is cut and the phone number removed.
 --
 -- HOW TO USE (Supabase -> SQL editor):
 --   1. Run this whole file. It only creates functions; nothing is deleted.
@@ -47,7 +47,6 @@ begin
     where coalesce(p.created_at, p.first_seen_at, now()) < cutoff
       and coalesce(p.last_active_at, p.updated_at, p.created_at, now()) < cutoff
       and (p.auth_user_id is null or not exists (select 1 from admins a where a.auth_user_id = p.auth_user_id))
-      and coalesce(p.phone, '') not like 'deleted-%'   -- not already emptied
       and not exists (select 1 from entitlements e where e.profile_id = p.id and (
             (e.revoked_at is null and (e.ends_at is null or e.ends_at > cutoff))
             or (e.revoked_at is not null and e.revoked_at > cutoff)))
@@ -118,16 +117,9 @@ begin
      where profile_id in (select profile_id from _ret);
     get diagnostics n = row_count; out := out || jsonb_build_object('payments_anonymised', n);
 
-    -- 5. the profile: deleted when nothing financial points at it, otherwise emptied
-    -- only columns that may be empty are emptied (prod: phone is NOT NULL, so it gets a unique placeholder)
-    select string_agg(format('%I = null', column_name), ', ') into t
-      from information_schema.columns
-     where table_schema = 'public' and table_name = 'profiles' and is_nullable = 'YES'
-       and column_name in ('name', 'email', 'city', 'job', 'would_pay', 'access_token', 'auth_user_id', 'salary_day', 'legacy_lead_id');
-    execute 'update public.profiles set phone = ''deleted-'' || id::text' || coalesce(', ' || t, '')
-         || ' where id in (select profile_id from _ret where keep_row)';
-    get diagnostics n = row_count; out := out || jsonb_build_object('profiles_emptied', n);
-    delete from profiles where id in (select profile_id from _ret where not keep_row);
+    -- 5. the profile itself. On prod, orders / payments / lead_events keep their rows (profile_id -> null, ON DELETE SET NULL);
+    --    entitlements, plans, logs, loans, recovery codes etc. go with it (ON DELETE CASCADE).
+    delete from profiles where id in (select profile_id from _ret);
     get diagnostics n = row_count; out := out || jsonb_build_object('profiles_deleted', n);
 
     -- 6. their login (tracker accounts)
