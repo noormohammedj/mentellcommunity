@@ -1492,6 +1492,7 @@ function renderStand(){
    phone (hasSession) are let through, as before v16. */
 const PAYWALL = CFG.paywall !== false && /^https:\/\//.test(String(CFG.supabaseUrl||'')) && !!CFG.supabasePublishableKey;
 const SB_URL = String(CFG.supabaseUrl||''), SB_KEY = String(CFG.supabasePublishableKey||'');
+const sbUrl = p => (window.MentellAPI ? window.MentellAPI.url(p) : SB_URL + p);   // [v40] through the API layer when MENTELL_CONFIG.apiUrl is set
 const PAY_MOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('paymock') || '';   // test mode, never on the live site
 function paidOk(){ const p = S.paid; return !!(p && p.o && (p.f || (p.u && Date.parse(p.u) > Date.now()))); }
 // [v26] false = no free result: see freeTier in mentell-config.js
@@ -1541,7 +1542,7 @@ function setPrice(o){
 }
 async function payApi(fn, body){
   if (PAY_MOCK) return payMock(fn);
-  const r = await fetch(`${SB_URL}/functions/v1/${fn}`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const r = await fetch(sbUrl(`/functions/v1/${fn}`), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
   const j = await r.json().catch(()=>({}));
   if (!r.ok) throw new Error(j.error || 'http_'+r.status);
   return j;
@@ -1674,7 +1675,7 @@ async function pollPaid(){
 async function recheckPaid(){
   if (!PAYWALL || PAY_MOCK || !S.paid || !S.paid.o) return;
   try{
-    const r = await fetch(`${SB_URL}/rest/v1/rpc/order_status`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({p_order:S.paid.o})});
+    const r = await fetch(sbUrl('/rest/v1/rpc/order_status'), {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({p_order:S.paid.o})});
     if (!r.ok) return;
     const st = await r.json();
     if (!st || st.status !== 'paid'){ if (st && st.status) { S.paid = null; save(); } return; }
@@ -1686,7 +1687,7 @@ async function recheckPaid(){
    webhook matches the payment to the order by phone. This page asks order_status until it says paid. */
 const PAGE_URL = /^https:\/\/pages\.razorpay\.com\//.test(String(CFG.paymentPageUrl||'')) ? String(CFG.paymentPageUrl) : '';
 async function rpcAnon(fn, args){
-  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify(args)});
+  const r = await fetch(sbUrl(`/rest/v1/rpc/${fn}`), {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify(args)});
   const j = await r.json().catch(()=>null);
   if (!r.ok) throw new Error((j && j.message) || 'http_'+r.status);
   return j;
@@ -2276,7 +2277,7 @@ async function sbFetch(path, init, ms){
   const ctl = ('AbortController' in window) ? new AbortController() : null;
   const t = setTimeout(()=>ctl && ctl.abort(), ms || 20000);
   try{
-    const r = await fetch(SB_URL + path, Object.assign({}, init, {signal: ctl ? ctl.signal : undefined}));
+    const r = await fetch(sbUrl(path), Object.assign({}, init, {signal: ctl ? ctl.signal : undefined}));
     const j = r.status === 204 ? null : await r.json().catch(()=>null);
     return {status: r.status, json: j};
   } finally { clearTimeout(t); }
@@ -2992,7 +2993,7 @@ async function openPersonalLink(tok, quiet){   // [v28] → true when it opened 
   document.body.appendChild(c);
   try{
     let r = null;
-    try{ const x = await fetch(`${SB_URL}/functions/v1/account`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({action:'link', token:tok})}); r = await x.json().catch(()=>null); }catch(e){}
+    try{ const x = await fetch(sbUrl('/functions/v1/account'), {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({action:'link', token:tok})}); r = await x.json().catch(()=>null); }catch(e){}
     if (!r || !r.ok){ track('link_open', {result:(r && r.err) || 'error'}); if (quiet) return false; openRestore('badlink'); $('#rsErr').textContent = L24.badlink; return false; }
     const ph = /^\+91[6-9]\d{9}$/.test(String(r.phone)) ? String(r.phone).slice(1) : String(r.phone||'');
     if (r.plan && r.plan.v === 15 && !S.salary){ const keep = {paid:S.paid, pendingPay:S.pendingPay}; S = Object.assign(loadState(r.plan), keep); S.rg = REGIONS[r.plan.rg] ? r.plan.rg : ''; stampRegion(ph); }

@@ -14,6 +14,11 @@ window.MENTELL_CONFIG = {
      order). The secret key and Razorpay secrets live only in Supabase, never here. */
   supabaseUrl: 'https://hghrmxpvmfxviwnmnskm.supabase.co',
   supabasePublishableKey: 'sb_publishable_eeEM_dV1x6TRXvkefUxdJQ_lxzBZ__x',
+  /* [v40, 22 Dec 2026] API layer (supabase/functions/api). When set, every call the pages make to the
+     database, payments and login goes through this one front door (input checks + rate limits) instead of
+     straight to Supabase. Empty = off (pages call Supabase directly, as before). Turn on only after the
+     "api" Edge Function is deployed:  'https://hghrmxpvmfxviwnmnskm.supabase.co/functions/v1/api'  */
+  apiUrl: '',
   /* [v19, 7 Nov 2026] Leads go only to the database (Supabase). true = also copy them to the old Sheet. */
   sheetLeads: false,
   /* ₹99 plan on financial.html: paid through Razorpay Checkout (create-order / verify-payment
@@ -312,7 +317,7 @@ window.MENTELL_ROADMAP_PAY_URL = window.MENTELL_CONFIG.loanPlanPaymentLink;
       try {
         var d = JSON.parse(init.body);
         if (d && typeof d === 'object') {
-          send(SB + '/rest/v1/rpc/log_lead', {
+          send(window.MentellAPI ? window.MentellAPI.url('/rest/v1/rpc/log_lead') : SB + '/rest/v1/rpc/log_lead', {
             method: 'POST', keepalive: true,
             headers: { 'Content-Type': 'application/json', apikey: KEY },
             body: JSON.stringify({ payload: payload(d) })
@@ -550,4 +555,41 @@ window.MENTELL_ROADMAP_PAY_URL = window.MENTELL_CONFIG.loanPlanPaymentLink;
   else onReady();
 
   window.MentellAnalytics = { version: 1, pillar: PILLAR, internal: INTERNAL, debug: DEBUG };
+})();
+
+/* =====================================================================
+   [v40, 22 Dec 2026] Mentell API client. Every page's backend call goes through MentellAPI.url(path):
+   with MENTELL_CONFIG.apiUrl set, a Supabase path is turned into its API route (the same list as
+   supabase/functions/api/routes.ts); with it empty, the path goes straight to Supabase as before.
+   Paths with no route (the admin page) always go straight to Supabase.
+   ===================================================================== */
+(function () {
+  var C = window.MENTELL_CONFIG || {};
+  var SB = String(C.supabaseUrl || '');
+  var A = String(C.apiUrl || '').replace(/\/+$/, '');
+  if (!/^https:\/\//.test(A) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(A.split('/').slice(0, 3).join('/'))) A = '';
+  var RPC = {
+    buyer_count: 'stats/buyers', recent_buyers: 'stats/recent-buyers', notify_live: 'notify/live',
+    log_lead: 'leads', log_funnel_event: 'events',
+    start_page_order: 'orders/page', start_paypal_order: 'orders/paypal', claim_paypal: 'orders/paypal/claim',
+    order_status: 'orders/status', my_access_link: 'orders/link',
+    restore_access: 'access/restore', request_my_link: 'access/request-link', redeem_gift: 'access/gift', resume_plan: 'access/resume',
+    tracker_state: 'me/state', tracker_save_plan: 'me/plan', tracker_log: 'me/log', tracker_delete: 'me/delete', tracker_launch: 'me/launch',
+    jodi_get: 'jodi/get', jodi_invite: 'jodi/invite', jodi_accept: 'jodi/accept', jodi_chirp: 'jodi/chirp',
+    jodi_push: 'jodi/push', jodi_leave: 'jodi/leave', jodi_report: 'jodi/report'
+  };
+  var FN = { account: 'account', 'create-order': 'orders/razorpay', 'verify-payment': 'orders/verify' };
+  function route(path) {
+    var m;
+    if ((m = /^\/rest\/v1\/rpc\/([a-z_]+)$/.exec(path))) return RPC[m[1]] || null;
+    if ((m = /^\/functions\/v1\/([a-z-]+)$/.exec(path))) return FN[m[1]] || null;
+    if (path === '/auth/v1/token?grant_type=refresh_token') return 'auth/refresh';
+    if (path === '/auth/v1/logout') return 'auth/logout';
+    return null;
+  }
+  window.MentellAPI = {
+    on: !!A,
+    route: route,
+    url: function (path) { var r = A && route(path); return r ? A + '/v1/' + r : SB + path; }
+  };
 })();

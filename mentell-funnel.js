@@ -95,7 +95,7 @@
     } catch (e) {}
     if (LOCAL || !/^https:\/\//.test(SB) || !KEYP || !window.fetch) return true;
     try {
-      fetch(SB + '/rest/v1/rpc/log_funnel_event', {
+      fetch((window.MentellAPI ? window.MentellAPI.url('/rest/v1/rpc/log_funnel_event') : SB + '/rest/v1/rpc/log_funnel_event'), {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json', apikey: KEYP },
         body: JSON.stringify({ p: row })
