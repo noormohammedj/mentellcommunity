@@ -1,4 +1,6 @@
-# Google Play store listing: Mentell v1.0.0
+# Google Play store listing: Mentell v1.2.0 (22 Dec 2026)
+
+In-app purchase: "Mentell plan, 30 days", ₹99, one-time (Play product money_plan_30d). Play shows "Contains in-app purchases" itself.
 
 App name (max 30): Mentell: Kuruvi EMI Tracker
 Category: Finance. Contact website: https://mentell.co.in. Privacy policy: https://mentell.co.in/privacy/app/
@@ -8,7 +10,7 @@ Images in this folder: icon-512.png (512x512), feature-graphic-1024x500.png. Pho
 ## English (en-IN)
 
 Short description (max 80):
-Log savings daily, free Kuruvi from your loan cage, see your EMI-free date.
+Log savings daily, set Kuruvi free from your loan cage, see your EMI-free date.
 
 Full description:
 Kuruvi the sparrow is locked in your loan cage. Every loan you carry is a padlock on it. Mentell helps you set her free, one small saving at a time.
@@ -30,8 +32,11 @@ REMINDERS THAT HELP
 IN YOUR LANGUAGE
 Tamil (Tanglish), English and Hindi.
 
-PRIVATE BY DESIGN
-No sign-up. No bank login. No SMS reading. The app does not use the internet: your loans and entries stay on your phone, and one tap in Settings deletes them.
+FREE AND ₹99
+Your loans and your EMI-free date are free. The daily tracker (one-tap saves, the cage, streaks and progress) is the Mentell plan: ₹99 once for 30 days through Google Play. No auto-debit; it does not renew by itself. If you already paid on mentell.co.in, the same plan opens in the app.
+
+YOUR DATA
+No bank login. No SMS reading. Your loans stay on your phone. With the plan, your name, WhatsApp number and daily saves and spends are kept in your Mentell account, so they come back on a new phone. Settings has "Delete all my data" for the phone and "Delete my account" for the account.
 
 Mentell is a tracker. It does not lend money or arrange loans, and its dates are estimates from the numbers you type, not financial advice.
 
@@ -62,8 +67,11 @@ REMINDERS
 MOZHI
 Tamil (Tanglish), English, Hindi.
 
-UNGA DATA UNGA PHONE-LA
-Sign-up illa. Bank login illa. SMS padikkaadhu. App internet use pannaadhu: unga loans, entries unga phone-la mattum. Settings-la oru tap-la ellaam delete pannalaam.
+FREE-UM ₹99-UM
+Unga loans, EMI-free date free. Daily tracker (oru tap save, cage, streak, progress) Mentell plan-la: Google Play-la ₹99 oru thadavai, 30 naal. Auto-debit illa, thaana renew aagaadhu. mentell.co.in-la already pay panniyirundha, adhe plan app-la-um open aagum.
+
+UNGA DATA
+Bank login illa. SMS padikkaadhu. Unga loans unga phone-la mattum. Plan irundha, unga peyar, WhatsApp number, daily saves, spends unga Mentell account-la irukkum, pudhu phone-la thirumba varum. Settings-la "Delete all my data" (phone), "Delete my account" (account) rendum irukku.
 
 Mentell oru tracker. Kadan kudukkaadhu, loan arrange pannaadhu. Dates ellaam neenga podra numbers vachu oru estimate, financial advice illa.
 
@@ -94,7 +102,10 @@ Mentell आपकी हर बचत को सबसे महँगे लो
 आपकी भाषा में
 तमिल (Tanglish), अंग्रेज़ी और हिंदी।
 
-आपका डेटा आपके फ़ोन पर
-न साइन-अप, न बैंक लॉगिन, न SMS पढ़ना। ऐप इंटरनेट इस्तेमाल नहीं करता: आपके लोन और एंट्री आपके फ़ोन पर ही रहते हैं, और सेटिंग्स में एक टैप से सब मिट जाता है।
+मुफ़्त और ₹99
+आपके लोन और EMI-मुक्त तारीख मुफ़्त हैं। डेली ट्रैकर (एक टैप में बचत, पिंजरा, स्ट्रीक, प्रोग्रेस) Mentell प्लान है: Google Play से ₹99 एक बार, 30 दिन के लिए। कोई ऑटो-डेबिट नहीं, अपने आप रिन्यू नहीं होता। अगर mentell.co.in पर पहले ही पेमेंट किया है, तो वही प्लान ऐप में भी खुलता है।
+
+आपका डेटा
+न बैंक लॉगिन, न SMS पढ़ना। आपके लोन आपके फ़ोन पर ही रहते हैं। प्लान के साथ आपका नाम, WhatsApp नंबर और रोज़ की बचत-ख़र्च आपके Mentell अकाउंट में रहते हैं, ताकि नए फ़ोन पर वापस मिलें। सेटिंग्स में फ़ोन के लिए "मेरा सारा डेटा मिटाएँ" और अकाउंट के लिए "मेरा अकाउंट मिटाएँ" है।
 
 Mentell एक ट्रैकर है। यह कर्ज़ नहीं देता और लोन नहीं दिलाता। तारीखें आपके लिखे आँकड़ों से बना अनुमान हैं, वित्तीय सलाह नहीं।

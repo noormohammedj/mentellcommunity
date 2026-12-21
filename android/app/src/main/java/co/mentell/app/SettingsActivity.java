@@ -17,6 +17,8 @@ import java.util.Locale;
 
 public class SettingsActivity extends BaseActivity {
     static final String PRIVACY_URL = "https://mentell.co.in/privacy/app/";
+    static final String DELETE_URL = "https://mentell.co.in/delete-account/";
+    static final String DELETE_WA = "https://wa.me/919629843122?text=";
 
     @Override
     protected void onCreate(Bundle b) {
@@ -121,6 +123,24 @@ public class SettingsActivity extends BaseActivity {
                 })
                 .setNegativeButton(R.string.cancel, null).show());
         page.addView(wipe, Ui.lpMargin(this, -1, -2, 14));
+
+        // Google Play account-deletion rule: the app must offer a way to ask for the account to be deleted.
+        // The request goes to Mentell on WhatsApp from the person's own number (same as mentell.co.in/delete-account).
+        Button delAcc = Ui.button(this, getString(R.string.set_delete_account), Ui.CREAM, 0xFFB3261E);
+        delAcc.setOnClickListener(v -> new AlertDialog.Builder(this)
+                .setMessage(R.string.set_delete_account_q)
+                .setPositiveButton(R.string.set_delete_account, (a, bb) -> {
+                    String who = Account.phone(this);
+                    String text = "Please delete my Mentell account" + (who.isEmpty() ? " (this number)" : " (+" + who + ")");
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(DELETE_WA + Uri.encode(text))));
+                    } catch (Exception e) {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(DELETE_URL)));
+                    }
+                    Account.signOut(this);
+                })
+                .setNegativeButton(R.string.cancel, null).show());
+        page.addView(delAcc, Ui.lpMargin(this, -1, -2, 10));
 
         TextView about = Ui.text(this, getString(R.string.set_about, BuildConfig.VERSION_NAME), 13, 400, Ui.INK_SOFT);
         page.addView(about, Ui.lpMargin(this, -1, -2, 24));

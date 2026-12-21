@@ -297,4 +297,6 @@
     <string name="plan_synced">Synced %1$s</string>
     <string name="plan_sign_out">Sign out on this phone</string>
     <string name="plan_refund">Refunds for Google Play payments: Google Play, Order history.</string>
+    <string name="set_delete_account">Delete my account</string>
+    <string name="set_delete_account_q">This sends Mentell a WhatsApp request to delete your account, its plan and its tracker data. We delete it within 7 days and confirm on WhatsApp. Payment records are kept only as the law requires.</string>
 </resources>
