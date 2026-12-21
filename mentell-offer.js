@@ -20,7 +20,7 @@
   'use strict';
   var C = window.MENTELL_CONFIG || {};
   var O = C.offer || {};
-  var DAYS = O.accessDays || 30, REF = O.refundDays || 7, MERCHANT = O.merchantName || 'Thedayzero';
+  var DAYS = O.accessDays || 30, REF = O.refundDays || 7, MERCHANT = O.merchantName || 'Mentell', LEGAL = O.legalName || 'Mentell Community';
   var WA = String(C.whatsappNumber || '');
   var WA_SHOW = WA.length === 12 ? '+' + WA.slice(0, 2) + ' ' + WA.slice(2, 7) + ' ' + WA.slice(7) : '+' + WA;
 
@@ -53,9 +53,9 @@
       en: 'Not happy? WhatsApp us within {r} days for a full {p} refund. No questions.'
     },
     merchant: {
-      tl: 'Payment page-la "{m}" nu varum. Adhu Mentell-oda registered business name.',
-      ta: 'பணம் செலுத்தும் பக்கத்தில் "{m}" என்று வரும். அது Mentell-இன் பதிவு செய்யப்பட்ட வணிகப் பெயர்.',
-      en: 'The payment page and your bank SMS will show "{m}". That is Mentell\u2019s registered business name.'
+      tl: 'Razorpay payment page-la "{m}" nu varum. Registered business name: {l}.',
+      ta: 'Razorpay பணம் செலுத்தும் பக்கத்தில் "{m}" என்று வரும். பதிவு செய்யப்பட்ட வணிகப் பெயர்: {l}.',
+      en: 'The Razorpay payment page shows "{m}". Registered business name: {l}.'
     },
     support: {
       tl: 'Help venumna: WhatsApp {w}',
@@ -100,7 +100,7 @@
   var LABEL = '';   // set by a page that knows the buyer's own price (fill(root, label))
   function sub(s, phone, label) {
     return String(s).replace(/\{p\}/g, label || LABEL || price(phone)).replace(/\{d\}/g, DAYS).replace(/\{r\}/g, REF)
-      .replace(/\{m\}/g, MERCHANT).replace(/\{w\}/g, WA_SHOW);
+      .replace(/\{m\}/g, MERCHANT).replace(/\{l\}/g, LEGAL).replace(/\{w\}/g, WA_SHOW);
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -210,7 +210,7 @@
     return String(d[key] || RW.en[key] || '').replace(/\{t\}/g, t == null ? '' : t).replace(/\{l\}/g, l == null ? '' : l);
   }
 
-  window.MentellOffer = { text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, strings: T, rewards: RW };
+  window.MentellOffer = { text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, legal: LEGAL, strings: T, rewards: RW };
   window.MentellScript = { get: script, set: setScript, apply: function () { applyScript(script()); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

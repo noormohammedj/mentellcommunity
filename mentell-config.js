@@ -64,7 +64,8 @@ window.MENTELL_CONFIG = {
     refundDays: 7,           // full refund if asked within this many days of paying
     refundStartDays: 2,      // working days for us to start a refund
     refundReachDays: '5–7',  // working days for the bank to show it
-    merchantName: 'Thedayzero',   // the name Razorpay shows on the payment sheet and bank SMS
+    merchantName: 'Mentell',            // the name the Rs99 Razorpay payment page shows (checked 21 Dec 2026)
+    legalName: 'Mentell Community',     // registered business name (Noor, 21 Dec 2026). NOT Thedayzero: that is a separate Razorpay account
     lending: false           // Mentell never gives loans
   },
 
@@ -74,9 +75,9 @@ window.MENTELL_CONFIG = {
     photo: '/noor-mohammed-mentell-founder.jpg',
     name: 'Noor Mohammed J',
     mission: true,                                    // "Mission: 100,000 men loan-free by end of 2027"
-    ownLoans: { ok: false },                          // "closed his own loans": not written anywhere on the site yet; confirm first
-    career: { ok: false, years: 15, firms: 'EY / Accenture' },   // not on /about/ yet; confirm first
-    onTrack: { ok: false, n: 347, asOf: '20 Dec 2026' }          // "347 people on track": confirm the wording first
+    ownLoans: { ok: true },                           // Noor confirmed 21 Dec 2026
+    career: { ok: true, years: 16, firms: 'EY / Accenture' },    // Noor confirmed 21 Dec 2026: 16 years
+    onTrack: { ok: true, n: 450, asOf: '21 Dec 2026' }           // Noor, 21 Dec 2026: 450 people on track. Update n as it grows
   },
  
   /* Razorpay Payment Links (public links, not keys) */

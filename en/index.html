@@ -1563,7 +1563,7 @@ function openCheckout(o){
     const rzp = new Razorpay({
       key:o.key_id, order_id:o.razorpay_order_id, amount:o.amount, currency:o.currency, name:'Mentell', description:o.description,
       prefill:{name:LEAD.name, contact:'+'+LEAD.phone}, notes:{mentell_order:o.order_id}, theme:{color:'#000000'},
-      image:'https://mentell.co.in/apple-touch-icon.png',   // Mentell's logo on the sheet (the Razorpay account's own logo is thedayzero's)
+      image:'https://mentell.co.in/apple-touch-icon.png',   // Mentell's logo on the sheet
       handler:r=>resolve({ok:true, r}), modal:{ondismiss:()=>resolve({dismissed:true}), confirm_close:true}
     });
     rzp.on('payment.failed', e=>resolve({failed:true, why:(e && e.error ? [e.error.reason, e.error.description].join(' ') : '')}));

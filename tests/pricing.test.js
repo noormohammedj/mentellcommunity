@@ -95,9 +95,9 @@ test('offer sentences render the same facts in Tanglish, Tamil script and Englis
   for (const sc of ['tl', 'ta', 'en']) {
     assert.match(O.text('once', sc, '', '₹99'), /₹99.*30/);
     assert.match(O.text('refund', sc, '', '₹99'), /7/);
-    assert.match(O.text('merchant', sc), /Thedayzero/);
+    assert.match(O.text('merchant', sc), /Mentell Community/);
     const box = O.box(sc, '', '₹99');
-    for (const want of ['₹99', '30', '7', 'Thedayzero', 'WhatsApp']) assert.ok(box.includes(want), sc + ' box has ' + want);
+    for (const want of ['₹99', '30', '7', 'Mentell Community', 'WhatsApp']) assert.ok(box.includes(want), sc + ' box has ' + want);
   }
   assert.match(O.reward('en', 'goal', '₹2,000', '₹500'), /next 30 days are free/);
   assert.doesNotMatch(JSON.stringify(O.rewards), /50%|half/i);
