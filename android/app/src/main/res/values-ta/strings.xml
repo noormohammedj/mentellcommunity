@@ -35,7 +35,7 @@
     <string name="loan_stuck">%1$s: EMI maasa interest-a vida kammi, adhanaala indha loan mudiyave mudiyaadhu. Lender-kitta pesunga.</string>
     <string name="recent_title">Inniku, nethu</string>
     <string name="recent_empty">Innum edhuvum log pannala. Mela tap pannunga.</string>
-    <string name="data_local">Unga entries indha phone-la mattum. Sign-up illa, bank access illa.</string>
+    <string name="data_local">Loans indha phone-la mattum. Saves, spends unga Mentell account-la irukkum, pudhu phone-la thirumba varum. Bank access illa.</string>
     <string name="entry_save_q">Edhai save panneenga?</string>
     <string name="entry_spend_q">Edhuku selavu panneenga?</string>
     <string name="amount_label">Amount (₹)</string>

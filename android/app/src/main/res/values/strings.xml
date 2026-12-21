@@ -36,7 +36,7 @@
     <string name="loan_stuck">%1$s: the EMI is less than the monthly interest, so this loan never closes. Talk to your lender about it.</string>
     <string name="recent_title">Today and yesterday</string>
     <string name="recent_empty">Nothing logged yet. Tap a button above.</string>
-    <string name="data_local">Your entries stay on this phone. No sign-up, no bank access.</string>
+    <string name="data_local">Loans stay on this phone. Saves and spends are kept in your Mentell account so they come back on a new phone. No bank access.</string>
     <string name="entry_save_q">What did you save on?</string>
     <string name="entry_spend_q">What did you spend on?</string>
     <string name="amount_label">Amount (₹)</string>

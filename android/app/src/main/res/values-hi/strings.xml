@@ -35,7 +35,7 @@
     <string name="loan_stuck">%1$s: EMI महीने के ब्याज से कम है, इसलिए यह लोन कभी खत्म नहीं होगा। अपने लेंडर से बात करें।</string>
     <string name="recent_title">आज और कल</string>
     <string name="recent_empty">अभी कुछ नहीं लिखा। ऊपर टैप करें।</string>
-    <string name="data_local">आपकी एंट्री सिर्फ़ इसी फ़ोन पर रहती हैं। न साइन-अप, न बैंक एक्सेस।</string>
+    <string name="data_local">लोन इसी फ़ोन पर रहते हैं। बचत और ख़र्च आपके Mentell अकाउंट में रहते हैं, ताकि नए फ़ोन पर वापस मिलें। बैंक का कोई एक्सेस नहीं।</string>
     <string name="entry_save_q">किस पर बचाया?</string>
     <string name="entry_spend_q">किस पर खर्च किया?</string>
     <string name="amount_label">रकम (₹)</string>
