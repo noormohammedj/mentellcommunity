@@ -157,7 +157,7 @@
   /* ================= 1. flip counter ================= */
   var SC = CFG.salesCount || { n: 150 };
   var COUNT = Math.max(0, +SC.n || 0);
-  function words() { var w = (SC.words && SC.words[LANG]) || T.buyers; return bold(w); }
+  function words() { var w = (SC.words && SC.words[LANG]) || T.buyers; return bold(String(w).replace(/\{n\}/g, COUNT)); }
   /* one digit = four half-cards: u/l show the resting number, fu (top flap) falls, fl (bottom flap) lands.
      <b>, not <span>: the page adds its live line to the [data-proof] text span only. */
   function digitHTML(ch) { var s = '<s>' + ch + '</s>'; return '<b class="mc-d" data-v="' + ch + '"><i class="u">' + s + '</i><i class="l">' + s + '</i><i class="fu">' + s + '</i><i class="fl">' + s + '</i></b>'; }
@@ -165,7 +165,7 @@
     if (!COUNT) return '';
     var n = String(COUNT), d = '';
     for (var i = 0; i < n.length; i++) d += digitHTML(n[i]);   // [v41] never shows 000: the real number from the start
-    return '<div class="mc-proof' + (dark ? ' mc-dark' : '') + '" data-mc-n="' + n + '" role="img" aria-label="' + esc(COUNT + '+ ' + String((SC.words && SC.words[LANG]) || T.buyers).replace(/\*\*/g, '')) + '">' +
+    return '<div class="mc-proof' + (dark ? ' mc-dark' : '') + '" data-mc-n="' + n + '" role="img" aria-label="' + esc(COUNT + '+ ' + String((SC.words && SC.words[LANG]) || T.buyers).replace(/\*\*/g, '').replace(/\{n\}/g, COUNT)) + '">' +
       '<div class="mc-flip" aria-hidden="true">' + d + '<b class="mc-plus">+</b></div><p class="mc-words" aria-hidden="true"><span class="pf-txt">' + words() + '</span></p></div>';
   }
   function setDigit(el, v, animate) {
@@ -430,8 +430,27 @@
 
   window.MentellCompanion = { v: 1, lang: LANG, proofHTML: proofHTML, proof: proof, arm: arm, story: story, tracker: tracker, _compute: compute };
   css();
+  /* [v41] live total of Rs99 buyers (public.buyer_count): the counter follows every sale. Cached 10 minutes. */
+  function liveCount() {
+    if (SC.live === false || !COUNT || !window.fetch) return;
+    var url = String(CFG.supabaseUrl || ''), key = String(CFG.supabasePublishableKey || '');
+    if (!/^https:\/\//.test(url) || !key || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    function apply(n) {
+      n = +n || 0; if (n <= COUNT) return;
+      COUNT = n;
+      [].slice.call(document.querySelectorAll('[data-proof].mc-host')).forEach(function (el) { el.__armed = 0; proof(el); });
+      try { document.dispatchEvent(new CustomEvent('mentell:buyers', { detail: { n: n } })); } catch (e) {}
+    }
+    var c = null; try { c = JSON.parse(sessionStorage.getItem('mc_buyers') || 'null'); } catch (e) {}
+    if (c && Date.now() - c.t < 6e5) return apply(c.n);
+    fetch(url + '/rest/v1/rpc/buyer_count', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (n) { if (typeof n === 'number') { try { sessionStorage.setItem('mc_buyers', JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} apply(n); } })
+      .catch(function () {});
+  }
   function boot() {
     css();
+    setTimeout(liveCount, 1200);
     var pw = document.getElementById('pwStoryAt') || document.getElementById('pwWhat');   // [v41] the story sits under the Pay button
     if (pw) story(pw);
     [].slice.call(document.querySelectorAll('[data-proof]')).forEach(proof);   // welcome + Rs99 screen

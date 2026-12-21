@@ -21,7 +21,7 @@
   var C = window.MENTELL_CONFIG || {};
   var O = C.offer || {};
   var DAYS = O.accessDays || 30, REF = O.refundDays || 7, MERCHANT = O.merchantName || 'Mentell', LEGAL = O.legalName || 'Mentell Community';
-  var CONT = O.continueLabel || '₹299', DEL = O.unpaidDeleteDays || 0;   // [v41] optional continuation price; unpaid-lead deletion (0 = not promised)
+  var DEL = O.unpaidDeleteDays || 0;   // [v41] days after which unpaid ₹99-screen data is deleted (0 = no promise on the page)
   var WA = String(C.whatsappNumber || '');
   var WA_SHOW = WA.length === 12 ? '+' + WA.slice(0, 2) + ' ' + WA.slice(2, 7) + ' ' + WA.slice(7) : '+' + WA;
 
@@ -44,17 +44,17 @@
       en: '· {d} days · One-time · No auto-debit'
     },
     renew: {
-      tl: 'Auto-debit illa. Thaanaa renew aagaadhu. {d} naal apram {c}-ku continue pannalaam, neenga venumnu choose panna mattum.',
-      ta: 'ஆட்டோ-டெபிட் இல்லை. தானாக புதுப்பிக்கப்படாது. {d} நாள் முடிந்ததும் {c} கட்டி தொடரலாம், நீங்கள் விரும்பினால் மட்டும்.',
-      en: 'No auto-debit. No auto-renewal. After {d} days you can continue for {c}, only if you choose to.'
+      tl: 'Auto-debit illa. Thaanaa renew aagaadhu. {d} naal apram access mudiyum; venumna neenga thirumba {p} kattalaam.',
+      ta: 'ஆட்டோ-டெபிட் இல்லை. தானாக புதுப்பிக்கப்படாது. {d} நாள் முடிந்ததும் அணுகல் முடியும்; வேண்டுமென்றால் மீண்டும் {p} கட்டலாம்.',
+      en: 'No auto-debit. No auto-renewal. Access ends after {d} days; pay {p} again only if you want to.'
     },
     // [v41] Rs99 FAQ above the form (Noor, 21 Dec 2026)
     faqDaysQ: { tl: '{p} evlo naal?', ta: '{p} எத்தனை நாள்?', en: 'How long is {p}?' },
     faqDaysA: { tl: '{d} naal. Ore oru thadavai pay.', ta: '{d} நாள். ஒரே ஒரு முறை கட்டணம்.', en: '{d} days. One-time payment.' },
     faqAutoQ: { tl: 'Auto-debit irukka?', ta: 'ஆட்டோ-டெபிட் இருக்கா?', en: 'Is there auto-debit?' },
     faqAutoA: { tl: 'Illa. Subscription illa.', ta: 'இல்லை. சந்தா இல்லை.', en: 'No. No subscription.' },
-    faqContQ: { tl: '{c} kattayama?', ta: '{c} கட்டாயமா?', en: 'Is {c} compulsory?' },
-    faqContA: { tl: 'Illa. {d} naal apram venumna mattum continue pannalaam. Thaanaa edhuvum cut aagaadhu.', ta: 'இல்லை. {d} நாள் கழித்து வேண்டுமென்றால் மட்டும் தொடரலாம். தானாக எதுவும் கழிக்கப்படாது.', en: 'No. After {d} days, continue only if you want. Nothing is charged automatically.' },
+    faqAfterQ: { tl: '{d} naal apram?', ta: '{d} நாள் கழித்து?', en: 'After {d} days?' },
+    faqAfterA: { tl: 'Thaanaa edhuvum cut aagaadhu. Venumna mattum thirumba {p} kattalaam.', ta: 'தானாக எதுவும் கழிக்கப்படாது. வேண்டுமென்றால் மட்டும் மீண்டும் {p} கட்டலாம்.', en: 'Nothing is charged automatically. Pay {p} again only if you want to.' },
     faqRefQ: { tl: 'Refund eppadi?', ta: 'பணம் திரும்ப எப்படி?', en: 'How do refunds work?' },
     faqRefA: { tl: '{r} naal-kulla WhatsApp {w}-ku message pannunga, full {p} refund.', ta: '{r} நாட்களுக்குள் WhatsApp {w}-க்கு செய்தி அனுப்புங்கள், முழு {p} திரும்பக் கிடைக்கும்.', en: 'Message WhatsApp {w} within {r} days for a full {p} refund.' },
     faqNameQ: { tl: 'Razorpay-la enna name varum?', ta: 'Razorpay-ல் என்ன பெயர் வரும்?', en: 'What name shows on Razorpay?' },
@@ -119,15 +119,13 @@
     refund: { tl: 'Refund', ta: 'பணம் திரும்ப', en: 'Refund' },
     refundV: { tl: '{r} naal-kulla, full amount', ta: '{r} நாட்களுக்குள், முழு தொகை', en: 'Within {r} days, full amount' },
     name: { tl: 'Payment page-la peyar', ta: 'பணம் செலுத்தும் பக்கத்தில் பெயர்', en: 'Name on payment page' },
-    help: { tl: 'Help', ta: 'உதவி', en: 'Help' },
-    after: { tl: '{d} naal apram', ta: '{d} நாள் கழித்து', en: 'After {d} days' },
-    afterV: { tl: 'Venumna mattum {c}', ta: 'வேண்டுமென்றால் மட்டும் {c}', en: '{c} only if you choose' }
+    help: { tl: 'Help', ta: 'உதவி', en: 'Help' }
   };
 
   var LABEL = '';   // set by a page that knows the buyer's own price (fill(root, label))
   function sub(s, phone, label) {
     return String(s).replace(/\{p\}/g, label || LABEL || price(phone)).replace(/\{d\}/g, DAYS).replace(/\{r\}/g, REF)
-      .replace(/\{m\}/g, MERCHANT).replace(/\{l\}/g, LEGAL).replace(/\{w\}/g, WA_SHOW).replace(/\{c\}/g, CONT).replace(/\{x\}/g, DEL);
+      .replace(/\{m\}/g, MERCHANT).replace(/\{l\}/g, LEGAL).replace(/\{w\}/g, WA_SHOW).replace(/\{x\}/g, DEL);
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -148,7 +146,6 @@
       row('amount', label || LABEL || price(phone)) +
       row('time', sub(L.days[sc])) +
       row('autodebit', sub(L.no[sc])) +
-      row('after', sub(L.afterV[sc])) +
       row('refund', sub(L.refundV[sc])) +
       row('name', MERCHANT) +
       row('help', 'WhatsApp ' + WA_SHOW) +
@@ -242,7 +239,7 @@
     return String(d[key] || RW.en[key] || '').replace(/\{t\}/g, t == null ? '' : t).replace(/\{l\}/g, l == null ? '' : l);
   }
 
-  window.MentellOffer = { cont: CONT, deleteDays: DEL, text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, legal: LEGAL, strings: T, rewards: RW };
+  window.MentellOffer = { deleteDays: DEL, text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, legal: LEGAL, strings: T, rewards: RW };
   window.MentellScript = { get: script, set: setScript, apply: function () { applyScript(script()); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

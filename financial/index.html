@@ -611,7 +611,7 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
       <dl>
         <dt data-offer="faqDaysQ"></dt><dd data-offer="faqDaysA"></dd>
         <dt data-offer="faqAutoQ"></dt><dd data-offer="faqAutoA"></dd>
-        <dt data-offer="faqContQ"></dt><dd data-offer="faqContA"></dd>
+        <dt data-offer="faqAfterQ"></dt><dd data-offer="faqAfterA"></dd>
         <dt data-offer="faqRefQ"></dt><dd data-offer="faqRefA"></dd>
         <dt data-offer="faqNameQ"></dt><dd data-offer="faqNameA"></dd>
       </dl>
@@ -3217,7 +3217,7 @@ async function restoreTry(ph, em){
   if (!(r && r.found) && low !== em) r = await rpcAnon('restore_access', {p_phone:ph, p_email:low});   // capital letters on the Razorpay page
   return r;
 }
-function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace('₹99', PRICE().label) : ''; }
+function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace('₹99', PRICE().label).replace('{n}', (CFG.salesCount || {}).n || '') : ''; }
 function renderProof(){
   const h = proofLine();
   $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span class="pf-txt">' + h + '</span>' : ''; el.hidden = !h; });

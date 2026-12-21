@@ -40,9 +40,9 @@ test('the config holds the one confirmed offer', () => {
 });
 
 test('no page promises a subscription, Rs299/month, auto-debit or a 50%-off app deal', () => {
-  // Rs299 may appear ONLY as the optional continuation (Noor, 21 Dec 2026), and only from the config (continueLabel)
+  // Noor, 21 Dec 2026: one and only ₹99. No ₹299 anywhere.
   const bad = [
-    [/(₹|Rs\.?|INR)\s?299\b(?![^\n]*(continueLabel|optional|only if|venumna|choose))/i, 'Rs299 not marked optional'],
+    [/(₹|Rs\.?|INR)\s?299\b/i, 'Rs299'],
     [/299\s*\/\s*(month|mo|maasam)/i, '299 a month'],
     [/7 days?,? then/i, '7 days then'],
     [/subscription[^.]{0,40}(half|50|paadhi|आधी|Hälfte|mitad|moitié|半額|半价)/i, 'half-price subscription'],

@@ -233,7 +233,7 @@ html body{background:#D3EAFA;margin:0}
     <p class="offer" data-t="offer" data-offer-line>₹99 plan · 30 days · No auto-debit · 7-day refund</p>
     <p class="sample" data-t="sample">Sample: EMI-free date Mar 2031 → with plan Aug 2029 (made-up numbers)</p>
     <div class="noor"><img src="/noor-mohammed-mentell-founder.jpg" alt="Noor Mohammed J" width="56" height="56" decoding="async"><p><b>Noor Mohammed J</b><br><span data-t="noor">I closed all my own loans. I don't give loans. I give you a plan to close them.</span></p></div>
-    <span class="chip"><b>150+</b> <span data-t="chip">joined in November</span></span>
+    <span class="chip"><b id="buyersN">353+</b> <span data-t="chip">bought the ₹99 plan so far</span></span>
   </div>
 
   <a class="talk" id="talk" href="https://wa.me/919629843122?text=Would%20like%20to%20join%20mentell%20because%20i%20want%20to%20improve%20myself" target="_blank" rel="noopener" data-t="talk">Talk to Noor</a>
@@ -259,21 +259,21 @@ html body{background:#D3EAFA;margin:0}
       cta:"Free EMI-free date paarunga", ctaSmall:"3 nimisham podhum",
       h1:"Free EMI-free date", facts:"3 nimisham · Result free · WhatsApp thevai illa", offer:"{p} plan · {d} naal · Auto-debit illa · {r} naal refund",
       sample:"Sample: EMI-free date Mar 2031 → plan-oda Aug 2029 (karpanai numbers)", noor:"Naan en loan ellam close pannen. Loan thara maaten. Close panna plan tharen.", pBody:"Body", pMind:"Mind", pBiz:"Business",
-      chip:"per November-la ₹99 plan vaanginaanga", talk:"Noor kitta pesunga", langH:"Mozhi", sound:"Kuruvi sound", on:"On", off:"Off",
+      chip:"per ippo varaikkum ₹99 plan vaanginaanga", talk:"Noor kitta pesunga", langH:"Mozhi", sound:"Kuruvi sound", on:"On", off:"Off",
       nMoney:"Money: EMI-free plan", nBody:"Body: 21-day diet plan", nMind:"Mind: burnout check", nBiz:"Business: leak report", nAbout:"Noor pathi", money:"/financial/" },
     en: { sub:"Kuruvi's goal", free:"Free me", turn:"Your turn →", subFree:"Kuruvi is free!",
       line:"Kuruvi flew into an EMI cage. Mentell finds your EMI-free date and opens the cage with one small saving a day.",
       cta:"Find my free EMI-free date", ctaSmall:"3 minutes to start",
       h1:"Free EMI-free date", facts:"3 minutes · Result free · No WhatsApp needed to see it", offer:"{p} plan · {d} days · No auto-debit · {r}-day refund",
       sample:"Sample: EMI-free date Mar 2031 → with plan Aug 2029 (made-up numbers)", noor:"I closed all my own loans. I don't give loans. I give you a plan to close them.", pBody:"Body", pMind:"Mind", pBiz:"Business",
-      chip:"bought the ₹99 plan in November", talk:"Talk to Noor", langH:"Language", sound:"Kuruvi sound", on:"On", off:"Off",
+      chip:"bought the ₹99 plan so far", talk:"Talk to Noor", langH:"Language", sound:"Kuruvi sound", on:"On", off:"Off",
       nMoney:"Money: EMI-free plan", nBody:"Body: 21-day diet plan", nMind:"Mind: burnout check", nBiz:"Business: leak report", nAbout:"About Noor", money:"/en/" },
     hi: { sub:"कुरुवी का लक्ष्य", free:"आज़ाद करो", turn:"अब आपकी बारी →", subFree:"कुरुवी आज़ाद है!",
       line:"हमारी कुरुवी EMI के पिंजरे में फँस गई। Mentell आपकी EMI-मुक्त तारीख दिखाता है और रोज़ की छोटी बचत से पिंजरा खोलता है।",
       cta:"मेरी मुफ़्त EMI-मुक्त तारीख देखें", ctaSmall:"शुरू करने में 3 मिनट",
       h1:"मुफ़्त EMI-मुक्त तारीख", facts:"3 मिनट · नतीजा मुफ़्त · देखने के लिए WhatsApp ज़रूरी नहीं", offer:"{p} प्लान · {d} दिन · ऑटो-डेबिट नहीं · {r} दिन में रिफ़ंड",
       sample:"नमूना: EMI-मुक्त तारीख Mar 2031 → प्लान से Aug 2029 (काल्पनिक नंबर)", noor:"मैंने अपने सारे लोन खुद चुकाए। मैं लोन नहीं देता। लोन बंद करने का प्लान देता हूँ।", pBody:"शरीर", pMind:"मन", pBiz:"बिज़नेस",
-      chip:"लोगों ने नवंबर में ₹99 प्लान लिया", talk:"Noor से बात करें", langH:"भाषा", sound:"कुरुवी की आवाज़", on:"चालू", off:"बंद",
+      chip:"लोगों ने अब तक ₹99 प्लान लिया", talk:"Noor से बात करें", langH:"भाषा", sound:"कुरुवी की आवाज़", on:"चालू", off:"बंद",
       nMoney:"पैसा: EMI-मुक्त प्लान", nBody:"शरीर: 21 दिन का डाइट प्लान", nMind:"मन: बर्नआउट जाँच", nBiz:"बिज़नेस: लीक रिपोर्ट", nAbout:"Noor के बारे में", money:"/hi/" }
   };
   function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -354,5 +354,11 @@ html body{background:#D3EAFA;margin:0}
   if (window.MentellLangHint) langHint(); else { var hs = document.querySelector('script[src^="/lang-hint.js"]'); if (hs) hs.addEventListener('load', langHint); }
 })();
 </script>
+<script>/* [v41] buyers chip: config total, then the live total from the database (public.buyer_count) */
+(function(){var C=window.MENTELL_CONFIG||{},S=C.salesCount||{},el=document.getElementById('buyersN');if(!el)return;var n=+S.n||0;
+function show(v){if(v>n){n=v;}el.textContent=n+'+';}show(n);
+if(S.live===false||!window.fetch||!/^https:\/\//.test(String(C.supabaseUrl||''))||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
+var k=String(C.supabasePublishableKey||'');fetch(C.supabaseUrl+'/rest/v1/rpc/buyer_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:k,Authorization:'Bearer '+k},body:'{}'})
+.then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});})();</script>
 </body>
 </html>
