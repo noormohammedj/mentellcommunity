@@ -43,7 +43,8 @@
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
 <script src="/mentell-funnel.js?v=1"></script>
-<script src="/mentell-offer.js?v=1"></script>
+<script src="/mentell-offer.js?v=2"></script>
+<script src="/buy/buy.js?v=1" data-lang="ta"></script>
 <script src="/friends/friends.js?v=5" defer></script>
 <script src="/companion/companion.js?v=5" data-lang="ta" defer></script>
 <script src="/today/skip-words.js?v=1" defer></script>
@@ -316,31 +317,6 @@ footer a{color:var(--muted)}
 @media (min-width:700px){ main{padding-top:40px} .tiles{grid-template-columns:repeat(3,1fr)} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} .breath::before{transform:scale(.75)} }
 @media print{ .bar,header.top,.inapp{display:none} }
-/* [v40] free result, free/paid boundary, trust block, sample plan, script toggle */
-.scr-tools{display:flex;justify-content:flex-end;margin:0 0 10px}
-.free-res{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);margin:18px 0 6px}
-.free-res .fr-cell{padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.free-res .fr-cell + .fr-cell{border-left:2px solid var(--ink)}
-.free-res small{font-size:13px;color:var(--muted);line-height:1.3}
-.free-res b{font-size:28px;font-weight:800;font-stretch:80%;line-height:1.05}
-.free-res [hidden]{display:none!important}
-.fr-est{margin:0 0 14px}
-.fr-bound{border-left:4px solid var(--save);background:var(--surface);padding:12px 14px;margin:0 0 12px}
-.fr-bound p{margin:0 0 8px;font-size:15px;line-height:1.45}.fr-bound p:last-child{margin:0}
-.notloan{font-weight:700;margin:8px 0 0}
-.pw-lock{font-size:18px!important;line-height:1.2}
-.pw-lab{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
-.pw-consent{margin:8px 0 4px}
-.pw-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin:6px 0 12px;min-height:44px;cursor:pointer}
-.pw-check input{width:22px;height:22px;flex:none;margin-top:1px}
-.pw-sample{border:2px solid var(--ink);margin:16px 0;padding:0}
-.pw-sample summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:44px;list-style-position:inside}
-.pw-sample > p,.pw-sample-card{margin:0 14px 12px}
-.pw-sample-card .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
-.pw-trustblock{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px;background:var(--surface)}
-.pw-trustblock img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
-.pw-voices blockquote{margin:0 0 10px;padding:10px 12px;border-left:3px solid var(--ink);font-size:15px}
-.pw-voices cite{display:block;font-size:13px;color:var(--muted);font-style:normal;margin-top:4px}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--m-yellow,#FFC233);outline-offset:2px}
 /* [v16] ₹99 paywall */
 [data-s="paywall"] [hidden]{display:none!important}
@@ -447,44 +423,9 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 .btn{border-radius:2px;letter-spacing:.01em;transition:transform .12s,opacity .2s}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:1;background:var(--surface);border-color:var(--surface);color:var(--muted)}
-/* ===== [v41] 21 Dec 2026 P0 conversion pass ===== */
-.w-kick{font-size:18px;font-weight:700;margin:0 0 4px;color:var(--muted)}
-.w-h1{font-size:clamp(40px,12vw,56px);line-height:1;margin:0 0 12px}
-.w-facts{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
-.w-facts li{border:1.5px solid var(--ink);padding:6px 10px;font-size:15px;line-height:1.2;background:var(--card,#fff)}
-.w-notloan{font-weight:800;font-size:17px;margin:4px 0 6px}
-#wStart{min-height:56px;font-size:19px}
-/* Kuruvi (bird + cage) never sits over a form, the price or the footer: shown only after payment screens */
-body.kv-off .kv-layer{display:none!important}
-body.kv-off .bar-in{padding-right:0}
-/* the bottom bar on the Rs99 screen is a pay button */
-.bar-in #next.pay{flex:1 1 auto;font-weight:800;font-size:16px;white-space:nowrap;padding-left:10px;padding-right:10px}
-@media (max-width:370px){.bar-in #next.pay{font-size:14.5px}body[data-scr="paywall"] #back{min-width:58px}}
-body[data-scr="paywall"] #back{flex:0 0 auto;width:auto;min-width:64px;padding-left:12px;padding-right:12px}
-/* during the free steps the header shows the step count, not the language menu (toggle is on the first + Rs99 screens) */
-body[data-scr]:not([data-scr="welcome"]):not([data-scr="paywall"]) .langs{display:none}
-.script-ta .bar-in #next.pay{white-space:normal;font-size:14px;line-height:1.2}
-[data-s="paywall"] h2#hPay{font-size:clamp(24px,7vw,32px);line-height:1.1}
-footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-html{scroll-padding-top:150px;scroll-padding-bottom:130px}   /* focus/scroll never parks a field under the header or the pay bar */
-footer,footer a{color:var(--ink)}
-footer a{display:inline-block;padding:6px 2px;min-height:32px}
-.pw-refund-top{font-weight:700;margin:6px 0 0}
-.pw-sample{border:2px dashed var(--muted);background:var(--surface);padding:10px 14px;margin:14px 0}
-.pw-sample-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--muted);color:var(--paper);padding:3px 8px;margin:0 0 6px}
-.pw-sample-line{font-weight:700;margin:0 0 4px;font-size:15px}
-.pw-sample .pw-sample-card{margin:0}
-.pw-faq{margin:14px 0;border-top:1px solid var(--line)}
-.pw-faq-h{font-weight:800;margin:10px 0 4px}
-.pw-faq dl{margin:0}.pw-faq dt{font-weight:700;margin-top:8px;font-size:15px}.pw-faq dd{margin:2px 0 0;font-size:15px;color:var(--muted)}
-.pw-saveline{margin:12px 0 0;font-weight:600}
-.btn.pressed{transform:scale(.97);opacity:.85}
-.tile.none-tile{grid-column:1/-1;border:2px solid var(--ink);min-height:56px}
-.exp-break{margin:10px 0 0;border:1px solid var(--line);background:var(--card,#fff)}
-.exp-break summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:44px}
-.exp-break #expItems{padding:0 8px 8px}
 </style>
 <link rel="stylesheet" href="/mentell-money.css?v=1">
+<link rel="stylesheet" href="/buy/buy.css?v=1">
 </head>
 <body>
 <header class="top">
@@ -561,8 +502,8 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
     <div class="fr-cell" id="standLeakC"><small data-tam="பழக்கங்களில் மாத கசிவு">Habits-la maasa leak</small><b id="standLeak">-</b><span class="small" data-tam="நீங்கள் தட்டிய பழக்கங்கள்">Neenga tap panna habits</span></div>
   </div>
   <p class="small fr-est" data-tam="இவை உங்கள் எண்களை வைத்து போடப்பட்ட கணிப்புகள். வங்கி வட்டி மாறினால் தேதியும் மாறும்.">Idhu unga numbers vachu podra estimate. Bank interest maarinaa date-um maarum.</p>
+  <p class="fr-nextp" data-buy="resNext"></p>
   <div class="fr-bound">
-    <p class="fr-free"><b data-tam="இலவசம், இப்போதே:">Free, ippove:</b> <span data-offer="free"></span></p>
     <p class="fr-paid"><b data-tam="பணம் செலுத்தினால் திறக்கும்:">Pay pannaa open aagum:</b> <span data-offer="paid"></span></p>
     <p class="small" data-offer="once"></p>
   </div>
@@ -573,72 +514,58 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
 <section class="scr" data-s="paywall" aria-labelledby="hPay">
   <div class="pw-ended" id="pwEnded" role="status" hidden></div>
   <div class="scr-tools"><div data-script-toggle></div></div>
-  <p class="small pw-eyebrow" id="pwEyebrow">Unga EMI-free date</p>
-  <h2 id="hPay">Ippo irukura maari pona, EMI mudiya romba naal aagum.</h2>
+  <h2 id="hPay"></h2>
   <div class="pw-dates" id="pwDates">
-    <div><small data-tam="இப்படியே போனால்">Ippo irukura maari</small><div class="d" id="pwNow"></div><div class="sub" id="pwNowSub"></div></div>
-    <div><small data-tam="Mentell திட்டத்துடன்">Mentell plan-oda</small><div class="d pw-lock" id="pwPlan"></div><div class="sub"><span id="pwSooner"></span></div></div>
+    <div><small id="pwNowL" data-buy="now"></small><div class="d" id="pwNow"></div><div class="sub" id="pwNowSub"></div></div>
+    <div><small data-buy="plan"></small><div class="d" id="pwPlan"></div><div class="sub" id="pwSooner"></div></div>
   </div>
-  <p class="pw-what" id="pwWhat" data-tam-html="<span class=&quot;p99&quot;></span>-ல் உங்கள் திட்டம்:"><span class="p99"></span>-la unga plan:</p>
-  <ul class="pw-list top" aria-label="What you get">
-    <li class="pw-emi-only"><b data-tam="திட்டத்தின் புதிய EMI-முடியும் தேதி (கணிப்பு)">Plan-oda pudhu EMI-free date (estimate)</b></li>
-    <li id="pwBenSavedLi" class="pw-emi-only"><b id="pwBenSaved"></b></li>
-    <li class="pw-emi-only"><b data-tam="எதை முதலில் மூடணும்: EMI வரிசை">Edha first close pannanum: EMI jars order</b></li>
-    <li><b data-tam="எதைக் குறைத்தால் மாதம் எவ்வளவு சேமிப்பு">Edhai cut panna maasam evlo save</b></li>
-    <li><b data-tam="30 நாள் தினசரி டிராக்கர் + முழு PDF திட்டம்">30 naal daily tracker + full PDF plan</b></li>
-    <li><b data-tam="சிக்கினால் Noor-இடம் WhatsApp">Stuck aana Noor-kitta WhatsApp</b></li>
+  <p class="pw-saved" id="pwBenSaved" hidden></p>
+  <p class="small pw-est" data-buy="est"></p>
+  <ul class="pw-tiles" id="pwWhat">
+    <li class="pw-emi-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"/></svg><b data-buy="b1"></b></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg><b data-buy="b2"></b></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5M9 16l2 2 4-4"/></svg><b data-buy="b3"></b></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 9 19zM9 10h6M9 13h4"/></svg><b data-buy="b4"></b></li>
   </ul>
   <div id="pwReady">
-    <div class="pw-price"><span class="now" id="pwPrice"><span class="p99"></span></span><s id="pwWas" hidden><span class="p99"></span></s><span class="per" id="pwPer" data-offer="per"></span></div>
+    <div class="pw-price"><span class="now" id="pwPrice"><span class="p99"></span></span><s id="pwWas" hidden><span class="p99"></span></s><span class="per" id="pwPer" data-buy="per"></span></div>
     <p class="small pw-local" id="pwLocal" hidden></p>
     <span class="pw-offer" id="pwOffer" hidden>Launch offer · 50% off</span>
-    <p class="pw-refund pw-refund-top" data-offer="refund"></p>
+    <p class="pw-refund-top" data-buy="refund"></p>
     <div class="pw-trustblock" id="pwTrust"></div>
-    <p class="proof" data-proof hidden></p>
-    <p class="pw-proof" id="pwProof" hidden></p>
-    <div class="pw-sample" id="pwSample" role="group" aria-labelledby="pwSampleH">
-      <p class="pw-sample-tag" id="pwSampleH" data-tam="மாதிரி · SAMPLE · உங்களுடையது அல்ல">SAMPLE · Ungaludhu illa</p>
-      <p class="pw-sample-line" data-tam="மாதிரி: EMI-முடியும் தேதி Mar 2031 → திட்டத்துடன் Aug 2029 (கற்பனை எண்கள்)">Sample: EMI-free date Mar 2031 → plan-oda Aug 2029 (karpanai numbers)</p>
-      <div class="pw-sample-card" aria-label="Sample plan">
-        <div class="row"><span data-tam="1. முதலில் மூட">1. First close</span><b>Credit card · 36%</b></div>
-        <div class="row"><span data-tam="2. அடுத்து">2. Next</span><b>App loan · 30%</b></div>
-        <div class="row"><span data-tam="3. கடைசி">3. Last</span><b>Bike loan · 11%</b></div>
-        <div class="row"><span data-tam="குறைப்பு: Swiggy பாதி, சிகரெட் நிறுத்தம்">Cut: Swiggy half, cigarette stop</span><b data-tam="+ ₹4,200/மாதம்">+ ₹4,200/maasam</b></div>
-      </div>
-    </div>
-    <div class="pw-voices" id="pwVoices" hidden></div>
-    <div class="pw-faq" id="pwFaq" aria-labelledby="pwFaqH">
-      <p class="pw-faq-h" id="pwFaqH" data-tam="கேள்விகள்"><span class="p99"></span> kelvigal</p>
-      <dl>
-        <dt data-offer="faqDaysQ"></dt><dd data-offer="faqDaysA"></dd>
-        <dt data-offer="faqAutoQ"></dt><dd data-offer="faqAutoA"></dd>
-        <dt data-offer="faqAfterQ"></dt><dd data-offer="faqAfterA"></dd>
-        <dt data-offer="faqRefQ"></dt><dd data-offer="faqRefA"></dd>
-        <dt data-offer="faqNameQ"></dt><dd data-offer="faqNameA"></dd>
-      </dl>
-    </div>
     <div id="pwWho" hidden>
-      <p class="small" data-tam="உங்கள் திட்டம், ரசீது, உதவி: இந்த ஒரே WhatsApp எண்ணுக்கு. ஒரு தடவை மட்டும் கேட்கிறோம்.">Unga plan, receipt, help: indha WhatsApp number-ku. Ore oru thadavai mattum kekkurom.</p>
-      <label class="pw-lab" for="pwName" data-tam="உங்கள் பெயர்">Unga peyar</label>
-      <input class="pw-in" id="pwName" autocomplete="name" placeholder="Unga peyar" maxlength="40" aria-describedby="pwErr">
-      <label class="pw-lab" for="pwPhone" data-tam="WhatsApp எண் (10 இலக்கம்)">WhatsApp number (10 digits)</label>
-      <input class="pw-in" id="pwPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98xxxxxxxx" maxlength="14" aria-describedby="pwErr">
-      <p class="small pw-consent" data-tam="நீங்கள் பணம் செலுத்தினால், இந்த எண்ணுக்கு திட்ட லிங்க், ரசீது, உதவி செய்திகள் மட்டும் வரும் (சேவைக்கு தேவை).">Pay pannaa, indha number-ku plan link, receipt, help messages mattum varum (service-ku thevai).</p>
-      <label class="pw-check"><input type="checkbox" id="pwMkt"> <span data-tam="Noor-இன் புதிய வீடியோ / ஆஃபர் செய்திகளும் WhatsApp-ல் வேண்டும் (விருப்பம், எப்போதும் நிறுத்தலாம்)">Noor-oda pudhu video / offer messages-um WhatsApp-la venum (optional, eppo venaalum stop pannalaam)</span></label>
+      <label class="pw-lab" for="pwName" data-buy="name"></label>
+      <input class="pw-in" id="pwName" autocomplete="name" maxlength="40" aria-describedby="pwErr">
+      <label class="pw-lab" for="pwPhone" data-buy="phone"></label>
+      <input class="pw-in" id="pwPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" aria-describedby="pwErr">
+      <p class="small pw-consent"><span data-buy="why"></span> <span data-buy="del"></span></p>
+      <label class="pw-check"><input type="checkbox" id="pwMkt"> <span data-buy="mkt"></span></label>
     </div>
-    <p class="small pw-saveline" id="pwSaveLine" data-offer="saveLine"></p>
     <button type="button" class="btn" id="pwPay"><span class="p99"></span> pay panni en plan open pannunga</button>
     <p class="err" id="pwErr" role="alert" aria-live="polite"></p>
+    <ol class="pw-steps" id="pwSteps"><li data-buy="n1"></li><li data-buy="n2"></li><li data-buy="n3"></li></ol>
     <div class="pw-trust"><span id="pwMethods">UPI · Card · Netbanking</span><span id="pwSecure">Razorpay secure</span></div>
-    <p class="small" data-offer="merchant"></p>
     <p class="small pw-num" id="pwNum" hidden></p>
     <p class="small" id="pwConsent" hidden>Payment aanadhum unga plan link-um daily reminders-um WhatsApp-la varum.</p>
-    <div data-offer-box></div>
-    <p class="small" data-offer="renew"></p>
-    <div id="pwStoryAt"></div>
-    <p class="small notloan" data-offer="notAdvice"></p>
     <div id="pwInapp" class="callout" hidden><b>Neenga Instagram browser-la irukeenga.</b> Chrome-la open panni pay pannaa, plan eppovum unga phone-la irukum.<button type="button" class="btn ghost" id="pwInappBtn">Open in Chrome</button></div>
+    <p class="proof" data-proof hidden></p>
+    <p class="pw-proof" id="pwProof" hidden></p>
+    <details class="pw-more" id="pwSample"><summary data-buy="sampleQ"></summary>
+      <p class="pw-sample-tag" data-buy="sampleTag"></p>
+      <p data-buy="sa1"></p><p data-buy="sa2"></p><p data-buy="sa3"></p><p><span data-buy="saCut"></span><br><b data-buy="saSave"></b></p>
+    </details>
+    <details class="pw-more" id="pwFaq"><summary data-buy="faq"></summary>
+      <dl>
+        <dt data-buy="q1"></dt><dd data-buy="a1"></dd>
+        <dt data-buy="q2"></dt><dd data-buy="a2"></dd>
+        <dt data-buy="q3"></dt><dd data-buy="a3"></dd>
+        <dt data-buy="q4"></dt><dd data-buy="a4"></dd>
+        <dt data-buy="q5"></dt><dd data-buy="a5"></dd>
+      </dl>
+    </details>
+    <div class="pw-voices" id="pwVoices" hidden></div>
     <button type="button" class="link" id="pwHave">Already paid? Plan open pannunga</button>
+    <div id="pwStoryAt"></div>
   </div>
   <div id="pwChecking" hidden>
     <div class="callout"><b>Payment check panrom…</b><br>UPI app-la pay pannirundhaa, inga wait pannunga. Indha page-a close pannaadheenga.</div>
@@ -650,6 +577,7 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
     <div id="pwPP" hidden><div class="callout"><b id="pwPPHead"></b><br><span id="pwPPBody"></span></div><p class="small" id="pwPPNum" hidden></p></div>
     <button type="button" class="btn ghost" id="pwReopen">Payment page-a thirumba open pannunga</button>
     <button type="button" class="link" id="pwRecheck">Pay pannitten, check pannunga</button>
+    <button type="button" class="link" id="pwOutside" hidden></button>
     <p class="small" id="pwOtherHint" hidden>Payment page-la "UPI QR" illa vera UPI app select pannunga.</p>
     <p class="small" id="pwPageHelp"></p>
     <button type="button" class="link" id="pwHave2">Vera browser-la pay panneengala? Number + email-la open pannunga</button>
@@ -665,8 +593,8 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
   <div id="pwPaid" hidden>
     <div class="pw-done"><b>Unlocked ✓</b><p id="pwUntil">Unga plan ready.</p></div>
     <div class="pw-keep" id="pwKeep" hidden>
-      <b>Last step: unga plan-a Instagram-la irundhu veliya edunga</b>
-      <p class="small">Instagram close panna indha page thirumba kidaikkaadhu. Ippove veliya open pannunga: login thevai illa, plan appadiye varum.</p>
+      <b id="pwKeepH"></b>
+      <p class="small" id="pwKeepP"></p>
       <button type="button" class="btn green" id="pwKeepGo">Chrome-la en plan open pannunga</button>
       <a class="btn ghost" id="pwKeepWa" target="_blank" rel="noopener">Link-a en WhatsApp-ku anuppu</a>
     </div>
@@ -835,7 +763,7 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
 <footer><p>Estimates only, not financial advice. Prepay pannumpodhu unga bank terms check pannunga. <a href="/guides/how-to-get-out-of-debt/">Guide (English): how to get out of debt</a> · <a href="/about/">About Mentell</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="https://wa.me/919629843122" target="_blank" rel="noopener" data-wa="footer">Help on WhatsApp</a></p></footer>
 
 <nav class="bar" aria-label="Steps">
-  <div class="ia" id="inapp" role="region" aria-label="Browser tip"><div id="iaTxt">Inga-ve continue pannalaam ✓ <span class="small">Tip: Chrome-la open panna unga answers phone-la save aagum.</span></div><div class="ia-b"><button type="button" class="ia-p" id="iaStay">Inga continue</button><button type="button" class="ia-g" id="inappBtn">Chrome-la open</button></div></div>
+  <div class="ia" id="inapp" role="region" aria-label="Browser tip"><div id="iaTxt"></div><div class="ia-b"><button type="button" class="ia-p" id="inappBtn">Chrome-la open</button><button type="button" class="ia-g" id="iaStay">Inga continue</button></div></div>
   <div class="bar-in">
     <button type="button" class="btn ghost" id="back" aria-label="Back">Back</button>
     <button type="button" class="btn" id="next">Start</button>
@@ -1037,7 +965,7 @@ function phoneBox(id){
   const wrap = document.createElement('div'); wrap.className = 'ccwrap';
   inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(sel); wrap.appendChild(inp);
   inp.dataset.cc = '1'; inp.removeAttribute('maxlength'); inp.setAttribute('maxlength', '20');
-  const hint = () => { inp.placeholder = sel.value === '91' ? '10 digits' : (sel.value ? 'Number' : '+code number'); };
+  const hint = () => { inp.placeholder = sel.value === '91' ? MentellBuy.t('digits') : (sel.value ? MentellBuy.t('num') : '+' + MentellBuy.t('num')); };
   sel.addEventListener('change', hint); hint();
 }
 function fillPhone(id, phone){
@@ -1074,7 +1002,7 @@ const T35 = {soon:w => `PayPal payment innum on aagala. Ippodhaikku ${w}, Noor p
   ppNum:n => `PayPal-la “WhatsApp number” box-la indha number-a podunga: <b>${n}</b>`, ppReopen:'PayPal-a thirumba open pannunga',
   ppTxnL:'Pay panniteenga, aana plan open aagalaya? PayPal receipt email-la irukura Transaction ID-a inga podunga:', ppTxnPh:'Transaction ID',
   ppTxnBtn:'En plan-a open pannu', ppNotYet:'Indha payment innum engalukku theriyala. PayPal-ku sila nimisham aagum. Konja neram kazhichu try pannunga, illana Noor-ku WhatsApp pannunga.',
-  ppBad:'Idhu PayPal Transaction ID maari illa (17 letters + numbers).', local:s => `Unga currency-la sumaar ${s}. Exact amount-a PayPal illa unga bank decide pannum.`,
+  ppBad:'Idhu PayPal Transaction ID maari illa (17 letters + numbers).', local:s => MentellBuy.t('local', {v:s}),
   secure:'PayPal secure', methods:'PayPal · Visa · Mastercard · Amex'};
 function buyerIndia(){ return LEAD && LEAD.phone ? isIndianPhone(LEAD.phone) : GEO_IN; }
 function PRICE(){
@@ -1084,7 +1012,7 @@ function PRICE(){
 }
 function money(minor, cur){ cur = cur || 'INR'; const v = minor/100, dec = minor % 100 ? 2 : 0;
   return cur === 'INR' ? '₹' + v.toLocaleString('en-IN', {minimumFractionDigits:dec, maximumFractionDigits:2}) : (cur === 'USD' ? '$' : cur + ' ') + v.toFixed(dec); }
-function showPrices(){ const p = PRICE(); $$('.p99').forEach(e=>e.textContent = p.label); if (window.MentellOffer) MentellOffer.fill(document, p.label); window.MENTELL_MONEY = {price:p.label, cur:RG.s, demo:inr(AMT(50, 2)), india:buyerIndia(), region:REGION, regions:Object.keys(REGIONS).map(k=>[k, REGIONS[k].n + ' (' + REGIONS[k].s.trim() + ')']), set:r=>{ track('region_change', {to:r, from:REGION, where:'intro'}); setRegion(r); }}; const m = $('#pwMethods'); if (m) m.textContent = p.methods;
+function showPrices(){ const p = PRICE(); $$('.p99').forEach(e=>e.textContent = p.label); if (window.MentellOffer) MentellOffer.fill(document, p.label); buyWords(); window.MENTELL_MONEY = {price:p.label, cur:RG.s, demo:inr(AMT(50, 2)), india:buyerIndia(), region:REGION, regions:Object.keys(REGIONS).map(k=>[k, REGIONS[k].n + ' (' + REGIONS[k].s.trim() + ')']), set:r=>{ track('region_change', {to:r, from:REGION, where:'intro'}); setRegion(r); }}; const m = $('#pwMethods'); if (m) m.textContent = p.methods;
   const sc = $('#pwSecure'); if (sc) sc.textContent = p.paypal ? T35.secure : 'Razorpay secure';
   // [v35] abroad: roughly what $2.99 is in their own currency (rough rate, said so); the charge itself stays in US dollars
   const lo = $('#pwLocal'); if (lo){ const u = RG.u && RG.c !== p.cur && p.cur === 'USD' && !RG.k ? RG.u * p.minor / 100 : 0;
@@ -1407,8 +1335,8 @@ function strip(show){
   const lf = $('#sbLeft'); lf.className = l<0 ? 'sb-short' : 'sb-left';
   lf.style.flexBasis = (Math.abs(l)/base*100)+'%';
   $('#stripK').innerHTML = `<span><i style="background:var(--ink)"></i>EMI <b>${inr(emi)}</b></span>`+
-    (ex? `<span><i style="background:var(--muted)"></i>Expenses <b>${inr(ex)}</b></span>` : '')+
-    `<span><i style="background:var(--${l<0?'out':'save'})"></i>${l<0?'Short':'Left'} <b>${inr(Math.abs(l))}</b></span>`;
+    (ex? `<span><i style="background:var(--muted)"></i>${MentellBuy.t('stExp')} <b>${inr(ex)}</b></span>` : '')+
+    `<span><i style="background:var(--${l<0?'out':'save'})"></i>${MentellBuy.t(l<0?'stShort':'stLeft')} <b>${inr(Math.abs(l))}</b></span>`;
 }
 
 /* ================= screens ================= */
@@ -1442,7 +1370,7 @@ function go(i, opts){
   cur = i; if (i > S.at) S.at = i; if (name==='stand') S.sawStand = true; save();
   if (name==='paywall') endedBanner();   // [v30]
   // [v41] "Free result: step x/6" up to the result, then "Plan"; Kuruvi stays off every form + the Rs99 screen
-  const FREE = SCREENS.slice(1, SCREENS.indexOf('stand')+1).filter(n=>!skip(n)), fi = FREE.indexOf(name);
+  const FREE = SCREENS.slice(1, SCREENS.indexOf('stand')+1).filter(n=>n==='habit_amounts' || !skip(n)), fi = FREE.indexOf(name);
   $('#count').textContent = i===0 ? '' : fi >= 0 ? tx(`Free result: step ${fi+1}/${FREE.length}`, `இலவச result: படி ${fi+1}/${FREE.length}`) : tx('Plan', 'திட்டம்');
   $('#prog').style.width = (fi >= 0 ? (fi+1)/FREE.length*100 : 100)+'%';
   document.body.classList.toggle('kv-off', !['calm','dashboard','extra_emi','body_mind','pdf','cut_choice'].includes(name));
@@ -1451,6 +1379,7 @@ function go(i, opts){
   if (name==='body_mind') NEXT_LABEL.body_mind = TRACKER_URL ? (hasSession() ? 'Open my tracker' : window.MentellOffer.reward('ta','label')) : 'Get my PDF';
   $('#back').style.display = (i===0 || name==='tracker') ? 'none' : '';
   const nx = $('#next'); nx.style.display = (name==='pdf') ? 'none' : ''; nx.textContent = NEXT_LABEL[name] || 'Next'; nx.classList.remove('pay');
+  if (name==='stand') nx.textContent = MentellBuy.t('resCta');
   if (name==='paywall') stickyPay();   // [v41] the bar becomes "Rs99 · 30 naal · Auto-debit illa"
   const wsb = $('#wStart'); if (name==='welcome'){ nx.style.display = 'none'; if (wsb) wsb.textContent = (NEXT_LABEL.welcome || 'Start') + ' →'; }   // [v28] one Start, under the headline
   window.scrollTo(0,0);
@@ -1638,40 +1567,36 @@ const rupees = (minor, cur) => money(minor, cur || (PAY && PAY.cur) || PRICE().c
 let PAY = null;   // the order being paid
 
 function renderPaywall(){
-  const p = plans();
+  const p = plans(), B = MentellBuy.t;
+  const gap = p ? Math.max(0, p.now.months - p.both.months) : 0, saved = p ? Math.max(0, Math.round(p.now.totalInterest - p.both.totalInterest)) : 0;
+  buyWords();
+  $('#hPay').textContent = B(!p ? (validEmis().length ? 'hPlan' : 'hSave') : gap > 0 ? 'hSooner' : 'hPlan');
   if (p){
-    $('#hPay').textContent = tx('Ippo irukura maari pona, EMI mudiya romba naal aagum.', 'இப்படியே போனால், EMI முடிய ரொம்ப நாள் ஆகும்.');
-    $('#pwEyebrow').textContent = tx('Unga EMI-free date (estimate)', 'உங்கள் EMI-முடியும் தேதி (கணிப்பு)');
     $('#pwNow').textContent = dateIn(p.now.months, p.now.capped);
-    $('#pwNowSub').textContent = tx('Interest ', 'வட்டி ') + inr(p.now.totalInterest);
+    $('#pwNowSub').textContent = B('interest', {v:inr(p.now.totalInterest)});
+    // their own best plan (cuts + 1 extra EMI a year): how much sooner is free to see, the date itself opens after paying
+    $('#pwPlan').textContent = gap > 0 ? T25.sooner(T25.gap(gap)) : B('opens');
+    $('#pwSooner').textContent = gap > 0 ? B('locked') : '';
   } else {
-    $('#pwEyebrow').textContent = 'Unga saving plan';
-    $('#hPay').textContent = tx('Maasa maasam evlo save panna mudiyum nu plan-la kaatrom.', 'மாதம் மாதம் எவ்வளவு சேமிக்க முடியும் என்று திட்டத்தில் காட்டுகிறோம்.');
     const l = leftover();
+    $('#pwNowL').textContent = B('monthEnd');
     $('#pwNow').textContent = (l < 0 ? '− ' : '') + inr(Math.abs(l));
-    $('#pwNowSub').textContent = l < 0 ? 'Short, ovvoru maasamum' : 'Ippo maasa kadaisi-la';
-    $('#pwPlan').textContent = tx('Plan-la', 'திட்டத்தில்');          // no made-up number: the real one comes from their habits, next screens
-    $('#pwSooner').textContent = 'Adutha screens-la';
+    $('#pwNowSub').textContent = '';
+    $('#pwPlan').textContent = B('opens');          // no made-up number: the real one comes from their habits, next screens
+    $('#pwSooner').textContent = '';
   }
-  paywallBenefits(p);
-  trustBlock();
-  { const sl = $('#pwSaveLine'); if (sl && window.MentellOffer && MentellOffer.deleteDays){ sl.setAttribute('data-offer','saveLineDel'); MentellOffer.fill(sl.parentNode); } }
+  $('#pwBenSaved').hidden = !(saved > 0); if (saved > 0) $('#pwBenSaved').textContent = T25.saved(inr(saved));
+  $$('.pw-emi-only').forEach(e => e.hidden = !validEmis().length);
+  voices();
   $('#pwWho').hidden = !!(LEAD.phone && LEAD.name);
   if (LEAD.name) $('#pwName').value = LEAD.name;
   $('#pwInapp').hidden = !(PAGE_URL && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent||'')) || DEVICE==='android';   // [v16.3] [v21] Android pays in Chrome
   if (!resumePagePay()) showPay(paidOk() ? 'paid' : 'ready');
 }
-/* [v40] Noor trust block: only lines switched on (ok:true) in mentell-config.js trust are shown */
-function trustBlock(){
-  const el = $('#pwTrust'); if (!el) return;
-  const T0 = CFG.trust || {}, lines = [];
-  if (T0.mission) lines.push(tx('Mission: 2027 kadaisikkul 1,00,000 aangal loan-free aaganum.', 'இலக்கு: 2027 இறுதிக்குள் 1,00,000 ஆண்கள் கடனில்லாமல் ஆக வேண்டும்.'));
-  if (T0.ownLoans && T0.ownLoans.ok) lines.push(tx('Naan en loan ellam close pannen. Adhe vazhi dhaan ungalukkum.', 'நான் என் கடன்கள் எல்லாவற்றையும் அடைத்தேன். அதே வழிதான் உங்களுக்கும்.'));
-  if (T0.career && T0.career.ok) lines.push(tx(`${T0.career.years} varusham ${T0.career.firms}-la vela paathen.`, `${T0.career.years} ஆண்டுகள் ${T0.career.firms}-ல் பணியாற்றினேன்.`));
-  if (T0.onTrack && T0.onTrack.ok) lines.push(tx(`${T0.onTrack.asOf} varaikkum ${T0.onTrack.n} per track-la irukkaanga.`, `${T0.onTrack.asOf} வரை ${T0.onTrack.n} பேர் திட்டப்படி போகிறார்கள்.`));
-  el.innerHTML = `<img src="${esc(T0.photo||'/noor-mohammed-mentell-founder.jpg')}" alt="${esc(T0.name||'Noor')}" width="64" height="64" loading="lazy" decoding="async">
-    <div><b>${esc(T0.name||'Noor Mohammed J')}</b>, Mentell<br><span class="small">${lines.map(esc).join('<br>')}</span>
-    <p class="small notloan">${esc(window.MentellOffer ? MentellOffer.text('notLoan') : '')}</p></div>`;
+// [v43] price, PayPal or Razorpay steps and the sample saving, in this page's language (words: /buy/buy.js)
+function buyWords(){ const p = PRICE(); MentellBuy.fill({price:p.label, paypal:!!p.paypal, sample:inr(AMT(4200, 60))}); }
+/* customer words: only with permission:true in mentell-config.js funnelProof */
+function voices(){
   const pv = $('#pwVoices'), vs = (CFG.funnelProof || []).filter(v => v && v.permission === true && v.ta && v.name);
   if (pv){ pv.hidden = !vs.length; pv.innerHTML = `<p class="small"><b>${esc(tx('Mentell use pannavanga sonnadhu (avanga permission-oda)', 'Mentell பயன்படுத்தியவர்கள் சொன்னது (அவர்கள் அனுமதியுடன்)'))}</b></p>` + vs.slice(0,2).map(v => `<blockquote>"${esc(v.ta)}"<cite>${esc(v.name)}</cite></blockquote>`).join('') + `<p class="small">${esc(tx('Ovvoruthar result-um vera. Endha result-um guarantee illa.', 'ஒவ்வொருவரின் முடிவும் வேறு. எந்த முடிவுக்கும் உத்தரவாதம் இல்லை.'))}</p>`; }
 }
@@ -1682,7 +1607,8 @@ function showPay(state){
   document.querySelector('[data-s="paywall"]').classList.toggle('pw-open', state === 'paid');
   if (state === 'page') paypalScreen();   // [v35]
   if (typeof cur !== 'undefined' && SCREENS[cur]==='paywall') stickyPay();   // [v41]
-  $('#pwWhat').hidden = $('.pw-list.top').hidden = state === 'paid';
+  $('#pwWhat').hidden = state === 'paid';
+  if (state !== 'ready' && typeof cur !== 'undefined' && SCREENS[cur]==='paywall') requestAnimationFrame(()=>{ const b = {paid:'#pwPaid', page:'#pwPage', failed:'#pwFailed', checking:'#pwChecking'}[state]; if (b) $(b).scrollIntoView({block:'start'}); });   // [v44]
   if (state === 'paid'){
     showSaveLink();
     { const rf = $('#pwRefund'); if (rf) rf.href = `https://wa.me/${CFG.whatsappNumber}?text=${encodeURIComponent('Hi Noor, en Mentell plan-ku refund venum. Order: ' + (S.paid && S.paid.o ? String(S.paid.o).slice(0,8) : ''))}`; }
@@ -1693,7 +1619,6 @@ function showPay(state){
 function setPrice(o){
   $('#pwPrice').textContent = rupees(o.amount, o.currency);
   $('#pwWas').hidden = $('#pwOffer').hidden = !o.offer_percent;
-  $('#pwPer').textContent = T25.per(o.period_days);
   $('#pwPay').textContent = T25.pay(rupees(o.amount, o.currency));
   endedBanner();   // [v30]
 }
@@ -2328,13 +2253,12 @@ function openOutside(where){
 }
 /* [v28] Instagram / Facebook open links in their own browser. Its storage is not Chrome's or Safari's, and once
    Instagram is closed people can't find the page again, even after paying. So:
-   1. on landing, a sheet: Android opens Chrome straight away (intent), iPhone shows ••• → Open in external browser
-      (iPhone has no way to leave Instagram's browser from the page itself).
+   1. [v44] before paying: nothing in the way. Most visitors come from Instagram, so no sheet and no tip strip.
+      Android opens the payment page in Chrome by itself; on iPhone the waiting screen has a small way out (#pwOutside).
    2. after paying here, the personal link (?a=<token>) is written into this page's own address, so Instagram's
       ••• → Open in browser carries the paid plan out; Android gets one tap to open it in Chrome; WhatsApp keeps a copy.
-   The token never reaches GA (page_location is set without it). Sheet off: inappSheet:false in mentell-config.js. */
-const IA_SHEET = CFG.inappSheet !== false;
-let IA_MODE = 'land', planUrl = null;
+   The token never reaches GA (page_location is set without it). */
+let planUrl = null;
 function iaBrowserName(){ return DEVICE==='ios' ? 'Safari' : 'Chrome'; }
 function iaAppName(){ return INAPP_APP==='facebook' ? 'Facebook' : INAPP_APP==='instagram' || !INAPP_APP ? 'Instagram' : INAPP_APP.charAt(0).toUpperCase() + INAPP_APP.slice(1); }
 // the personal link for the paid order (same as the "save this link" one), kept for this page view
@@ -2368,38 +2292,36 @@ function keepOut(where){
   track('inapp_keep', {where, platform:DEVICE, ok:!!planUrl});
   if (!planUrl){ planLink(); openOutside(where); return; }   // the hand-off link carries the paid order too
   putLinkInAddress(planUrl);
-  if (DEVICE==='android') intentTo(planUrl); else iaSheetOpen('paid');
+  if (DEVICE==='android') intentTo(planUrl); else iaSheetOpen();
 }
-function iaSheetOpen(mode){
-  IA_MODE = mode;
+function iaSheetOpen(){   // buyers only, and only when they tap 'save / open my plan'
   const ios = DEVICE !== 'android', B = iaBrowserName(), A = iaAppName();
   $('#iaSEye').textContent = A + ' browser';
-  $('#iaSH').textContent = mode==='paid' ? `Unga plan-a ${B}-ku edunga` : `${B}-la open pannunga, plan kaanaama pogaadhu`;
-  $('#iaSP').textContent = mode==='paid' ? `Payment aachu ✓. ${A} close aanaalum plan pogaama irukka, ippove ${B}-la open pannunga. Login thevai illa, plan appadiye varum.`
-    : `Neenga ${A}-oda browser-la irukeenga. ${A} close panna, indha page-um neenga pay panra plan-um thirumba kidaikkaama pogalaam.`;
+  $('#iaSH').textContent = `Unga plan-a ${B}-ku edunga`;
+  $('#iaSP').textContent = `Payment aachu ✓. ${A} close aanaalum plan pogaama irukka, ippove ${B}-la open pannunga. Login thevai illa, plan appadiye varum.`;
   $('#iaSSteps').hidden = !ios; $('#iaArrow').toggleAttribute('hidden', !ios); $('#iaSGo').hidden = ios;   // (an <svg> has no .hidden)
   $('#iaSStep2').textContent = INAPP_APP==='instagram' ? 'Open in external browser' : 'Open in browser';
-  $('#iaSGo').textContent = mode==='paid' ? 'Chrome-la en plan open pannunga' : 'Chrome-la open pannunga';
+  $('#iaSGo').textContent = 'Chrome-la en plan open pannunga';
   $('#iaSHint').textContent = ios ? '' : 'Open aagalaiyaa? Mela ⋮ tap panni "Open in Chrome".';
-  $('#iaSWa').hidden = !(mode==='paid' && planUrl); if (mode==='paid' && planUrl) $('#iaSWa').href = waSelf(planUrl);
+  $('#iaSWa').hidden = !planUrl; if (planUrl) $('#iaSWa').href = waSelf(planUrl);
   $('#iaSCopy').textContent = 'Link copy pannunga';
-  $('#iaSStay').textContent = mode==='paid' ? 'Apram pannren' : 'Inga-ve continue pannunga';
+  $('#iaSStay').textContent = 'Apram pannren';
   $('#iaSheet').classList.add('on');
-  track('inapp_sheet', {mode, app:INAPP_APP, platform:DEVICE});
+  track('inapp_sheet', {mode:'paid', app:INAPP_APP, platform:DEVICE});
 }
-$('#iaSGo').addEventListener('click', ()=>{ track('inapp_sheet_go', {mode:IA_MODE}); if (IA_MODE==='paid' && planUrl) intentTo(planUrl); else openOutside('sheet'); });
+$('#iaSGo').addEventListener('click', ()=>{ track('inapp_sheet_go', {mode:'paid'}); if (planUrl) intentTo(planUrl); else openOutside('sheet'); });
 $('#iaSCopy').addEventListener('click', async ()=>{
-  const ok = await copyText(IA_MODE==='paid' && planUrl ? planUrl : handoffUrl());
+  const ok = await copyText(planUrl || handoffUrl());
   $('#iaSCopy').textContent = ok ? `Copied. ${iaBrowserName()} open panni paste pannunga` : 'Copy aagala. ••• → Open in browser use pannunga';
-  track('inapp_copy_link', {ok, where:'sheet', mode:IA_MODE});
+  track('inapp_copy_link', {ok, where:'sheet', mode:'paid'});
 });
 $('#iaSWa').addEventListener('click', ()=>track('link_saved', {inapp:true, where:'sheet'}));
-$('#iaSStay').addEventListener('click', ()=>{ $('#iaSheet').classList.remove('on'); track('inapp_sheet_stay', {mode:IA_MODE}); });
+$('#iaSStay').addEventListener('click', ()=>{ $('#iaSheet').classList.remove('on'); track('inapp_sheet_stay', {mode:'paid'}); });
 if (INAPP){
   iaUpdate();
   track('inapp_detected', {app:INAPP_APP, platform:DEVICE});
 }
-$('#inappBtn').addEventListener('click', ()=>paidOk() ? keepOut('strip') : openOutside('strip'));
+$('#inappBtn').addEventListener('click', ()=>keepOut('strip'));
 $('#iosClose').addEventListener('click', ()=>$('#iosModal').classList.remove('on'));
 $('#iosCopy').addEventListener('click', async ()=>{
   const i = $('#iosUrl'); let ok=false;
@@ -3050,7 +2972,7 @@ function stickyPay(){
   const nx = $('#next'); if (!nx) return;
   const ready = !$('#pwReady').hidden;
   nx.style.display = ready ? '' : 'none'; nx.disabled = false; nx.classList.add('pay');
-  nx.textContent = window.MentellOffer ? MentellOffer.text('sticky', null, null, PRICE().label) : PRICE().label + ' · 30 naal · Auto-debit illa';
+  nx.textContent = MentellBuy.t('sticky');
 }
 function stickyPayClick(){
   track('cta_click', {location:'sticky_pay'});
@@ -3063,25 +2985,14 @@ function stickyPayClick(){
 }
 /* ================= [v25] best-plan teaser, clear payment failures, WhatsApp asked once, soft Instagram strip ================= */
 const T25 = {
-  sooner: g => tx(`Up to ${g} seekiram (estimate)`, `${g} வரை சீக்கிரம் (கணிப்பு)`), saved: x => `${x} varaikkum interest save aagura vazhi`, gap: m => monthsLabel(m),
+  sooner: g => MentellBuy.t('sooner', {g}), saved: x => `${x} varaikkum interest save aagura vazhi`, gap: m => monthsLabel(m),
   receipt: m => `Receipt <b>${m}</b>-ku WhatsApp-la varum.`, same: 'Payment page-layum idhe number.',
   why: {no_mobile:'Indha number unga UPI app-la register aagala. GPay / PhonePe / Paytm-la vera app try pannunga.',
         timeout:'Time mudinjuduchu. Thirumba try pannunga, UPI app-la 2 nimisham-kulla approve pannunga.',
         other:'Edho problem. Thirumba try pannunga, illa vera payment method use pannunga.'},
   wa: (price, why, date) => `Hi Noor, en ${price} payment complete aagala (${why}).${date ? ' En EMI-free date ' + date + ' varaikkum munnadi varalaam nu kaattudhu.' : ''} Pay link anuppunga.`,
-  pay: p => tx(`${p} pay panni en plan open pannunga`, `${p} செலுத்தி என் திட்டத்தைத் திறக்கவும்`), per: d => d ? '· ' + d + ' naal · Ore oru thadavai · Auto-debit illa' : '· Ore oru thadavai'
+  pay: p => MentellBuy.t('payBtn', {p}), per: d => d ? '· ' + d + ' naal · Ore oru thadavai · Auto-debit illa' : '· Ore oru thadavai'
 };
-// 1. the paywall promise uses their own best plan (cuts + 1 extra EMI a year), the same numbers the dashboard shows after paying
-function paywallBenefits(p){
-  const li = $('#pwBenSavedLi'), emiOnly = $$('.pw-emi-only'), sub = $('#pwSooner') && $('#pwSooner').parentNode;
-  if (!p){ emiOnly.forEach(e=>e.hidden = true); return; }
-  emiOnly.forEach(e=>e.hidden = false);
-  const gap = Math.max(0, p.now.months - p.both.months), saved = Math.max(0, Math.round(p.now.totalInterest - p.both.totalInterest));
-  $('#pwPlan').textContent = unlocked() ? dateIn(p.both.months, p.both.capped) : tx('Pay panna apram theriyum', 'பணம் செலுத்திய பின் தெரியும்');   // [v40] no blurred fake date
-  $('#pwSooner').textContent = gap > 0 ? T25.sooner(T25.gap(gap)) : '';
-  if (sub) sub.hidden = !(gap > 0);
-  li.hidden = !(saved > 0); if (saved > 0) $('#pwBenSaved').textContent = T25.saved(inr(saved));
-}
 // 4. WhatsApp asked once: the number from the lead form, masked, with a way to change it
 function maskPhone(p){
   p = String(p||'');
@@ -3116,17 +3027,17 @@ function retryPay(other){
     $('#pwOtherHint').hidden = !other; showPay('page'); pagePolling = false; pollPage();
   } else { showPay('ready'); pay(); }
 }
+if (INAPP && DEVICE!=='android'){ const o = $('#pwOutside'); o.hidden = false; o.textContent = MentellBuy.t('stuckOut').replace('{b}', iaBrowserName()); o.addEventListener('click', ()=>openOutside('pay_wait')); }   // [v44]
 $('#pwRetry').addEventListener('click', ()=>{ track('mm_pay_retry', {how:'same'}); retryPay(false); });
 $('#pwOther').addEventListener('click', ()=>{ track('mm_pay_retry', {how:'other'}); retryPay(true); });
 $('#pwFailWa').addEventListener('click', ()=>track('mm_pay_failed_wa'));
-// 2. Instagram's browser: a soft strip in the bottom bar, closed for the session once dismissed, gone from the paywall on
-// (from the paywall the answers are kept on the server: resume link, and the personal link after paying)
+// 2. Instagram's browser: a soft strip in the bottom bar, only for buyers whose plan is still inside Instagram [v44]
 var iaClosed = false;   // var: iaUpdate() can run before this line (Instagram check at start-up)
 function iaDismissed(){ if (iaClosed) return true; try{ return sessionStorage.getItem('mm_ia_x') === '1'; }catch(e){ return false; } }
 function iaUpdate(){
   const el = $('#inapp'); if (!el) return;
-  const PW = SCREENS.indexOf('paywall'), paidHere = INAPP && paidOk() && cur > PW;   // [v28] paid, still in Instagram
-  el.classList.toggle('on', INAPP && !iaDismissed() && (cur < PW || paidHere));
+  const paidHere = INAPP && paidOk() && cur > SCREENS.indexOf('paywall');
+  const on = paidHere && !iaDismissed(); el.classList.toggle('on', on); document.body.classList.toggle('ia-on', on);
   if (paidHere){
     if (!planUrl) planLink();
     $('#iaTxt').innerHTML = `<b>Unga plan ${esc(iaAppName())}-la mattum irukku.</b> <span class="small">Close panna kaanaama pogum. ${esc(iaBrowserName())}-la save pannunga.</span>`;
@@ -3146,11 +3057,14 @@ async function showSaveLink(){
   if (INAPP){   // [v28] paid inside Instagram: the plan has to leave Instagram before Instagram is closed
     putLinkInAddress(url);
     box.hidden = true; $('#pwKeep').hidden = false;
+    $('#pwKeepH').textContent = L24.save_h; $('#pwKeepP').textContent = L24.save_p;
+    if (DEVICE!=='android'){   // [v44] iPhone can't be moved out by a button, so the one-tap WhatsApp copy comes first
+      const w = $('#pwKeepWa'), g = $('#pwKeepGo'); g.before(w); w.className = 'btn green'; g.className = 'btn ghost';
+    }
     $('#pwKeepGo').textContent = DEVICE==='android' ? 'Chrome-la en plan open pannunga' : `${iaBrowserName()}-la en plan open pannunga`;
     $('#pwKeepWa').href = waSelf(url);
     $('#pwGo').classList.add('ghost'); $('#pwGo').textContent = 'Inga-ve plan paarunga';
     track('link_offer', {inapp:true});
-    if (S.iaPaidSheet !== S.paid.o){ S.iaPaidSheet = S.paid.o; save(); iaSheetOpen('paid'); }   // once per payment
     return;
   }
   $('#pwSaveWa').href = waSelf(url);
@@ -3374,16 +3288,11 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
     if (ph) ph.addEventListener('blur', () => { if (!ph.value.trim()) return; const RP = readPhone('#pwPhone'); er.textContent = RP.ok ? '' : (RP.err==='in' ? tx('10-digit WhatsApp number podunga (6, 7, 8 or 9-la start aagum).', '10 இலக்க WhatsApp எண்ணைப் போடுங்கள் (6, 7, 8 அல்லது 9-ல் தொடங்கும்).') : PHONE_ERR_INTL); ph.setAttribute('aria-invalid', String(!RP.ok)); });
     if (nm) nm.addEventListener('blur', () => { const bad = nm.value.trim().length > 0 && nm.value.trim().length < 2; if (bad) er.textContent = tx('Unga peyar podunga.', 'உங்கள் பெயரைப் போடுங்கள்.'); nm.setAttribute('aria-invalid', String(bad)); }); }
   // [v40] Tanglish <-> Tamil script: redraw this screen's own text
-  document.addEventListener('mentell:script', () => { showPrices(); const nm = SCREENS[cur]; if (nm === 'stand') renderStand(); else if (nm === 'paywall'){ paywallBenefits(plans()); trustBlock(); } });
+  document.addEventListener('mentell:script', () => { showPrices(); const nm = SCREENS[cur]; if (nm === 'stand') renderStand(); else if (nm === 'paywall'){ renderPaywall(); stickyPay(); } });
   go(0, {replace:true});
   // [v34] opened again in the plan's own currency: back to where they were going
   { let mg = ''; try{ mg = sessionStorage.getItem('mm_go') || ''; sessionStorage.removeItem('mm_go'); }catch(e){}
     if (mg && SCREENS.indexOf(mg) > 0 && mg !== 'tracker'){ $('#resume').hidden = true; go(SCREENS.indexOf(mg), {replace:true}); } }
-  // [v28] Instagram / Facebook browser: the sheet once per visit, on the first screen
-  if (INAPP && IA_SHEET && !paidOk() && !hasSession() && !acc && !gift && !rt){
-    let shown = false; try{ shown = sessionStorage.getItem('mm_ia_sheet')==='1'; sessionStorage.setItem('mm_ia_sheet','1'); }catch(e){}
-    if (!shown) setTimeout(()=>{ if (SCREENS[cur]==='welcome' && !document.querySelector('.modal.on')) iaSheetOpen('land'); }, 700);
-  }
   // [v16.2] back from the Payment Page: straight to the paywall, which keeps checking that order
   if ((PAGE_URL || (S.pendingPay && S.pendingPay.pp)) && S.pendingPay && !paidOk() && Date.now() - S.pendingPay.t < 864e5 && !hasSession()){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
   // [v16.3] the Payment Page sent them back to a browser that didn't start the payment (Instagram → Chrome): ask number + email

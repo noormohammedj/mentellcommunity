@@ -29,8 +29,8 @@ test('name + WhatsApp are asked once, on the Rs99 screen, with the full offer sh
   await walk(page, 'paywall');
   assert.ok(await page.isVisible('#pwName') && await page.isVisible('#pwPhone'));
   assert.strictEqual(await page.isChecked('#pwMkt'), false, 'marketing consent is opt-in');
-  const box = await page.textContent('[data-offer-box]');
-  for (const want of ['₹99', '30', '7', 'Mentell Community', 'WhatsApp']) assert.ok(box.includes(want), 'offer box shows ' + want);
+  const offer = await page.textContent('#pwReady');
+  for (const want of ['₹99', '30 naal', '7 naal', 'Mentell Community', 'WhatsApp']) assert.ok(offer.includes(want), 'price screen shows ' + want);
   assert.doesNotMatch(await page.getAttribute('#pwPlan', 'class'), /blur/, 'no blurred fake date');
   await page.fill('#pwName', 'Test Kumar');
   await page.fill('#pwPhone', '9876543210');

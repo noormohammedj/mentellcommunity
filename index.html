@@ -146,14 +146,14 @@ html body{background:#D3EAFA;margin:0}
 
 /* phones and narrow windows: phone on top, words below on a paper note */
 @media (max-width:860px){
-  .room{--ph:min(66svh,560px);grid-template-columns:1fr;align-items:start;padding:76px 0 90px;min-height:0}
+  .room{--ph:min(66svh,560px);grid-template-columns:minmax(0,1fr);align-items:start;padding:76px 0 90px;min-height:0}
   .floor{top:calc(76px + var(--ph) * .64)}
   .copy{transform:none;margin:28px 16px 0;padding:22px 20px 20px;background:#FFFBF0;border:2.5px solid var(--m-ink);border-radius:22px;max-width:none}
   .copy h1{font-size:64px !important;margin-bottom:10px}
   .copy p{font-size:18px;margin-bottom:20px}
   .cta{width:100%;justify-content:center}
   .pill{background:none;padding:0;margin-top:18px}
-  .chip{background:var(--m-tint)}
+  .chip{background:var(--m-tint);max-width:100%;white-space:normal}
   .talk{bottom:24px;right:16px}
   /* [v41] sales hero first on phones, Kuruvi below it */
   .copy{order:-1;margin-top:0}

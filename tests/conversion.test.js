@@ -48,7 +48,7 @@ for (const [w, h] of SIZES) {
     await ctx.close();
   });
 
-  test(`${w}x${h}: Rs99 screen has no mascot over the form, a sticky pay bar, trust + FAQ above the form, tappable footer`, async () => {
+  test(`${w}x${h}: Rs99 screen has no mascot over the form, a sticky pay bar, price and Pay near the top, details folded below, tappable footer`, async () => {
     const { ctx, page, errors } = await open(w, h, '?paymock=paid');
     const { seen } = await walk(page, 'paywall');
     assert.ok(!seen.includes('snap_emi'), 'no extra no-input step');
@@ -56,14 +56,16 @@ for (const [w, h] of SIZES) {
     const nx = page.locator('#next');
     assert.ok(await nx.isVisible(), 'sticky bar has a pay button');
     assert.match(await nx.textContent(), /₹99 · 30 naal · Auto-debit illa/);
-    // order: trust, sample, FAQ come before the name box
-    const order = await page.evaluate(() => ['#pwTrust', '#pwSample', '#pwFaq', '#pwName', '#pwPay'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
+    // [v43] short order: result, tiles, trust, name, Pay; sample and FAQ are folded under Pay
+    const order = await page.evaluate(() => ['#pwDates', '#pwWhat', '#pwPrice', '#pwTrust', '#pwName', '#pwPay', '#pwSteps', '#pwSample', '#pwFaq'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
     for (let i = 1; i < order.length; i++) assert.ok(order[i - 1] < order[i], 'paywall order ' + i);
+    assert.ok(order[5] < h * 2, 'Pay is within two phone screens, was almost four');
+    assert.strictEqual(await page.locator('#pwSample[open], #pwFaq[open]').count(), 0, 'details start closed');
     assert.match(await page.textContent('#pwTrust'), /Naan en loan ellam close pannen/);
     assert.match(await page.textContent('#pwSample'), /SAMPLE/);
-    assert.match(await page.textContent('#pwFaq'), /Auto-debit irukka\?[\s\S]*Illa\. Subscription illa\.[\s\S]*Razorpay-la enna name varum\?[\s\S]*"Mentell"/);
+    assert.match(await page.textContent('#pwFaq'), /Thirumba panam cut aaguma\?[\s\S]*Subscription illa\.[\s\S]*Yaarukku pay panren\?[\s\S]*"Mentell"[\s\S]*Mentell Community/);
     assert.ok((await page.locator('#pwVoices blockquote').count()) <= 2, 'max 2 testimonials');
-    for (const sel of ['#pwName', '#pwPhone', '#pwPay', '#pwSaveLine', 'footer a[href="/terms/"]', 'footer a[href="/refund/"]', 'footer a[href="/privacy/"]', 'footer a[href="/contact/"]']) {
+    for (const sel of ['#pwName', '#pwPhone', '#pwPay', 'footer a[href="/terms/"]', 'footer a[href="/refund/"]', 'footer a[href="/privacy/"]', 'footer a[href="/contact/"]']) {
       await page.locator(sel).scrollIntoViewIfNeeded(); await page.waitForTimeout(80);
       assert.strictEqual(await clear(page, sel), true, sel + ' is not covered');
     }
@@ -91,9 +93,9 @@ test('Tamil script: paywall heading, list, FAQ and sticky bar switch; numbers st
   await walk(page, 'paywall');
   await page.click('.scr.on [data-script-toggle] button[data-sc="ta"]');
   await page.waitForTimeout(300);
-  assert.match(await page.textContent('#hPay'), /இப்படியே/);
-  assert.match(await page.textContent('.pw-list.top'), /கணிப்பு/);
-  assert.match(await page.textContent('#pwFaq'), /ஆட்டோ-டெபிட்/);
+  assert.match(await page.textContent('#hPay'), /உங்கள் கடனை/);
+  assert.match(await page.textContent('.pw-est'), /கணிப்பு/);
+  assert.match(await page.textContent('#pwFaq'), /சந்தா இல்லை/);
   assert.match(await page.textContent('#next'), /₹99 · 30 நாள்/);
   assert.strictEqual(await page.inputValue('#langSel'), 'ta-script', 'language menu shows Tamil');
   await ctx.close();
@@ -113,6 +115,8 @@ test('homepage first screen sells the free date and the Rs99 offer; Instagram la
     await page.goto(base + '/'); await page.waitForTimeout(500);
     const cta = await page.locator('#cta').boundingBox();
     assert.ok(cta.y + cta.height <= h, 'CTA above the fold at ' + w);
+    assert.ok(cta.x + cta.width <= w, 'CTA is not cut off on the right at ' + w);
+    const card = await page.locator('.copy').boundingBox(); assert.ok(card.x + card.width <= w, 'sales card fits at ' + w);
     assert.strictEqual(await page.getAttribute('#cta', 'href'), '/financial/');
     assert.match(await page.textContent('.copy .offer'), /₹99 plan · 30 naal · Auto-debit illa · 7 naal refund/);
     await page.goto(base + '/?utm_source=instagram&reel=R1'); await page.waitForTimeout(300);
