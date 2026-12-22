@@ -314,3 +314,117 @@ html:has(.scr.on.td-on:not(.td-prog)) :is(.kv-cage,.kv-bird,.kv-shadow,.kv-say){
   .sk-nav button:active{transform:scale(.92)}
   .sk-nav button:focus-visible{outline:3px solid var(--m-focus);outline-offset:-2px}
 }
+
+/* ---------- [v5, 22 Dec 2026] the simple home (/today/home.js): journey, two buttons, last entries ---------- */
+.td.sh .td-tabs{display:none}
+.sh-on>p.small:first-of-type{margin-bottom:0}
+.sh-trip{position:relative;border-radius:24px;overflow:hidden;color:var(--m-ink);display:flex;flex-direction:column}
+.sh-trip.sky-dawn{background:linear-gradient(180deg,#FFE0A8 0%,var(--m-morning) 100%)}
+.sh-trip.sky-day{background:linear-gradient(180deg,var(--m-sky) 0%,var(--m-morning) 100%)}
+.sh-trip.sky-dusk{background:linear-gradient(180deg,#2E5E96 0%,#5E8CC0 100%);color:#fff}
+.sh-trip.sky-night{background:linear-gradient(180deg,var(--m-night) 0%,#1F4A7A 100%);color:#fff}
+.sh-top{padding:14px 18px 0;display:flex;flex-direction:column;gap:2px}
+.sh-top small{font-size:14px;font-weight:600}
+.sh-top b{font:700 36px/1 var(--m-font-display);font-variant-numeric:tabular-nums}
+.sh-top em{font-style:normal;font-size:13.5px;font-weight:700;align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:99px;background:var(--m-paddy);color:#fff}
+.sh-top p{margin:4px 0 14px;font-size:15px;line-height:1.4}
+.sh-map{position:relative;height:148px;margin-top:-10px;z-index:0}
+[dir=rtl] .sh-map{transform:scaleX(-1)}
+[dir=rtl] .sh-me em{transform:scaleX(-1)}
+.sh-line{position:absolute;inset:0;width:100%;height:100%}
+.sh-line path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-width:4;stroke:currentColor}
+.sh-line .all{opacity:.5;stroke-dasharray:1 9}
+.sh-line .past{stroke:var(--m-paddy);stroke-width:5}
+.sky-dusk .sh-line .past,.sky-night .sh-line .past{stroke:var(--m-sun)}
+.sh-stop,.sh-house,.sh-me{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.sh-stop svg{display:block;width:24px;height:26px;color:var(--m-ink)}
+.sh-stop::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--m-card);z-index:-1}
+.sh-stop{isolation:isolate}
+.sh-house{transform:translate(-50%,-72%)}
+.sh-house svg{display:block;width:52px;height:48px;color:var(--m-ink)}
+.sh-me{display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-94%);transition:left 1s,top 1s}
+.sh-me i{width:35px;height:56px;background:url(/kuruvi/perch.webp) 0 0/auto 56px no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.sh-me em{position:absolute;top:58px;left:0;font-style:normal;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;padding:5px 8px;border-radius:99px;background:var(--m-ink);color:#fff}
+.sky-dusk .sh-me em,.sky-night .sh-me em{background:#fff;color:var(--m-ink)}
+.sh-next{font:inherit;font-size:14px;line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 8px 8px;padding:10px 14px;border:0;border-radius:18px;background:var(--m-card);color:var(--m-ink);cursor:pointer;text-align:start}
+.sh-next b{display:block;font-size:15px}
+.sh-chev{width:9px;height:15px;flex:none;color:var(--m-sky-deep)}
+[dir=rtl] .sh-chev{transform:scaleX(-1)}
+.td .sh-ask{margin:2px 0 -4px;font-size:17px;font-weight:700;font-family:var(--m-font);line-height:1.3}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-two button{font:700 19px/1.15 var(--m-font);min-height:76px;padding:10px 8px;border:0;border-radius:20px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sh-two i{font:700 26px/1 var(--m-font);font-style:normal}
+.sh-two button:active{transform:scale(.97)}
+.sh-save{background:var(--m-paddy)}
+.sh-spend{background:var(--m-brick)}
+.td .sh-nil{margin:-6px 0 -4px;min-height:40px}
+.sh-book{display:flex;flex-direction:column;border-radius:20px;background:var(--m-card);box-shadow:inset 0 0 0 1px var(--m-line)}
+.sh-tot{display:grid;grid-template-columns:1fr 1fr}
+.sh-tot span{padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sh-tot span+span{border-inline-start:1px solid var(--m-line)}
+.sh-tot small{font-size:12.5px;font-weight:600;color:var(--m-muted)}
+.sh-tot b{font:700 26px/1.05 var(--m-font-display);font-variant-numeric:tabular-nums}
+.sh-book .s b,.sh-book b.s{color:var(--m-paddy)}
+.sh-book .p b,.sh-book b.p{color:var(--m-brick)}
+.sh-none{margin:0;padding:12px 14px;border-top:1px solid var(--m-line);font-size:14px;color:var(--m-muted)}
+.sh-book ul{list-style:none;margin:0;padding:0}
+.sh-book li{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:9px 14px;border-top:1px solid var(--m-line);font-size:15px;font-weight:600}
+.sh-book li small{display:block;font-size:12.5px;font-weight:500;color:var(--m-muted)}
+.sh-book li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh-book .sk-link{min-height:44px}
+.sh .td-next span{font-weight:600;line-height:1.35}
+.sh-tasks summary{font-size:16px;font-weight:700;cursor:pointer;padding:12px 0}
+.sh-toast{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top,0px));z-index:2147483500;max-width:496px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:18px;background:var(--m-ink);color:#fff;font-family:var(--m-font);box-shadow:0 8px 24px rgba(11,37,69,.3)}
+.sh-toast[hidden]{display:none}
+.sh-toast b{display:block;font-size:16px}
+.sh-toast small{display:block;font-size:13.5px;line-height:1.35;color:var(--m-morning)}
+.sh-toast button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--m-sun);cursor:pointer}
+/* the sheet: amount first, nothing ticked beforehand */
+.sh-sheet .td-kind{display:none}
+.sh-sheet #tdSheetH{order:0}.sh-sheet .td-amt{order:1}.sh-sheet .sh-what{order:2}.sh-sheet .td-cats{order:3}.sh-sheet .sh-count{order:4}.sh-sheet .td-day{order:5}.sh-sheet .td-err{order:6}.sh-sheet .td-sheet-b{order:7}
+.sh-what{margin:0;font-size:14px;font-weight:600;color:var(--m-muted)}
+.sh-sheet .td-cats button{min-height:44px;font-size:14px}
+.sh-sheet .td-day button{min-height:40px}
+.sh-sheet .td-cats b{font-weight:600;color:var(--m-muted)}
+.sh-sheet .td-cats [aria-pressed="true"] b{color:inherit}
+.sh-sheet[data-kind="save"] .td-btn.main{background:var(--m-paddy);border-color:var(--m-paddy)}
+.sh-sheet[data-kind="spend"] .td-btn.main{background:var(--m-brick);border-color:var(--m-brick)}
+/* Jodi: a pair or an invite stays on Home; the "find a buddy" offer waits in History */
+.td.sh>.jd[data-state="none"]{display:none}
+.td.sh:has(>[data-pane="progress"]:not([hidden]))>.jd[data-state="none"]:not([hidden]){display:block}
+/* History: what you logged first; the app-launch survey is gone (it asked for Rs99 a month, the offer is one payment) */
+.sh-on #tLaunch,.sh-on #tLaunchDone{display:none!important}
+/* four places, at every screen width */
+html.sk-navon .sk-nav.sh-nav{position:fixed;left:0;right:0;bottom:0;z-index:41;display:grid;grid-template-columns:repeat(4,minmax(0,130px));justify-content:center;background:rgba(243,249,255,.97);border-top:1px solid var(--m-line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));font-family:var(--m-font)}
+html.sk-navon:has(.sh-nav) nav.bar{display:none!important}
+html.sk-navon:has(.sh-nav) body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.sh-nav button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;border-radius:14px;background:none;color:var(--m-muted);font-size:12.5px;font-weight:700;line-height:1.1;cursor:pointer;min-height:52px}
+.sh-nav button svg{width:24px;height:24px}
+.sh-nav button[aria-current="true"]{color:var(--m-ink);background:var(--m-tint)}
+@media (prefers-reduced-motion:no-preference){
+  .sh-me i{animation:tdBob 3.4s ease-in-out infinite}
+  .sh-trip.up .sh-me i{animation:shHop .5s ease-out 2}
+  .sh-trip.up .sh-top b{animation:skPop .6s cubic-bezier(.2,.9,.3,1.4)}
+  .sh-toast:not([hidden]){animation:shDown .3s cubic-bezier(.2,.9,.3,1.1)}
+}
+@keyframes shDown{from{transform:translateY(-30px);opacity:.3}}
+@keyframes shHop{50%{translate:0 -16px}}
+.sh-sheet .td-sheet-in{max-height:94%}
+.sh-sheet .td-sheet-b{position:sticky;bottom:-18px;background:var(--m-bg);padding:8px 0 18px;margin-bottom:-18px}
+.sh-hist h3{margin:0;padding:12px 14px 4px;font:700 26px/1.1 var(--m-font-display)}
+.sh-book li.sh-day{padding:10px 14px 4px;font-size:13px;font-weight:700;color:var(--m-muted)}
+.sh-book li.sh-day+li{border-top:0}
+.sh-hist li span{flex:1}
+.sh-del{font:600 20px/1 var(--m-font);min-width:40px;min-height:40px;margin-inline-end:-10px;border:0;border-radius:99px;background:none;color:var(--m-muted);cursor:pointer}
+.sh-del.sure{font-size:13px;font-weight:700;padding:0 12px;background:var(--m-brick);color:#fff}
+/* History order: entries, this month, last 14 days, then the 30-day cage and the rest */
+.scr.on.sh-on.td-prog{display:flex;flex-direction:column}
+.sh-on.td-prog>*{order:5}
+.sh-on.td-prog>h2,.sh-on.td-prog>p.small:first-of-type{order:0}
+.sh-on.td-prog>.td{order:1}
+.sh-on.td-prog>:has(#tMeter){order:2}
+.sh-on.td-prog>:has(#tDays){order:3}
+.sh-on :has(>#tRecent)>h3,.sh-on #tRecent{display:none}
+.sh-map.many .sh-stop svg{width:17px;height:19px}.sh-map.many .sh-stop::before{inset:-3px}
+/* the floating cage sat on top of buttons in History; the 30-day cage is already drawn there */
+html:has(.scr.on.sh-on) :is(.kv-cage,.kv-bird,.kv-shadow,.kv-say){display:none!important}

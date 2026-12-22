@@ -356,6 +356,8 @@
 
   var root = null, sec = null, tab = lsGet('td_tab') || 'today', sheetKind = 'save', lastG = null;
   var LEGACY_HIDE = ['.t-head', '#tNudge', '#tRoad', '.t-btns', '#tQuick', '.t-today'];
+  /* [v6, 22 Dec 2026] the simple home (/today/home.js): journey, two buttons, last entries. Off = the 6 Dec screen below. */
+  function H() { var h = window.MentellHome; return h && h.on() ? h : null; }
   function mount() {
     sec = document.querySelector('[data-s="tracker"]'); if (!sec) return false;
     if (root && root.isConnected) return true;
@@ -365,6 +367,11 @@
     root.innerHTML =
       '<div class="td-tabs" role="tablist">' + T.tabs.map(function (t, i) { var k = ['today', 'way', 'progress'][i]; return '<button type="button" role="tab" data-tdtab="' + k + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
       '<div class="td-pane" data-pane="today"></div><div class="td-pane" data-pane="way"></div>';
+    if (H()) {
+      root.classList.add('sh'); sec.classList.add('sh-on');
+      $('.td-tabs', root).insertAdjacentHTML('afterend', '<div class="td-pane" data-pane="progress" hidden></div>');
+      if (tab === 'progress') tab = 'today';   // always open on Home, never deep in History
+    }
     var hello = sec.querySelector('p.small'); (hello && hello.parentNode === sec ? hello : sec.firstElementChild).insertAdjacentElement('afterend', root);
     LEGACY_HIDE.forEach(function (s) { var e = sec.querySelector(s); if (e) e.classList.add('td-legacy'); });
     /* everything else the tracker had is the Progress tab */
@@ -397,7 +404,12 @@
     var pane = $('[data-pane="today"]', root);
     /* [v5] ta/en/hi: the Today tab is the Money Audit + nightly Skip check-in (/today/skip.js). No grains or levels there. */
     var SK = window.MentellSkip;
-    if (SK && SK.on()) pane.innerHTML = SK.html(G, { scene: '<div class="td-scene sky-' + sky() + (G.todayState === 'empty' && !free ? ' sad' : '') + '">' +
+    var SH = H();
+    if (SH) {
+      pane.innerHTML = SH.html(G, { sky: sky(), loanName: loanName, chipName: chipName, yest: p.today(-1), first: pw.pl && pw.pl.order && pw.pl.order.length ? loanName(pw.pl.emis[pw.pl.order[0]]) : '' });
+      if (SK && SK.on()) { $('[data-pane="progress"]', root).innerHTML = SH.history(G, { chipName: chipName, yest: p.today(-1) }) + SK.extras(); }
+    }
+    else if (SK && SK.on()) pane.innerHTML = SK.html(G, { scene: '<div class="td-scene sky-' + sky() + (G.todayState === 'empty' && !free ? ' sad' : '') + '">' +
         '<span class="td-sun" aria-hidden="true" style="top:' + Math.round(150 - Math.max(0, Math.min(100, G.pct || 0)) * 1.3) + 'px"></span>' +
         '<div class="td-pct"><span>' + Math.round(G.pct * 100) + '<small>%</small></span><em>' + esc(T.freedom) + '</em></div>' +
         cageSVG(G.pct, locksLeft(R), free) + birdHTML(free ? 'out' : '') + '</div>', flame: FLAME, week: '<div class="td-week" aria-label="7 days">' + weekHTML + '</div>' });
@@ -416,13 +428,16 @@
       (first ? '<button type="button" class="td-next" data-tdtab="way"><span><em>' + esc(T.next) + '</em>' + esc(first) + '</span><b>' + esc(T.seePlan) + ' &rarr;</b></button>' : '');
     renderWay(pw, G);
     setTab(tab);
+    if (SH && SK && SK.sync) SK.sync();
     if (lastG && !reduced) { var sc = $('.td-scene', pane); if (G.pct > lastG.pct && sc) { sc.classList.add('gain'); setTimeout(function () { sc.classList.remove('gain'); }, 900); } }
     lastG = G;
   }
   function renderWay(pw, G) {
     var p = P(), w = T.way, pl = pw.pl, R = pw.R, pane = $('[data-pane="way"]', root), html = '<h3 class="td-h">' + esc(w.h) + '</h3>';
     if (!pl) {
-      html += '<p class="td-say">' + esc(w.none) + '</p><button type="button" class="td-btn" data-td="edit">' + esc(w.edit) + '</button>';
+      var SH0 = H();
+      if (SH0 && (call('validEmis') || []).length) html += '<p class="td-say">' + esc(SH0.T.stuck) + '</p>';   // the loans are there, the EMI just never closes them
+      else html += '<p class="td-say">' + esc(w.none) + '</p><button type="button" class="td-btn" data-td="edit">' + esc(w.edit) + '</button>';
     } else {
       /* dates: with the road (savings logged so far, EMIs of closed loans rolled on) when we have it, else the plan's cuts */
       var road = R ? roadDateSafe(R) : '', avoid = Math.max(0, pl.now.totalInterest - pl.cuts.totalInterest);
@@ -445,16 +460,19 @@
         '<p class="td-small"><b>' + esc(w.month(p.inr(sv), p.inr(target))) + '</b></p><p>' + esc(l0.type === 'credit' ? w.moveCard : w.move(loanName(l0))) + '</p></div>';
     }
     var hasCard = pl && pl.emis.some(function (l) { return l.type === 'credit'; });
-    html += '<h4 class="td-h4">' + esc(w.tasksH) + '</h4><p class="td-small">' + esc(w.tasksSub) + '</p><ul class="td-tasks">';
+    var SH = H();   // simple home: the tasks fold away, and carry no points
+    html += SH ? '<details class="sh-tasks"' + (tasksOpen ? ' open' : '') + '><summary>' + esc(w.tasksH) + '</summary><ul class="td-tasks">' : '<h4 class="td-h4">' + esc(w.tasksH) + '</h4><p class="td-small">' + esc(w.tasksSub) + '</p><ul class="td-tasks">';
     w.tasks.forEach(function (t) {
       if (t[0] === 'card' && !hasCard) return;
       var done = !!G.tasks[t[0]];
-      html += '<li><button type="button" data-tdtask="' + t[0] + '" aria-pressed="' + done + '"><i aria-hidden="true"></i><span>' + esc(t[1]) + '</span><em>+50</em></button></li>';
+      html += '<li><button type="button" data-tdtask="' + t[0] + '" aria-pressed="' + done + '"><i aria-hidden="true"></i><span>' + esc(t[1]) + '</span>' + (SH ? '' : '<em>+50</em>') + '</button></li>';
     });
-    html += '</ul><a class="td-btn ghost" data-td="noor" target="_blank" rel="noopener" href="https://wa.me/' + NOOR + '?text=' + encodeURIComponent('Hi Noor, ' + w.h + ' (Mentell)') + '">' + esc(w.ask) + '</a>';
+    html += '</ul>' + (SH ? '</details>' : '') + '<a class="td-btn ghost" data-td="noor" target="_blank" rel="noopener" href="https://wa.me/' + NOOR + '?text=' + encodeURIComponent('Hi Noor, ' + w.h + ' (Mentell)') + '">' + esc(w.ask) + '</a>';
     html += '<p class="td-note">' + esc(w.note) + '</p>';
-    pane.innerHTML = html;
+    pane.innerHTML = (SH && window.MentellSkip && window.MentellSkip.jar ? window.MentellSkip.jar() : '') + html;
+    var det = $('.sh-tasks', pane); if (det) det.addEventListener('toggle', function () { tasksOpen = det.open; });
   }
+  var tasksOpen = false;
   function roadDateSafe(R) { return call('roadDate', R.start, R.now.months) || ''; }
 
   /* ---------- the log sheet ---------- */
@@ -474,21 +492,38 @@
     sh.addEventListener('click', function (e) {
       if (e.target === sh) return closeSheet();
       var k = e.target.closest('[data-tdk]'); if (k) return setKind(k.getAttribute('data-tdk'));
-      var c = e.target.closest('[data-tdcat]'); if (c) { $$('[data-tdcat]', sh).forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); if (+c.getAttribute('data-ta')) $('#tdAmt').value = c.getAttribute('data-ta'); return; }
+      var c = e.target.closest('[data-tdcat]'); if (c) { $$('[data-tdcat]', sh).forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); var ai = $('#tdAmt'); if (H() && ai.value && ai.value !== ai.getAttribute('data-auto')) return;   /* never replace an amount the person typed */ if (+c.getAttribute('data-ta')) { ai.value = c.getAttribute('data-ta'); ai.setAttribute('data-auto', ai.value); } return; }
       var d = e.target.closest('[data-tdday]'); if (d) { $$('[data-tdday]', sh).forEach(function (x) { x.setAttribute('aria-pressed', String(x === d)); }); return; }
       var a = e.target.closest('[data-td]'); if (!a) return;
       if (a.getAttribute('data-td') === 'close') closeSheet();
       if (a.getAttribute('data-td') === 'commit') commit();
     });
+    /* keep the amount and the button above the phone keyboard */
+    var vv = window.visualViewport; if (vv && H()) { var fit = function () { sh.style.bottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px'; }; vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
     sh.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); if (e.key === 'Enter' && e.target.id === 'tdAmt') commit(); });
   }
   function setKind(k) {
     sheetKind = k;
     $$('[data-tdk]', sh).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tdk') === k)); });
+    var SH = H(); if (SH) return setKindSimple(SH, k);
     var chips = call('chipsFor', k) || [[k === 'save' ? 'Saving' : 'Spend', 0]];
     $('#tdCats').innerHTML = chips.slice(0, 7).map(function (c, i) { return '<button type="button" data-tdcat="' + esc(c[0]) + '" data-ta="' + (+c[1] || 0) + '" aria-pressed="' + (i === 0) + '">' + (+c[1] ? '<b>+' + esc(P().inr(+c[1])) + '</b> ' : '') + esc(chipName(c[0])) + '</button>'; }).join('');
     $('#tdAmt').value = chips[0] && +chips[0][1] ? chips[0][1] : '';
     $('#tdErr').textContent = '';
+  }
+  /* [v6] one question per sheet: the amount first, then what it was for (optional, nothing ticked beforehand:
+     "Rent" used to be ticked, so quick entries were saved as rent). Everyday spends come first. */
+  function setKindSimple(SH, k) {
+    var all = call('chipsFor', k) || [], TT = SH.T, i;
+    if (k === 'spend' && all.length === 9) all = [6, 1, 2, 7, 3, 0, 8].map(function (n) { return all[n]; });   // food outside, groceries, travel, shopping, power, rent, other
+    sh.classList.add('sh-sheet'); sh.setAttribute('data-kind', k);
+    $('#tdSheetH').textContent = k === 'save' ? TT.qSave : TT.qSpend;
+    var lab = $('.sh-what', sh); if (!lab) { lab = document.createElement('p'); lab.className = 'sh-what'; $('#tdCats').insertAdjacentElement('beforebegin', lab); }
+    lab.textContent = k === 'save' ? TT.whatSave : TT.whatSpend;
+    $('#tdCats').innerHTML = all.slice(0, k === 'save' ? 6 : 7).map(function (c) { return '<button type="button" data-tdcat="' + esc(c[0]) + '" data-ta="' + (+c[1] || 0) + '" aria-pressed="false">' + esc(SH.catName(c[0], chipName)) + (+c[1] ? ' <b>' + esc(P().inr(+c[1])) + '</b>' : '') + '</button>'; }).join('');
+    var cnt = $('.sh-count', sh); if (!cnt) { cnt = document.createElement('button'); cnt.type = 'button'; cnt.className = 'sk-link sh-count'; cnt.setAttribute('data-sh', 'count'); $('#tdErr').insertAdjacentElement('beforebegin', cnt); }
+    cnt.textContent = TT.count; cnt.hidden = k !== 'save' || !window.MentellSkip;
+    $('#tdAmt').value = ''; $('#tdAmt').removeAttribute('data-auto'); $('#tdErr').textContent = '';
   }
   function openSheet(kind, yest) {
     sheet(); setKind(kind || 'save');
@@ -504,7 +539,7 @@
     if (!(amt > 0) || amt > max) { $('#tdErr').textContent = T.err(P().inr(1), P().inr(max)); return; }
     var c = sh.querySelector('[data-tdcat][aria-pressed="true"]'), d = sh.querySelector('[data-tdday][aria-pressed="true"]');
     closeSheet();
-    call('commitEntry', sheetKind, c ? c.getAttribute('data-tdcat') : 'Other', amt, d ? +d.getAttribute('data-tdday') : 0, '', 'today');
+    call('commitEntry', sheetKind, c ? c.getAttribute('data-tdcat') : H() ? (sheetKind === 'save' ? 'Other saving' : 'Other spend') : 'Other', amt, d ? +d.getAttribute('data-tdday') : 0, '', 'today');
   }
 
   /* ---------- the reward card, after every log ---------- */
@@ -556,7 +591,7 @@
 
   /* ---------- wire into the page: the page calls render() after drawing the tracker, before()/after() around each log ---------- */
   function before() { var G = game(), R = plan().R; return { g: G.grains, lvl: G.level, road: R ? R.gain : null }; }
-  function after(b, entry) { if (window.MentellToday && window.MentellToday.quiet) return; try { if (entry) reward(b, entry); } catch (e) {} }
+  function after(b, entry) { if (window.MentellToday && window.MentellToday.quiet) return; var SH = H(); if (SH && entry) { try { SH.after(b, entry); } catch (e) {} return; } try { if (entry) reward(b, entry); } catch (e) {} }
   function boot() {
     /* the old "log yesterday" button (Progress tab) opens the new sheet */
     document.addEventListener('mentell:log-yesterday', function (e) { e.stopImmediatePropagation(); openSheet('save', true); }, true);
@@ -564,6 +599,6 @@
     if (s && s.offsetParent && window.MENTELL_API) render();
     setInterval(function () { if (root && sec && sec.offsetParent && !(sh && !sh.hidden)) render(); }, 60000);
   }
-  window.MentellToday = { v: 5, lang: LANG, render: function () { try { render(); } catch (e) { if (window.console) console.warn('today', e); } }, before: before, after: after, game: game, open: openSheet, rest: function (d) { var r = rests(); if (r.indexOf(d) < 0) r.push(d); lsSet('td_rest', JSON.stringify(r.slice(-60))); }, quiet: false };
+  window.MentellToday = { v: 6, lang: LANG, render: function () { try { render(); } catch (e) { if (window.console) console.warn('today', e); } }, before: before, after: after, game: game, open: openSheet, close: closeSheet, rest: function (d) { var r = rests(); if (r.indexOf(d) < 0) r.push(d); lsSet('td_rest', JSON.stringify(r.slice(-60))); }, quiet: false };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
