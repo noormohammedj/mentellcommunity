@@ -59,9 +59,13 @@
     save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.5C5 7 8 5 12 5s7 2 7 5.5c0 2-1 3.4-2.4 4.3V18h-2.4v-1.7a10 10 0 0 1-4.4 0V18H7.4v-3.2C6 13.9 5 12.5 5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 7.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="10" r="1.1" fill="currentColor"/></svg>',
     spend: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/><path d="M7 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     loan: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c4-1 5-6 8-8s6-2 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/><circle cx="4.5" cy="18.5" r="2" fill="currentColor"/><path d="M17 3h4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    hist: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     audit: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     me: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
+
+  function simple() { var h = window.MentellHome; return h && h.on() ? h : null; }   // [v3] the simple home (/today/home.js)
 
   /* ---------- the audit, from the plan ---------- */
   function audit() { return call('audit') || null; }
@@ -372,6 +376,7 @@
     else if (w === 'step3') { step = 3; lsSet('sk_audit', day(0)); var r = report(); track('sk_audit_done', { gap: r && r.gap ? 1 : 0, waste: r ? Math.round(r.waste) : 0, habits: skipItems().length }); sfx('chime'); draw(); rerender(); }
     else if (w === 'needsedit') { close(); call('goTo', 'expenses'); }
     else if (w === 'tocheck' || w === 'audit2') { if (w === 'audit2') { mode = 'audit'; step = 2; } else { mode = 'check'; } draw(); }
+    else if (w === 'meaudit') open('audit', lsGet('sk_audit') ? { step: 3 } : null);
     else if (w === 'nothing') commit(true);
     else if (w === 'commit') commit(false);
     else if (w === 'pdf' || w === 'plan') { close(); var el = $(w === 'pdf' ? '#tPdf' : '#tPlan'); if (el) el.click(); }
@@ -466,12 +471,14 @@
     var nm = (A().name || '').split(' ')[0], wk = weekly(), have = badges(), L = (wk ? BW : BD).map(function (n) { return (wk ? 'w' : 'd') + n; });
     var all = have.slice(); L.forEach(function (id) { if (all.indexOf(id) < 0) all.push(id); });
     var h = '<h3>' + esc(nm ? f(T.hello, { n: nm }) : T.profH) + '</h3>';
+    var links = '<div class="sk-list sk-plinks">' + (simple() ? '<button type="button" class="sk-li" data-sk="meaudit"><span>' + esc(T.auditAgain) + '</span><b>&rsaquo;</b></button><button type="button" class="sk-li" data-sk="tocheck"><span>' + esc(wk ? T.week : T.check) + '</span><b>&rsaquo;</b></button>' : '') + '<button type="button" class="sk-li" data-sk="pdf"><span>' + esc(T.pdf) + '</span><b>&rsaquo;</b></button><button type="button" class="sk-li" data-sk="plan"><span>' + esc(T.plan) + '</span><b>&rsaquo;</b></button></div>';
+    if (simple()) h += links;
     h += '<p class="sk-step">' + esc(T.modeL) + '</p><div class="sk-mode" role="group"><button type="button" data-skmode="d" aria-pressed="' + !wk + '">' + esc(T.modeD) + '</button><button type="button" data-skmode="w" aria-pressed="' + wk + '">' + esc(T.modeW) + '</button></div>';
     h += '<p class="sk-step">' + esc(T.badgesL) + '</p><div class="sk-badges">' + all.map(function (id) {
       var got = have.indexOf(id) >= 0;
       return '<span class="sk-bdg' + (got ? ' got' : '') + '">' + MEDAL + '<b>' + esc(badgeName(id)) + '</b><small>' + esc(badgeSub(id)) + '</small></span>';
     }).join('') + '</div>' + (have.length ? '' : '<p class="td-small">' + esc(T.noBadges) + '</p>');
-    h += '<div class="sk-list sk-plinks"><button type="button" class="sk-li" data-sk="pdf"><span>' + esc(T.pdf) + '</span><b>&rsaquo;</b></button><button type="button" class="sk-li" data-sk="plan"><span>' + esc(T.plan) + '</span><b>&rsaquo;</b></button></div>';
+    if (!simple()) h += links;
     h += '<p class="sk-step">' + esc(T.langL) + '</p><div class="sk-langs">' + PAGES.map(function (p) { return '<a href="' + p[1] + '"' + (p[0] === LANG ? ' aria-current="page"' : '') + ' lang="' + (p[0] === 'ta' ? 'en' : p[0]) + '">' + esc(p[2]) + '</a>'; }).join('') + '</div>';
     h += '<div class="td-sheet-b"><button type="button" class="td-btn ghost sk-out" data-sk="out">' + esc(T.out) + '</button><button type="button" class="td-btn main" data-sk="close">' + esc(T.close) + '</button></div>';
     return h;
@@ -481,15 +488,17 @@
   var nav = null;
   function navMake() {
     if (nav || !document.body) return;
-    var K = ['save', 'spend', 'loan', 'audit', 'me'], L = T.nav || EN.nav || [];
+    var SH = simple(), K = SH ? ['save', 'loan', 'hist', 'me'] : ['save', 'spend', 'loan', 'audit', 'me'], L = SH ? SH.T.nav : T.nav || EN.nav || [];
     nav = document.createElement('nav'); nav.className = 'sk-nav'; nav.setAttribute('aria-label', 'Mentell');
-    nav.innerHTML = K.map(function (k, i) { return '<button type="button" data-sknav="' + k + '">' + ICON[k] + '<span>' + esc(L[i] || k) + '</span></button>'; }).join('');
+    nav.innerHTML = K.map(function (k, i) { return '<button type="button" data-sknav="' + k + '">' + ICON[SH && k === 'save' ? 'home' : k] + '<span>' + esc(L[i] || k) + '</span></button>'; }).join('');
+    if (SH) nav.classList.add('sh-nav');
     document.body.appendChild(nav);
     nav.addEventListener('click', function (e) {
       var b = e.target.closest('[data-sknav]'); if (!b) return;
       var k = b.getAttribute('data-sknav'); buzz(8); track('sk_nav', { to: k });
       if (k === 'save') { tab('today'); }
       else if (k === 'loan') { tab('way'); }
+      else if (k === 'hist') { tab('progress'); }
       else if (k === 'spend') { if (window.MentellToday && window.MentellToday.open) window.MentellToday.open('spend', false); }
       else if (k === 'audit') { if (lsGet('sk_audit')) open('audit', { step: 3 }); else open('audit'); }
       else if (k === 'me') open('prof');
@@ -507,7 +516,7 @@
     var sec = document.querySelector('[data-s="tracker"]'), show = !!(sec && sec.classList.contains('on') && sec.classList.contains('td-on'));
     document.documentElement.classList.toggle('sk-navon', show);
     var t = lsGet('td_tab') || 'today';
-    $$('[data-sknav]', nav).forEach(function (b) { var k = b.getAttribute('data-sknav'); b.setAttribute('aria-current', String((k === 'save' && t === 'today') || (k === 'loan' && t === 'way'))); });
+    $$('[data-sknav]', nav).forEach(function (b) { var k = b.getAttribute('data-sknav'); b.setAttribute('aria-current', String((k === 'save' && t === 'today') || (k === 'loan' && t === 'way') || (k === 'hist' && t === 'progress'))); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', navMake); else navMake();
 
@@ -538,5 +547,5 @@
     else if (w === 'more') { if (window.MentellToday && window.MentellToday.open) window.MentellToday.open('save', false); }
   });
 
-  window.MentellSkip = { v: 2, lang: LANG, on: on, html: html, open: open, report: report, weekly: weekly };
+  window.MentellSkip = { v: 3, lang: LANG, on: on, html: html, sync: navSync, jar: jarCard, extras: function () { return worryCard() + smokeCard(); }, open: open, report: report, weekly: weekly };
 })();

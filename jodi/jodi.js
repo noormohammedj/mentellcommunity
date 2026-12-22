@@ -197,6 +197,7 @@
   function draw() {
     if (!card || !S) return;
     card.hidden = false;
+    card.setAttribute('data-state', msg ? 'msg' : S.state);   // the simple home shows a pair or an invite, not the empty offer
     var h = '<h3 class="jd-h">' + TWO + esc(W.h) + '</h3>' + (msg ? '<div class="jd-msg">' + esc(msg) + '</div>' : '');
     if (S.state === 'none') {
       h += '<p>' + esc(W.intro) + '</p><button type="button" class="td-btn main" data-jd="invite">' + esc(W.invite) + '</button><p class="jd-note">' + esc(W.note) + '</p>';
