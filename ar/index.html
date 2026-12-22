@@ -571,6 +571,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <div id="pwPP" hidden><div class="callout"><b id="pwPPHead"></b><br><span id="pwPPBody"></span></div><p class="small" id="pwPPNum" hidden></p></div>
     <button type="button" class="btn ghost" id="pwReopen">افتح صفحة الدفع مجددًا</button>
     <button type="button" class="link" id="pwRecheck">دفعت، تحقّق الآن</button>
+    <button type="button" class="link" id="pwOutside" hidden></button>
     <p class="small" id="pwOtherHint" hidden>في صفحة الدفع، اختر طريقة دفع أخرى.</p>
     <p class="small" id="pwPageHelp"></p>
     <button type="button" class="link" id="pwHave2">دفعت في متصفح آخر؟ افتح برقمك وبريدك الإلكتروني</button>
@@ -586,8 +587,8 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <div id="pwPaid" hidden>
     <div class="pw-done"><b>تم الفتح ✓</b><p id="pwUntil">خطتك جاهزة.</p></div>
     <div class="pw-keep" id="pwKeep" hidden>
-      <b>الخطوة الأخيرة: أخرج خطتك من إنستغرام</b>
-      <p class="small">بعد إغلاق إنستغرام يصعب العثور على هذه الصفحة. افتحها الآن خارجه: بلا تسجيل دخول، وخطتك تنتقل معك.</p>
+      <b id="pwKeepH"></b>
+      <p class="small" id="pwKeepP"></p>
       <button type="button" class="btn green" id="pwKeepGo">افتح خطتي في كروم</button>
       <a class="btn ghost" id="pwKeepWa" target="_blank" rel="noopener">أرسل الرابط إلى واتسابي</a>
     </div>
@@ -755,7 +756,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 <footer><p>تقديرات فقط وليست نصيحة مالية. راجع شروط جهة الإقراض قبل السداد المبكر. <a href="/guides/how-to-get-out-of-debt/">دليل: كيف تتخلص من الديون (بالإنجليزية)</a> · <a href="/about/">عن Mentell</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="https://wa.me/919629843122" target="_blank" rel="noopener" data-wa="footer">المساعدة على واتساب</a></p></footer>
 
 <nav class="bar" aria-label="Steps">
-  <div class="ia" id="inapp" role="region" aria-label="نصيحة للمتصفح"><div id="iaTxt">يمكنك المتابعة هنا ✓ <span class="small">نصيحة: افتح في كروم لتبقى إجاباتك محفوظة.</span></div><div class="ia-b"><button type="button" class="ia-p" id="iaStay">تابع هنا</button><button type="button" class="ia-g" id="inappBtn">افتح في كروم</button></div></div>
+  <div class="ia" id="inapp" role="region" aria-label="نصيحة للمتصفح"><div id="iaTxt"></div><div class="ia-b"><button type="button" class="ia-p" id="inappBtn">افتح في كروم</button><button type="button" class="ia-g" id="iaStay">تابع هنا</button></div></div>
   <div class="bar-in">
     <button type="button" class="btn ghost" id="back" data-buy="back"></button>
     <button type="button" class="btn" id="next">Start</button>
@@ -1586,6 +1587,7 @@ function showPay(state){
   else if ((state === 'checking' || state === 'page') && window.MentellFunnel) MentellFunnel.once('payment_pending', {}, 'pay_' + (PAY && PAY.order_id || ''));
   if (typeof cur !== 'undefined' && SCREENS[cur]==='paywall') stickyPay();   // [v41]
   $('#pwWhat').hidden = state === 'paid';
+  if (state !== 'ready' && typeof cur !== 'undefined' && SCREENS[cur]==='paywall') requestAnimationFrame(()=>{ const b = {paid:'#pwPaid', page:'#pwPage', failed:'#pwFailed', checking:'#pwChecking'}[state]; if (b) $(b).scrollIntoView({block:'start'}); });   // [v44]
   if (state === 'paid'){
     showSaveLink();
     const u = S.paid && S.paid.u ? new Date(S.paid.u).toLocaleDateString('ar', {day:'numeric', month:'short', year:'numeric'}) : '';
@@ -2228,13 +2230,12 @@ function openOutside(where){
 }
 /* [v28] Instagram / Facebook open links in their own browser. Its storage is not Chrome's or Safari's, and once
    Instagram is closed people can't find the page again, even after paying. So:
-   1. on landing, a sheet: Android opens Chrome straight away (intent), iPhone shows ••• → Open in external browser
-      (iPhone has no way to leave Instagram's browser from the page itself).
+   1. [v44] before paying: nothing in the way. Most visitors come from Instagram, so no sheet and no tip strip.
+      Android opens the payment page in Chrome by itself; on iPhone the waiting screen has a small way out (#pwOutside).
    2. after paying here, the personal link (?a=<token>) is written into this page's own address, so Instagram's
       ••• → Open in browser carries the paid plan out; Android gets one tap to open it in Chrome; WhatsApp keeps a copy.
-   The token never reaches GA (page_location is set without it). Sheet off: inappSheet:false in mentell-config.js. */
-const IA_SHEET = CFG.inappSheet !== false;
-let IA_MODE = 'land', planUrl = null;
+   The token never reaches GA (page_location is set without it). */
+let planUrl = null;
 function iaBrowserName(){ return DEVICE==='ios' ? 'Safari' : 'Chrome'; }
 function iaAppName(){ return INAPP_APP==='facebook' ? 'Facebook' : INAPP_APP==='instagram' || !INAPP_APP ? 'Instagram' : INAPP_APP.charAt(0).toUpperCase() + INAPP_APP.slice(1); }
 // the personal link for the paid order (same as the "save this link" one), kept for this page view
@@ -2268,38 +2269,36 @@ function keepOut(where){
   track('inapp_keep', {where, platform:DEVICE, ok:!!planUrl});
   if (!planUrl){ planLink(); openOutside(where); return; }   // the hand-off link carries the paid order too
   putLinkInAddress(planUrl);
-  if (DEVICE==='android') intentTo(planUrl); else iaSheetOpen('paid');
+  if (DEVICE==='android') intentTo(planUrl); else iaSheetOpen();
 }
-function iaSheetOpen(mode){
-  IA_MODE = mode;
+function iaSheetOpen(){   // buyers only, and only when they tap 'save / open my plan'
   const ios = DEVICE !== 'android', B = iaBrowserName(), A = iaAppName();
   $('#iaSEye').textContent = A + ' browser';
-  $('#iaSH').textContent = mode==='paid' ? `انقل خطتك إلى ${B}` : `افتح في ${B} حتى لا تضيع خطتك أبدًا`;
-  $('#iaSP').textContent = mode==='paid' ? `تم الدفع ✓. للاحتفاظ بخطتك بعد إغلاق ${A} ، افتحها الآن في ${B} . لا حاجة لتسجيل الدخول، خطتك تنتقل معك.`
-    : `أنت داخل متصفح ${A}. بمجرد إغلاق ${A} ، قد يصعب العثور على هذه الصفحة والخطة التي تدفع لها.`;
+  $('#iaSH').textContent = `انقل خطتك إلى ${B}`;
+  $('#iaSP').textContent = `تم الدفع ✓. للاحتفاظ بخطتك بعد إغلاق ${A} ، افتحها الآن في ${B} . لا حاجة لتسجيل الدخول، خطتك تنتقل معك.`;
   $('#iaSSteps').hidden = !ios; $('#iaArrow').toggleAttribute('hidden', !ios); $('#iaSGo').hidden = ios;   // (an <svg> has no .hidden)
   $('#iaSStep2').textContent = INAPP_APP==='instagram' ? 'افتح في متصفح خارجي' : 'افتح في المتصفح';
-  $('#iaSGo').textContent = mode==='paid' ? 'افتح خطتي في كروم' : 'افتح في كروم';
+  $('#iaSGo').textContent = 'افتح خطتي في كروم';
   $('#iaSHint').textContent = ios ? '' : 'لم يفتح؟ اضغط ⋮ في الأعلى ثم «فتح في كروم».';
-  $('#iaSWa').hidden = !(mode==='paid' && planUrl); if (mode==='paid' && planUrl) $('#iaSWa').href = waSelf(planUrl);
+  $('#iaSWa').hidden = !planUrl; if (planUrl) $('#iaSWa').href = waSelf(planUrl);
   $('#iaSCopy').textContent = 'انسخ الرابط';
-  $('#iaSStay').textContent = mode==='paid' ? 'Later' : 'تابع هنا';
+  $('#iaSStay').textContent = 'Later';
   $('#iaSheet').classList.add('on');
-  track('inapp_sheet', {mode, app:INAPP_APP, platform:DEVICE});
+  track('inapp_sheet', {mode:'paid', app:INAPP_APP, platform:DEVICE});
 }
-$('#iaSGo').addEventListener('click', ()=>{ track('inapp_sheet_go', {mode:IA_MODE}); if (IA_MODE==='paid' && planUrl) intentTo(planUrl); else openOutside('sheet'); });
+$('#iaSGo').addEventListener('click', ()=>{ track('inapp_sheet_go', {mode:'paid'}); if (planUrl) intentTo(planUrl); else openOutside('sheet'); });
 $('#iaSCopy').addEventListener('click', async ()=>{
-  const ok = await copyText(IA_MODE==='paid' && planUrl ? planUrl : handoffUrl());
+  const ok = await copyText(planUrl || handoffUrl());
   $('#iaSCopy').textContent = ok ? `تم النسخ. افتح ${iaBrowserName()} والصقه` : 'تعذّر النسخ. استخدم ••• ← فتح في المتصفح';
-  track('inapp_copy_link', {ok, where:'sheet', mode:IA_MODE});
+  track('inapp_copy_link', {ok, where:'sheet', mode:'paid'});
 });
 $('#iaSWa').addEventListener('click', ()=>track('link_saved', {inapp:true, where:'sheet'}));
-$('#iaSStay').addEventListener('click', ()=>{ $('#iaSheet').classList.remove('on'); track('inapp_sheet_stay', {mode:IA_MODE}); });
+$('#iaSStay').addEventListener('click', ()=>{ $('#iaSheet').classList.remove('on'); track('inapp_sheet_stay', {mode:'paid'}); });
 if (INAPP){
   iaUpdate();
   track('inapp_detected', {app:INAPP_APP, platform:DEVICE});
 }
-$('#inappBtn').addEventListener('click', ()=>paidOk() ? keepOut('strip') : openOutside('strip'));
+$('#inappBtn').addEventListener('click', ()=>keepOut('strip'));
 $('#iosClose').addEventListener('click', ()=>$('#iosModal').classList.remove('on'));
 $('#iosCopy').addEventListener('click', async ()=>{
   const i = $('#iosUrl'); let ok=false;
@@ -3004,17 +3003,17 @@ function retryPay(other){
     $('#pwOtherHint').hidden = !other; showPay('page'); pagePolling = false; pollPage();
   } else { showPay('ready'); pay(); }
 }
+if (INAPP && DEVICE!=='android'){ const o = $('#pwOutside'); o.hidden = false; o.textContent = MentellBuy.t('stuckOut').replace('{b}', iaBrowserName()); o.addEventListener('click', ()=>openOutside('pay_wait')); }   // [v44]
 $('#pwRetry').addEventListener('click', ()=>{ track('mm_pay_retry', {how:'same'}); retryPay(false); });
 $('#pwOther').addEventListener('click', ()=>{ track('mm_pay_retry', {how:'other'}); retryPay(true); });
 $('#pwFailWa').addEventListener('click', ()=>track('mm_pay_failed_wa'));
-// 2. Instagram's browser: a soft strip in the bottom bar, closed for the session once dismissed, gone from the paywall on
-// (from the paywall the answers are kept on the server: resume link, and the personal link after paying)
+// 2. Instagram's browser: a soft strip in the bottom bar, only for buyers whose plan is still inside Instagram [v44]
 var iaClosed = false;   // var: iaUpdate() can run before this line (Instagram check at start-up)
 function iaDismissed(){ if (iaClosed) return true; try{ return sessionStorage.getItem('mm_ia_x') === '1'; }catch(e){ return false; } }
 function iaUpdate(){
   const el = $('#inapp'); if (!el) return;
-  const PW = SCREENS.indexOf('paywall'), paidHere = INAPP && paidOk() && cur > PW;   // [v28] paid, still in Instagram
-  el.classList.toggle('on', INAPP && !iaDismissed() && (cur < PW || paidHere));
+  const paidHere = INAPP && paidOk() && cur > SCREENS.indexOf('paywall');
+  const on = paidHere && !iaDismissed(); el.classList.toggle('on', on); document.body.classList.toggle('ia-on', on);
   if (paidHere){
     if (!planUrl) planLink();
     $('#iaTxt').innerHTML = `<b>خطتك موجودة فقط داخل ${esc(iaAppName())}.</b> <span class="small">إغلاقه يُفقدك الصفحة. احفظها في ${esc(iaBrowserName())}.</span>`;
@@ -3034,11 +3033,14 @@ async function showSaveLink(){
   if (INAPP){   // [v28] paid inside Instagram: the plan has to leave Instagram before Instagram is closed
     putLinkInAddress(url);
     box.hidden = true; $('#pwKeep').hidden = false;
+    $('#pwKeepH').textContent = L24.save_h; $('#pwKeepP').textContent = L24.save_p;
+    if (DEVICE!=='android'){   // [v44] iPhone can't be moved out by a button, so the one-tap WhatsApp copy comes first
+      const w = $('#pwKeepWa'), g = $('#pwKeepGo'); g.before(w); w.className = 'btn green'; g.className = 'btn ghost';
+    }
     $('#pwKeepGo').textContent = DEVICE==='android' ? 'افتح خطتي في كروم' : `افتح خطتي في ${iaBrowserName()}`;
     $('#pwKeepWa').href = waSelf(url);
     $('#pwGo').classList.add('ghost'); $('#pwGo').textContent = 'اعرض خطتي هنا';
     track('link_offer', {inapp:true});
-    if (S.iaPaidSheet !== S.paid.o){ S.iaPaidSheet = S.paid.o; save(); iaSheetOpen('paid'); }   // once per payment
     return;
   }
   $('#pwSaveWa').href = waSelf(url);
@@ -3257,11 +3259,6 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
   // [v34] opened again in the plan's own currency: back to where they were going
   { let mg = ''; try{ mg = sessionStorage.getItem('mm_go') || ''; sessionStorage.removeItem('mm_go'); }catch(e){}
     if (mg && SCREENS.indexOf(mg) > 0 && mg !== 'tracker'){ $('#resume').hidden = true; go(SCREENS.indexOf(mg), {replace:true}); } }
-  // [v28] Instagram / Facebook browser: the sheet once per visit, on the first screen
-  if (INAPP && IA_SHEET && !paidOk() && !hasSession() && !acc && !gift && !rt){
-    let shown = false; try{ shown = sessionStorage.getItem('mm_ia_sheet')==='1'; sessionStorage.setItem('mm_ia_sheet','1'); }catch(e){}
-    if (!shown) setTimeout(()=>{ if (SCREENS[cur]==='welcome' && !document.querySelector('.modal.on')) iaSheetOpen('land'); }, 700);
-  }
   // [v16.2] back from the Payment Page: straight to the paywall, which keeps checking that order
   if ((PAGE_URL || (S.pendingPay && S.pendingPay.pp)) && S.pendingPay && !paidOk() && Date.now() - S.pendingPay.t < 864e5 && !hasSession()){ go(SCREENS.indexOf('paywall'), {replace:true}); return; }
   // [v16.3] the Payment Page sent them back to a browser that didn't start the payment (Instagram → Chrome): ask number + email

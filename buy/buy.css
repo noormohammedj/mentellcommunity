@@ -28,8 +28,8 @@
 .w-notloan{font-weight:800;font-size:17px;margin:4px 0 6px}
 #wStart{min-height:56px;font-size:19px}
 /* Kuruvi (bird + cage) never sits over a form, the price or the footer: shown only after payment screens */
-body.kv-off .kv-layer{display:none!important}
-body.kv-off .bar-in{padding-right:0}
+body.kv-off .kv-layer,body.ia-on .kv-layer{display:none!important}
+body.kv-off .bar-in,body.ia-on .bar-in{padding-right:0}
 /* the bottom bar on the Rs99 screen is a pay button */
 .bar-in #next.pay{flex:1 1 auto;font-weight:800;font-size:16px;white-space:nowrap;padding-left:10px;padding-right:10px}
 @media (max-width:370px){.bar-in #next.pay{font-size:14.5px}body[data-scr="paywall"] #back{min-width:58px}}
@@ -79,3 +79,9 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
 [data-s="paywall"] .ccwrap .pw-in,[data-s="paywall"] .ccwrap select{margin-top:0;min-height:56px}
 .pw-est{margin:4px 0 0}
 body[data-scr="paywall"] .strip{display:none!important}   /* the result is on the screen itself */
+
+/* [v44] waiting / failed / unlocked start under the fixed top bar; the save-your-plan reminder stays small */
+#pwPaid,#pwPage,#pwFailed,#pwChecking{scroll-margin-top:84px}
+.ia-b button{padding:7px 10px}
+/* once paid, the "opens after payment" boxes are out of date: the unlocked plan is the first thing on screen */
+.pw-open #hPay,.pw-open #pwDates,.pw-open .pw-saved,.pw-open .pw-est{display:none}
