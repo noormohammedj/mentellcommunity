@@ -45,7 +45,7 @@
 <script src="/mentell-config.js"></script>
 <script src="/mentell-funnel.js?v=1"></script>
 <script src="/mentell-offer.js?v=2"></script>
-<script src="/buy/buy.js?v=1" data-lang="fr"></script>
+<script src="/buy/buy.js?v=2" data-lang="fr"></script>
 <script src="/i18n/fr.js?v=1"></script>
 <script src="/friends/friends.js?v=5" defer></script>
 <script src="/companion/companion.js?v=5" data-lang="fr" defer></script>
@@ -426,7 +426,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 .btn[disabled]{opacity:1;background:var(--surface);border-color:var(--surface);color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/mentell-money.css?v=1">
-<link rel="stylesheet" href="/buy/buy.css?v=1">
+<link rel="stylesheet" href="/buy/buy.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -472,6 +472,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <p class="lede">Salaire net, après impôts et retenues.</p>
   <div class="card" id="salaryCard"></div>
   <div class="chips" id="salChips"></div>
+  <p class="sal-share" id="salShare" hidden></p>
 </section>
 
 <!-- 4 snapshot EMI -->
@@ -524,6 +525,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <div id="pwReady">
     <div class="pw-price"><span class="now" id="pwPrice"><span class="p99"></span></span><s id="pwWas" hidden><span class="p99"></span></s><span class="per" id="pwPer" data-buy="per"></span></div>
     <p class="small pw-local" id="pwLocal" hidden></p>
+    <p class="pw-vs" id="pwVs" hidden></p>
     <span class="pw-offer" id="pwOffer" hidden>Offre de lancement · -50 %</span>
     <p class="pw-refund-top" data-buy="refund"></p>
     <div class="pw-trustblock" id="pwTrust"></div>
@@ -539,26 +541,27 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <p class="err" id="pwErr" role="alert" aria-live="polite"></p>
     <ol class="pw-steps" id="pwSteps"><li data-buy="n1"></li><li data-buy="n2"></li><li data-buy="n3"></li></ol>
     <div class="pw-trust"><span id="pwMethods">UPI · Card · Netbanking</span><span id="pwSecure">Razorpay secure</span></div>
+    <a class="btn ghost pw-ask" id="pwAsk" target="_blank" rel="noopener" data-buy="ask"></a>
     <p class="small pw-num" id="pwNum" hidden></p>
     <p class="small" id="pwConsent" hidden>Après le paiement, le lien de votre plan et les rappels quotidiens arrivent sur WhatsApp.</p>
     <div id="pwInapp" class="callout" hidden><b>Vous êtes dans le navigateur d’Instagram.</b> Ouvrez dans Chrome pour payer, ainsi le plan reste sur votre téléphone.<button type="button" class="btn ghost" id="pwInappBtn">Ouvrir dans Chrome</button></div>
     <p class="proof" data-proof hidden></p>
     <p class="pw-proof" id="pwProof" hidden></p>
+    <button type="button" class="link" id="pwHave">Déjà payé ? Ouvrir mon plan</button>
+  </div>
+  <div id="pwMore">
+    <div class="pw-faq" id="pwFaq"><h3 data-buy="faq"></h3>
+      <details class="pw-more" open><summary data-buy="q1"></summary><p data-buy="a1"></p></details>
+      <details class="pw-more"><summary data-buy="q2"></summary><p data-buy="a2"></p></details>
+      <details class="pw-more"><summary data-buy="q3"></summary><p data-buy="a3"></p></details>
+      <details class="pw-more"><summary data-buy="q4"></summary><p data-buy="a4"></p></details>
+      <details class="pw-more"><summary data-buy="q5"></summary><p data-buy="a5"></p></details>
+    </div>
+    <div class="pw-voices" id="pwVoices" hidden></div>
     <details class="pw-more" id="pwSample"><summary data-buy="sampleQ"></summary>
       <p class="pw-sample-tag" data-buy="sampleTag"></p>
       <p data-buy="sa1"></p><p data-buy="sa2"></p><p data-buy="sa3"></p><p><span data-buy="saCut"></span><br><b data-buy="saSave"></b></p>
     </details>
-    <details class="pw-more" id="pwFaq"><summary data-buy="faq"></summary>
-      <dl>
-        <dt data-buy="q1"></dt><dd data-buy="a1"></dd>
-        <dt data-buy="q2"></dt><dd data-buy="a2"></dd>
-        <dt data-buy="q3"></dt><dd data-buy="a3"></dd>
-        <dt data-buy="q4"></dt><dd data-buy="a4"></dd>
-        <dt data-buy="q5"></dt><dd data-buy="a5"></dd>
-      </dl>
-    </details>
-    <div class="pw-voices" id="pwVoices" hidden></div>
-    <button type="button" class="link" id="pwHave">Déjà payé ? Ouvrir mon plan</button>
     <div id="pwStoryAt"></div>
   </div>
   <div id="pwChecking" hidden>
@@ -1454,7 +1457,8 @@ function renderSalary(){
   $('#salChips').innerHTML = (INDIA||RG.k ? [15000,25000,40000,60000,100000].map(v=>AMT(v)) : [1500,2500,4000,6000,10000].map(v=>AMT(0,v))).map(v=>`<button type="button" class="chip" data-sal="${v}" aria-pressed="false">${compact(v)}</button>`).join('');
   setChips();
 }
-function setChips(){ $$('[data-sal]').forEach(c=>c.setAttribute('aria-pressed', String(+c.dataset.sal===S.salary))); }
+function salShare(){ const e = $('#salShare'), t = totEMI(); e.hidden = !(t > 0 && S.salary > 0); if (!e.hidden) e.textContent = MentellBuy.t('salPct', {v:Math.round(t / S.salary * 100)}); }   // [v45] their own numbers start answering at once
+function setChips(){ salShare(); $$('[data-sal]').forEach(c=>c.setAttribute('aria-pressed', String(+c.dataset.sal===S.salary))); }
 document.addEventListener('click', e=>{
   const c = e.target.closest('[data-sal]'); if (!c) return;
   S.salary = +c.dataset.sal; save(); renderSalary(); updateNext(); track('cta_click', {location:'salary_chip'});
@@ -1571,6 +1575,10 @@ function renderPaywall(){
     $('#pwSooner').textContent = '';
   }
   $('#pwBenSaved').hidden = !(saved > 0); if (saved > 0) $('#pwBenSaved').textContent = T25.saved(inr(saved));
+  // [v45] the price next to what their own habits cost them, and a person to ask before paying
+  { const h = Math.round(habitTotal() || 0), pr = PRICE(), on = buyerIndia() && habitsOn().length > 0 && h > pr.minor / 100;
+    $('#pwVs').hidden = !on; if (on) $('#pwVs').textContent = B('vs', {h:inr(h)});
+    $('#pwAsk').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(B('askMsg'))}`; }
   $$('.pw-emi-only').forEach(e => e.hidden = !validEmis().length);
   $('#pwWho').hidden = !!(LEAD.phone && LEAD.name);
   if (LEAD.name) $('#pwName').value = LEAD.name;
@@ -1586,6 +1594,7 @@ function showPay(state){
   if (state === 'failed') funnel('payment_failed', {});
   else if ((state === 'checking' || state === 'page') && window.MentellFunnel) MentellFunnel.once('payment_pending', {}, 'pay_' + (PAY && PAY.order_id || ''));
   if (typeof cur !== 'undefined' && SCREENS[cur]==='paywall') stickyPay();   // [v41]
+  $('#pwMore').hidden = state !== 'ready';   // [v45] doubts, voices, sample
   $('#pwWhat').hidden = state === 'paid';
   if (state !== 'ready' && typeof cur !== 'undefined' && SCREENS[cur]==='paywall') requestAnimationFrame(()=>{ const b = {paid:'#pwPaid', page:'#pwPage', failed:'#pwFailed', checking:'#pwChecking'}[state]; if (b) $(b).scrollIntoView({block:'start'}); });   // [v44]
   if (state === 'paid'){
@@ -3004,6 +3013,7 @@ function retryPay(other){
   } else { showPay('ready'); pay(); }
 }
 if (INAPP && DEVICE!=='android'){ const o = $('#pwOutside'); o.hidden = false; o.textContent = MentellBuy.t('stuckOut').replace('{b}', iaBrowserName()); o.addEventListener('click', ()=>openOutside('pay_wait')); }   // [v44]
+$('#pwAsk').addEventListener('click', ()=>track('ask_before_pay'));   // [v45]
 $('#pwRetry').addEventListener('click', ()=>{ track('mm_pay_retry', {how:'same'}); retryPay(false); });
 $('#pwOther').addEventListener('click', ()=>{ track('mm_pay_retry', {how:'other'}); retryPay(true); });
 $('#pwFailWa').addEventListener('click', ()=>track('mm_pay_failed_wa'));
