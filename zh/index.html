@@ -1737,6 +1737,7 @@ async function payPaypal(){
                        : await rpcAnon('start_paypal_order', {p_phone:LEAD.phone, p_name:LEAD.name});
     PAY = {order_id:o.order_id, amount:o.amount_paise, cur:o.currency||PRICE().cur, t:Date.now(), pp:true};
     S.pendingPay = {o:o.order_id, a:o.amount_paise, c:PAY.cur, t:PAY.t, pp:1}; save();
+    try{ localStorage.setItem('mentell_pay_page', location.pathname.replace(/index\.html$/, '')); }catch(e){}   // [v42] PayPal returns to /financial.html, which sends them back to this language
     if (!PAY_MOCK){ if (!openPaypal()) return; }
     showPay('page'); pollPage();
   }catch(e){
@@ -1814,6 +1815,13 @@ function openRestore(where){
   fillPhone('#rsPhone', LEAD.phone);
   $('#rsErr').textContent = ''; $('#rsModal').classList.add('on');
 }
+// paid, but this browser (and the server) has none of their numbers: say so, and let them start
+function askNumbers(r){
+  const u = r.forever ? '' : new Date(r.access_until).toLocaleDateString('zh-CN', {day:'numeric', month:'short', year:'numeric'});
+  $('#rsOkTxt').textContent = (u ? `你的计划（${PRICE().label}）有效期至 ${u}. ` : `你的计划（${PRICE().label}）已就绪。 `) + '此浏览器没有你的数据：点“开始”输入（3分钟），完整计划就会打开。';
+  $('#rsOk').hidden = false; $('#rsLink').hidden = true;
+  go(0, {replace:true});
+}
 async function restorePaid(){
   const err = $('#rsErr'), btn = $('#rsGo'); err.textContent = '';
   const RP = readPhone('#rsPhone'), ph = RP.phone;
@@ -1843,10 +1851,7 @@ async function restorePaid(){
     }
     if (planEnded()){ track('restore_access', {ok:true, ended:true}); go(PW, {replace:true}); $('#pwEnded').innerHTML = esc(V30.restEnded(endedOn())); $('#pwEnded').hidden = false; return; }   // [v30] paid, but the 30 days are over
     if (S.at >= PW){ go(PW, {replace:true}); return; }      // their answers are on this phone: the paywall shows Unlocked
-    const u = r.forever ? '' : new Date(r.access_until).toLocaleDateString('zh-CN', {day:'numeric', month:'short', year:'numeric'});
-    $('#rsOkTxt').textContent = (u ? `你的计划（${PRICE().label}）有效期至 ${u}. ` : `你的计划（${PRICE().label}）已就绪。 `) + '此浏览器没有你的数据：点“开始”输入（3分钟），完整计划就会打开。';
-    $('#rsOk').hidden = false; $('#rsLink').hidden = true;
-    go(0, {replace:true});
+    askNumbers(r);
   }catch(e){
     const m = String(e.message||'');
     err.innerHTML = /too_many_tries/.test(m) ? `尝试次数过多。请1小时后再试，或 ${waHelp()}.`
@@ -2317,7 +2322,7 @@ async function api(body){
     const r = await sbFetch('/functions/v1/account', {method:'POST', headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify(body)});
     if (!r.json) return {ok:false, err: r.status >= 500 ? 'server' : 'net'};
     if (!r.json.ok) return r.json;
-    TRK = {phone: String(body.phone||'').replace(/\D/g,'').replace(/^(?=[6-9]\d{9}$)/, '91')};
+    TRK = {phone: /^\+/.test(body.phone||'') ? body.phone.replace(/\D/g,'') : String(body.phone||'').replace(/\D/g,'').replace(/^(?=[6-9]\d{9}$)/, '91')};   // [v42] '+' = outside India
     keepSession(r.json.session);
     let st = (a === 'signup' && body.plan) ? await dbCall('tracker_save_plan', {p_inputs: body.plan, p_summary: planSummary(body.plan), p_flow: 15})
                                            : await dbCall('tracker_state', {});
@@ -3014,6 +3019,7 @@ async function openPersonalLink(tok, quiet){   // [v28] → true when it opened 
       goR('tracker'); flush(); return true;
     }
     if (S.salary){ goR('dashboard'); return true; }
+    if (!quiet && r.order){ askNumbers(r.order); return true; }   // [v42] was: nothing at all happened, so the link looked broken
     return false;
   } finally { c.remove(); }
 }
@@ -3074,13 +3080,16 @@ function autoMember(){
         }
       }
       // 2. first time: make the account with the number they paid with. No password to remember.
+      // [v42, 22 Dec 2026] numbers outside India keep their '+': without it the server can't read them (or takes a
+      // 10-digit one, e.g. Singapore 65 9123 4567, for an Indian number), so no account was made for PayPal buyers
       let ph = String(LEAD.phone || '').replace(/\D/g, '');
-      if (ph.length === 12 && ph.startsWith('91')) ph = ph.slice(2);
+      if (isIndianPhone(ph)) ph = ph.slice(2);
+      else if (ph && (/^\s*\+/.test(LEAD.phone) || ph.length > 10)) ph = '+' + ph;
       if (ph.length < 8){ track('trk_auto', {via:'signup', result:'no_phone'}); return false; }
       const name = String(LEAD.name || '').trim().slice(0, 40) || 'Friend';
       const r = await api({action:'signup', phone:ph, name, password:randPw(), leadId:LEAD_ID, plan: S.salary ? planSnapshot() : null});
       if (!r || !r.ok){ track('trk_auto', {via:'signup', result:(r && r.err) || 'error'}); return false; }
-      TRK = {phone:(ph.length === 10 ? '91' + ph : ph), token:r.token, refresh:r.refresh, exp:r.exp, name:r.name}; trkSaveLocal();
+      TRK = {phone:(ph[0] === '+' ? ph.slice(1) : ph.length === 10 ? '91' + ph : ph), token:r.token, refresh:r.refresh, exp:r.exp, name:r.name}; trkSaveLocal();
       if (r.recoveryCode){ try{ localStorage.setItem('mentell_trk_rc', String(r.recoveryCode)); }catch(e){} }
       applyServer(r);
       track('trk_auto', {via:'signup', result:'ok'});

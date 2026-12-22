@@ -3,6 +3,22 @@
 <title>Mentell</title>
 <link rel="canonical" href="https://mentell.co.in/financial/">
 <meta name="robots" content="noindex,follow">
-<script>location.replace('/financial/' + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=/financial/">
+<script>
+/* [v42, 22 Dec 2026] PayPal sends every buyer back here (financial.html#paywall, set on the PayPal link). They go to the
+   language page they paid from (saved by payPaypal), or, in a browser that did not start the payment, to English when
+   the clock is outside India. Everyone else goes to /financial/ as before. */
+(function () {
+  var to = '/financial/', hash = location.hash;
+  if (/^#paywall/.test(hash)) {
+    hash = '#paywall';
+    var p = null, z = '';
+    try { p = localStorage.getItem('mentell_pay_page'); } catch (e) {}
+    try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (/^\/(financial|en|hi|ja|zh|es|fr|de|ar)\/$/.test(p || '')) to = p;
+    else if (z && !/^(Asia\/(Kolkata|Calcutta)|UTC|Etc\/|GMT)/.test(z)) to = '/en/';
+  }
+  location.replace(to + location.search + hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/financial/"></noscript>
 </head><body><a href="/financial/">Continue to Mentell</a></body></html>
