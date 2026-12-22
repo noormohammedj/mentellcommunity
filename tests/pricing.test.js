@@ -81,10 +81,14 @@ test('every money page loads the shared offer file and uses it for the price lin
     assert.match(s, /mentell-offer\.js/, d + ' loads mentell-offer.js');
     assert.match(s, /MentellOffer\.reward\(/, d + ' uses the shared 30-free-days reward text');
   }
-  const ta = fs.readFileSync(path.join(ROOT, 'financial/index.html'), 'utf8');
-  assert.match(ta, /id="pwPer" data-offer="per"/);
-  assert.match(ta, /data-offer-box/);
-  assert.match(ta, /class="pw-refund pw-refund-top" data-offer="refund"/);
+  // [v43] the price screen takes its words from /buy/buy.js, which reads the facts from MentellOffer
+  for (const d of ['financial', 'en', 'hi', 'de', 'es', 'fr', 'ja', 'zh', 'ar']) {
+    const s = fs.readFileSync(path.join(ROOT, d, 'index.html'), 'utf8');
+    assert.match(s, /buy\/buy\.js/, d + ' loads the buying words');
+    assert.match(s, /id="pwPer" data-buy="per"/); assert.match(s, /class="pw-refund-top" data-buy="refund"/);
+  }
+  const words = fs.readFileSync(path.join(ROOT, 'buy/buy.js'), 'utf8').replace(/^\s*(\/\*|\/\/).*$/gm, '');
+  assert.doesNotMatch(words, /(\u20B9|\$)\d|\b(7|30) ?(days|naal|d\u00edas|jours|Tage)/, 'no price, days or refund period typed in by hand');
 });
 
 test('offer sentences render the same facts in Tanglish, Tamil script and English', () => {

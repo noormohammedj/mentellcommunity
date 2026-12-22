@@ -35,7 +35,8 @@ const NEW = PAGES.filter(p => p.loc);
 
 function navHtml(cur) {
   return '<!--LANGS--><select id="langSel" aria-label="Language">' + PAGES.map(p =>
-    `<option value="${p.code}" data-href="/${p.dir}/" lang="${p.hl}"${p.code === cur ? ' selected' : ''}>${p.name}</option>`).join('') + '</select><!--/LANGS-->';
+    `<option value="${p.code}" data-href="/${p.dir}/" lang="${p.hl}"${p.code === cur ? ' selected' : ''}>${p.name}</option>` +
+    (p.code === 'ta' ? `<option value="ta-script" data-href="/${p.dir}/" lang="ta">தமிழ்</option>` : '')).join('') + '</select><!--/LANGS-->';
 }
 function hreflangHtml() {
   return '<!--HREFLANG-->\n' + PAGES.map(p => `<link rel="alternate" hreflang="${p.hl}" href="${SITE}/${p.dir}/"/>`).join('\n') +
@@ -144,6 +145,7 @@ function buildLang(P) {
     .replace(/"inLanguage":"en"/, `"inLanguage":"${P.hl}"`)
     .replace(/data-lang="en"/g, `data-lang="${P.code}"`)
     .replace(/lang:'en'/g, `lang:'${P.code}'`)
+    .replace(/MentellOffer\.reward\('en'/g, `MentellOffer.reward('${P.code}'`)
     .replace(/toLocaleDateString\('en-IN'/g, `toLocaleDateString('${P.loc}'`)
     .replace(/start_url":"\/en\//, `start_url":"/${P.dir}/`);
   s = common(s, P.code);

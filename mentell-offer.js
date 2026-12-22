@@ -239,7 +239,7 @@
     return String(d[key] || RW.en[key] || '').replace(/\{t\}/g, t == null ? '' : t).replace(/\{l\}/g, l == null ? '' : l);
   }
 
-  window.MentellOffer = { deleteDays: DEL, text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, legal: LEGAL, strings: T, rewards: RW };
+  window.MentellOffer = { deleteDays: DEL, support: WA_SHOW, text: text, box: box, fill: fill, price: price, reward: reward, days: DAYS, refundDays: REF, merchant: MERCHANT, legal: LEGAL, strings: T, rewards: RW };
   window.MentellScript = { get: script, set: setScript, apply: function () { applyScript(script()); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
