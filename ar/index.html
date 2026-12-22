@@ -1736,6 +1736,7 @@ async function payPaypal(){
                        : await rpcAnon('start_paypal_order', {p_phone:LEAD.phone, p_name:LEAD.name});
     PAY = {order_id:o.order_id, amount:o.amount_paise, cur:o.currency||PRICE().cur, t:Date.now(), pp:true};
     S.pendingPay = {o:o.order_id, a:o.amount_paise, c:PAY.cur, t:PAY.t, pp:1}; save();
+    try{ localStorage.setItem('mentell_pay_page', location.pathname.replace(/index\.html$/, '')); }catch(e){}   // [v42] PayPal returns to /financial.html, which sends them back to this language
     if (!PAY_MOCK){ if (!openPaypal()) return; }
     showPay('page'); pollPage();
   }catch(e){

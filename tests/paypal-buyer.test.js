@@ -51,3 +51,16 @@ for (const lang of ['en', 'financial', 'hi', 'ja', 'zh', 'es', 'fr', 'de', 'ar']
     assert.deepStrictEqual(errors, []);
     await ctx.close();
   });
+
+for (const [name, tz, saved, want] of [
+  ['paid from /es/', 'Europe/Madrid', '/es/', '/es/'], ['another browser abroad', 'Europe/London', null, '/en/'],
+  ['India', 'Asia/Kolkata', null, '/financial/'], ['bad saved value', 'Asia/Kolkata', '//evil.example/', '/financial/']])
+  test('back from PayPal lands on the right language: ' + name, async () => {
+    const ctx = await browser.newContext({ timezoneId: tz }); const page = await ctx.newPage();
+    await page.route(/^https:/, r => r.abort());
+    if (saved) await page.addInitScript(p => localStorage.setItem('mentell_pay_page', p), saved);
+    await page.goto(base + '/financial.html#paywall'); await page.waitForURL(u => !/financial\.html/.test(u.pathname));
+    assert.strictEqual(new URL(page.url()).pathname, want);
+    assert.strictEqual(new URL(page.url()).hash.startsWith('#'), true);
+    await ctx.close();
+  });
