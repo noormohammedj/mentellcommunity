@@ -56,11 +56,15 @@ for (const [w, h] of SIZES) {
     const nx = page.locator('#next');
     assert.ok(await nx.isVisible(), 'sticky bar has a pay button');
     assert.match(await nx.textContent(), /₹99 · 30 naal · Auto-debit illa/);
-    // [v43] short order: result, tiles, trust, name, Pay; sample and FAQ are folded under Pay
-    const order = await page.evaluate(() => ['#pwDates', '#pwWhat', '#pwPrice', '#pwTrust', '#pwName', '#pwPay', '#pwSteps', '#pwSample', '#pwFaq'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
+    // [v43] short order: result, tiles, trust, name, Pay; [v45] then the open questions, voices and the sample under Pay
+    const order = await page.evaluate(() => ['#pwDates', '#pwWhat', '#pwPrice', '#pwTrust', '#pwName', '#pwPay', '#pwSteps', '#pwAsk', '#pwFaq', '#pwVoices', '#pwSample'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
     for (let i = 1; i < order.length; i++) assert.ok(order[i - 1] < order[i], 'paywall order ' + i);
-    assert.ok(order[5] < h * 2, 'Pay is within two phone screens, was almost four');
-    assert.strictEqual(await page.locator('#pwSample[open], #pwFaq[open]').count(), 0, 'details start closed');
+    assert.ok(order[5] < h * 2, 'Pay is within two phone screens, was almost four, is at ' + Math.round(order[5]));
+    assert.strictEqual(await page.locator('#pwSample[open]').count(), 0, 'sample starts closed');
+    assert.strictEqual(await page.locator('#pwFaq details').count(), 5, 'every question can be read without opening anything');
+    assert.strictEqual(await page.locator('#pwFaq details[open]').count(), 1, 'the first answer is open');
+    assert.match(await page.textContent('#pwVs'), /₹[\d,]+ pogudhu.*₹99/);
+    assert.match(decodeURIComponent(await page.getAttribute('#pwAsk', 'href')), /^https:\/\/wa\.me\/\d+\?text=Hi Noor/);
     assert.match(await page.textContent('#pwTrust'), /Naan en loan ellam close pannen/);
     assert.match(await page.textContent('#pwSample'), /SAMPLE/);
     assert.match(await page.textContent('#pwFaq'), /Thirumba panam cut aaguma\?[\s\S]*Subscription illa\.[\s\S]*Yaarukku pay panren\?[\s\S]*"Mentell"[\s\S]*Mentell Community/);

@@ -38,7 +38,13 @@ body[data-scr="paywall"] #back{flex:0 0 auto;width:auto;min-width:64px;padding-l
 body[data-scr]:not([data-scr="welcome"]):not([data-scr="paywall"]) .langs{display:none}
 .script-ta .bar-in #next.pay{white-space:normal;font-size:14px;line-height:1.2}
 [data-s="paywall"] h2#hPay{font-size:clamp(24px,7vw,32px);line-height:1.1}
+/* [v45] one gap at the bottom, not two: the footer alone clears the fixed bar */
+main{padding-bottom:20px}
 footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body.kv-off footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+body[data-scr="welcome"] footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+body[data-scr="welcome"] .bar{display:none}   /* its one button is on the page itself */
+body.ia-on footer{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
 html{scroll-padding-top:150px;scroll-padding-bottom:130px}   /* focus/scroll never parks a field under the header or the pay bar */
 footer,footer a{color:var(--ink)}
 footer a{display:inline-block;padding:6px 2px;min-height:32px}
@@ -60,7 +66,7 @@ footer a{display:inline-block;padding:6px 2px;min-height:32px}
 .pw-tiles svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pw-tiles b{font-size:16px;line-height:1.25}
 [data-s="paywall"] .pw-price{flex-wrap:wrap;margin-top:16px;row-gap:0}
-.pw-refund-top{font-weight:700;margin:4px 0 0}
+.pw-refund-top{font-weight:700;margin:8px 0 0}
 .pw-trustblock{align-items:center;border-radius:16px;margin:12px 0;font-size:15px;line-height:1.35}
 .pw-trustblock img{width:52px;height:52px}
 .pw-consent{margin:8px 0 0}
@@ -85,3 +91,31 @@ body[data-scr="paywall"] .strip{display:none!important}   /* the result is on th
 .ia-b button{padding:7px 10px}
 /* once paid, the "opens after payment" boxes are out of date: the unlocked plan is the first thing on screen */
 .pw-open #hPay,.pw-open #pwDates,.pw-open .pw-saved,.pw-open .pw-est{display:none}
+
+/* ===== [v45] 22 Dec 2026: no dead space, doubts answered in the open ===== */
+.sal-share{font-size:19px;font-weight:700;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--m-tint,var(--surface))}
+.pw-vs{font-weight:700;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--m-tint,var(--surface))}
+.pw-ask{display:flex;align-items:center;justify-content:center;width:100%;margin:12px 0 4px;box-sizing:border-box}
+.pw-faq h3{margin:22px 0 6px;font-size:20px}
+.pw-faq .pw-more p{margin:0 0 14px;color:var(--muted)}
+@media (max-width:959px){.pw-tiles li{min-height:0;padding:12px;flex-direction:row;align-items:center}.pw-tiles b{font-size:15px}.pw-tiles svg{flex:none;width:24px;height:24px}}   /* keeps Pay within two phone screens */
+/* short steps fill the screen and the footer sits at its end */
+body{display:flex;flex-direction:column}
+main,footer{width:100%;box-sizing:border-box}
+main{flex:1 0 auto}footer{flex:none}
+@media (min-width:960px){
+  /* small steps sit in the middle of a laptop screen, not at the top of an empty one */
+  body[data-scr="emis"] main,body[data-scr="salary"] main,body[data-scr="expenses"] main,body[data-scr="habits"] main,body[data-scr="habit_amounts"] main{display:flex;flex-direction:column;justify-content:center}
+  /* first screen and price screen use the width: two columns */
+  body[data-scr="welcome"],body[data-scr="paywall"]{--max:1040px}
+  body[data-scr="paywall"] .bar-in{max-width:560px}
+  body[data-scr="welcome"] main{display:flex;flex-direction:column;justify-content:center}
+  [data-s="welcome"].on,[data-s="paywall"].on:not(.pw-open){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:56px;align-items:start}
+  [data-s="welcome"].on{grid-template-rows:repeat(12,auto) 1fr}
+  [data-s="welcome"]>*,[data-s="paywall"]:not(.pw-open)>*{grid-column:1}
+  [data-s="welcome"]>.link{justify-self:start}
+  [data-s="welcome"]>.steps{grid-column:2;grid-row:1/span 13;align-self:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:20px;padding:10px 24px}
+  [data-s="paywall"].on:not(.pw-open){grid-template-rows:repeat(9,auto) 1fr}
+  [data-s="paywall"]:not(.pw-open)>:is(#pwReady,#pwPage,#pwChecking,#pwFailed){grid-column:2;grid-row:1/span 10;background:var(--card,#fff);border:1px solid var(--line);border-radius:20px;padding:20px 24px}
+  .pw-open{max-width:560px;margin:0 auto}
+}

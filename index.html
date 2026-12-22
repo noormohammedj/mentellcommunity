@@ -166,6 +166,11 @@ html body{background:#D3EAFA;margin:0}
 .copy .noor{display:flex;gap:12px;align-items:center;margin:0 0 12px}
 .copy .noor img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--m-ink)}
 .copy .noor p{margin:0 !important;font-size:15px !important;line-height:1.35}
+/* [v45] laptops: the price, sample and Noor's lines sat on the red floor and could not be read; they get the phone card */
+@media (min-width:861px){
+  .copy{background:#FFFBF0;border:2.5px solid var(--m-ink);border-radius:26px;padding:30px 34px 28px;margin-right:5vw;transform:none}
+  .copy h1{font-size:clamp(52px,5.6vw,84px) !important;line-height:1 !important}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
