@@ -1,3 +1,4 @@
+-- RUN on production 22 Dec 2026 (Noor approved).
 -- [v43, 22 Dec 2026] A buyer paid 51 minutes after tapping Pay and was not matched: the time match looks back 30 minutes.
 -- New last step (d): match by name when exactly one waiting buyer of the last 48 hours has the payer's name.
 -- Everything else is the same as 20261222_paypal_match.sql. Replaces one function; no data changes.
