@@ -46,7 +46,7 @@
 <script src="/mentell-offer.js?v=2"></script>
 <script src="/buy/buy.js?v=3" data-lang="ta"></script>
 <script src="/friends/friends.js?v=5" defer></script>
-<script src="/companion/companion.js?v=6" data-lang="ta" defer></script>
+<script src="/companion/companion.js?v=7" data-lang="ta" defer></script>
 <script src="/today/skip-words.js?v=1" defer></script>
 <script src="/today/home.js?v=1" data-lang="ta" defer></script>
 <script src="/today/skip.js?v=3" data-lang="ta" defer></script>
@@ -123,6 +123,10 @@ h2{font-size:clamp(36px,10.5vw,56px);margin-bottom:12px}
 .small{font-size:14px;color:var(--muted)}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
 .err{color:var(--out);font-size:14px;margin-top:8px;min-height:1em}
+.resume-choice{margin:4px 0 10px}.resume-choice .btn{width:100%;margin-top:10px}
+#pwErr{color:#c62828;font-size:16px;font-weight:700}
+.fld-err{color:#c62828;font-size:16px;font-weight:700;line-height:1.35;margin:6px 0 2px}
+.pw-in.bad,.ccwrap .pw-in.bad{border:2px solid #c62828;background:#fff5f5}
 
 /* bottom action bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom))}
@@ -446,10 +450,11 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
   <h1 id="hWelcome" class="w-h1" data-anim data-tam="EMI எப்போ முடியும்?">EMI eppo mudiyum?</h1>
   <ul class="w-facts" data-anim data-tam-html="<li><b>3 நிமிடம்</b></li><li>Result பார்க்க <b>WhatsApp தேவை இல்லை</b></li><li><b>Result இலவசம்</b></li>"><li><b>3 nimisham</b></li><li><b>WhatsApp thevai illa</b> result paaka</li><li><b>Result free</b></li></ul>
   <p class="w-notloan" data-anim data-offer="notLoan"></p>
+  <!-- [v46] returning visitor: a clear choice. Continue = their free result first (never straight to Rs99); Start fresh = empty calculator -->
+  <div id="resume" hidden class="callout resume-choice" data-anim><b data-tam="சேமித்த பதில்கள் இருக்கு.">Saved answers iruku.</b> <span data-tam="தொடரலாம், அல்லது புதிதாகத் தொடங்கலாம்.">Continue pannalaam, illa pudhusaa start pannalaam.</span><button type="button" class="btn ghost" id="startFresh" data-tam="புதிதாகத் தொடங்கு">Start fresh</button></div>
   <button type="button" class="btn" id="wStart" style="width:100%;margin:6px 0 18px">Continue &rarr;</button>
   <p class="proof" id="wProof" data-proof hidden data-anim></p>
   <ol class="steps" data-anim style="margin:0 0 22px" data-tam-html="<li>EMI vs சம்பளம்: நீங்கள் எங்கே இருக்கிறீர்கள் (இலவசம்)</li><li>பழக்கங்களில் எவ்வளவு கசிவு (இலவசம்)</li><li>இப்படியே போனால் EMI முடியும் தேதி (இலவசம்)</li>"><li>EMI vs salary: neenga enga irukkeenga (free)</li><li>Habits-la evlo leak aagudhu (free)</li><li>Ippo irukura maari pona EMI-free date (free)</li></ol>
-  <div id="resume" hidden class="callout" data-anim><b>Neenga paadhi-la vittu ponga.</b><br><button type="button" class="link" id="startFresh">Start fresh</button></div>
   <button type="button" class="link" id="loginLink" hidden data-anim>Already tracking? Login</button>
   <div id="rsOk" hidden class="callout"><b>Unlocked ✓</b> <span id="rsOkTxt"></span></div>
   <button type="button" class="link" id="rsLink" hidden><span class="p99"></span> already pay panniteengala? Plan open pannunga</button>
@@ -552,9 +557,11 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     </div>
     <div id="pwWho" hidden>
       <label class="pw-lab" for="pwName" data-buy="name"></label>
-      <input class="pw-in" id="pwName" autocomplete="name" maxlength="40" aria-describedby="pwErr">
+      <input class="pw-in" id="pwName" autocomplete="name" maxlength="40" aria-describedby="pwNameErr">
+      <p class="fld-err" id="pwNameErr" role="alert" hidden></p>
       <label class="pw-lab" for="pwPhone" data-buy="phone"></label>
-      <input class="pw-in" id="pwPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" aria-describedby="pwErr">
+      <input class="pw-in" id="pwPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" aria-describedby="pwPhoneErr">
+      <p class="fld-err" id="pwPhoneErr" role="alert" hidden></p>
       <p class="small pw-consent"><span data-buy="why"></span> <span data-buy="del"></span></p>
       <label class="pw-check"><input type="checkbox" id="pwMkt"> <span data-buy="mkt"></span></label>
     </div>
@@ -999,6 +1006,18 @@ function readPhone(id){
   return /^[1-9]\d{7,14}$/.test(d) && !d.startsWith('91') ? {ok:true, phone:'+'+d} : {ok:false, err:'intl'};
 }
 const PHONE_ERR_INTL = 'Country code-oda full WhatsApp number podunga.';
+/* [v46, 25 Dec 2026] Pay-form errors sit right under the wrong box: red, 16px, red border, scrolled into the middle of the
+   screen (never under the sticky Pay bar). Before, one pale line under Pay was hidden by the bar. */
+const FERR = {
+  name: () => tx('Unga peyar podunga (2 letters-aavadhu).', 'உங்கள் பெயரைப் போடுங்கள் (குறைந்தது 2 எழுத்து).'),
+  in: () => tx('Sariyaana 10-digit WhatsApp number podunga (6, 7, 8 or 9-la start aagum).', 'சரியான 10 இலக்க WhatsApp எண்ணைப் போடுங்கள் (6, 7, 8 அல்லது 9-ல் தொடங்கும்).'),
+  intl: () => PHONE_ERR_INTL };
+function fieldErr(inpSel, msg, show){
+  const inp = $(inpSel), box = $(inpSel + 'Err'); if (!inp || !box) return;
+  box.textContent = msg || ''; box.hidden = !msg;
+  inp.classList.toggle('bad', !!msg); inp.setAttribute('aria-invalid', String(!!msg));
+  if (msg && show){ inp.scrollIntoView({block:'center', behavior: reduced ? 'auto' : 'smooth'}); inp.focus({preventScroll:true}); }
+}
 
 /* [v35, 2 Dec 2026] price: their WhatsApp number's country once typed (+91 = India), before that the country this
    phone/computer is in (MentellGeo in mentell-config.js, from the clock's time zone), NOT the currency picked for the plan.
@@ -1743,8 +1762,10 @@ async function pay(){
   if (!LEAD.phone || !LEAD.name || !$('#pwWho').hidden){   // came without the lead form (e.g. hand-off), or chose to change the number
     const name = $('#pwName').value.trim().replace(/\s+/g,' ');
     const RP = readPhone('#pwPhone');
-    if (name.length < 2){ err.textContent = 'Unga peyar podunga.'; return; }
-    if (!RP.ok){ err.textContent = RP.err==='in' ? '10-digit WhatsApp number podunga.' : PHONE_ERR_INTL; return; }
+    fieldErr('#pwName', name.length < 2 ? FERR.name() : '');
+    fieldErr('#pwPhone', RP.ok ? '' : FERR[RP.err]());
+    if (name.length < 2){ fieldErr('#pwName', FERR.name(), true); track('pay_form_error', {field:'name'}); return; }   // [v46]
+    if (!RP.ok){ fieldErr('#pwPhone', FERR[RP.err](), true); track('pay_form_error', {field:'phone'}); return; }
     LEAD = {name, phone:RP.phone};
     try{ localStorage.setItem(LEAD_KEY, JSON.stringify(LEAD)); sessionStorage.setItem(GATE_KEY,'1'); }catch(e){}
     leadSubmit();
@@ -2999,7 +3020,7 @@ $('#back').addEventListener('click', ()=>{
   const p = prevStep();
   if (history.state && history.state.p === p) history.back(); else go(p, {replace:true});   // [v16.4] after "Continue" jumped ahead, Back goes one step, not to the first screen
 });
-$('#startFresh').addEventListener('click', ()=>{ NEXT_LABEL.welcome = 'Continue'; const yt = S.yt, paid = S.paid, pend = S.pendingPay; S = fresh(); S.yt = yt; S.paid = paid; S.pendingPay = pend; save(); track('mm_restart'); go(0, {replace:true}); $('#resume').hidden = true; $('#next').textContent = 'Continue'; });
+$('#startFresh').addEventListener('click', ()=>{ NEXT_LABEL.welcome = 'Continue'; const yt = S.yt, paid = S.paid, pend = S.pendingPay; S = fresh(); S.yt = yt; S.paid = paid; S.pendingPay = pend; save(); track('mm_restart'); $('#resume').hidden = true; go(SCREENS.indexOf('emis'), {replace:true}); });   // [v46] cleared: straight into the calculator
 
 /* [v41] sticky pay bar on the Rs99 screen: same flow as the Pay button */
 function stickyPay(){
@@ -3177,7 +3198,8 @@ async function restoreTry(ph, em){
 function proofLine(){ const s = (CFG.salesProof || {})[V30.lang]; return s ? esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace('₹99', PRICE().label).replace('{n}', (CFG.salesCount || {}).n || '') : ''; }
 function renderProof(){
   const h = proofLine();
-  $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span class="pf-txt">' + h + '</span>' : ''; el.hidden = !h; });
+  // [v46] when the buyer total is set, companion.js shows it once with the real database number; until then nothing (no 353 -> 366 jump)
+  $$('[data-proof]').forEach(el => { el.innerHTML = h ? '<i></i><span class="pf-txt">' + h + '</span>' : ''; el.hidden = !h || !!((CFG.salesCount || {}).n); });
   if (!h || PAY_MOCK) return;
   rpcAnon('recent_buyers', {}).then(n => { n = +n || 0; if (n < 5) return;
     $$('#wProof .pf-txt').forEach(s => s.insertAdjacentHTML('beforeend', '<small>' + esc(V30.week(n)) + '</small>')); }).catch(()=>{});   // welcome only: the Rs99 screen has its own weekly line
@@ -3319,9 +3341,11 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
   { const ws = $('#wStart'); if (ws) ws.addEventListener('click', ()=>{ track('cta_click', {location:'welcome_inline'}); $('#next').click(); }); }   // [v28] Start right under the headline
   // [v40] the result IS free now: 'Result free.' stays on the welcome screen
   // [v40] inline check of the name / WhatsApp boxes as soon as they leave the box (not only on Pay)
-  { const ph = $('#pwPhone'), nm = $('#pwName'), er = $('#pwErr');
-    if (ph) ph.addEventListener('blur', () => { if (!ph.value.trim()) return; const RP = readPhone('#pwPhone'); er.textContent = RP.ok ? '' : (RP.err==='in' ? tx('10-digit WhatsApp number podunga (6, 7, 8 or 9-la start aagum).', '10 இலக்க WhatsApp எண்ணைப் போடுங்கள் (6, 7, 8 அல்லது 9-ல் தொடங்கும்).') : PHONE_ERR_INTL); ph.setAttribute('aria-invalid', String(!RP.ok)); });
-    if (nm) nm.addEventListener('blur', () => { const bad = nm.value.trim().length > 0 && nm.value.trim().length < 2; if (bad) er.textContent = tx('Unga peyar podunga.', 'உங்கள் பெயரைப் போடுங்கள்.'); nm.setAttribute('aria-invalid', String(bad)); }); }
+  { const ph = $('#pwPhone'), nm = $('#pwName');   // [v46] the error shows under the box itself
+    if (ph){ ph.addEventListener('blur', () => { if (!ph.value.trim()) return; const RP = readPhone('#pwPhone'); fieldErr('#pwPhone', RP.ok ? '' : FERR[RP.err]()); });
+      ph.addEventListener('input', () => { if (readPhone('#pwPhone').ok) fieldErr('#pwPhone', ''); }); }
+    if (nm){ nm.addEventListener('blur', () => { const v = nm.value.trim(); fieldErr('#pwName', v.length > 0 && v.length < 2 ? FERR.name() : ''); });
+      nm.addEventListener('input', () => { if (nm.value.trim().length >= 2) fieldErr('#pwName', ''); }); } }
   // [v40] Tanglish <-> Tamil script: redraw this screen's own text
   document.addEventListener('mentell:script', () => { showPrices(); const nm = SCREENS[cur]; if (nm === 'stand') renderStand(); else if (nm === 'paywall'){ renderPaywall(); stickyPay(); } });
   go(0, {replace:true});
@@ -3342,7 +3366,10 @@ function giftNote(html){   // [v32] a short note on top of the screen, then it g
   if (canResume){
     // "Continue" jumps to where they stopped (or the hand-off target)
     const btn = $('#next');
-    const jump = (ti>0 && ti<=S.at) ? ti : S.at;
+    let jump = (ti>0 && ti<=S.at) ? ti : S.at;
+    // [v46, 25 Dec 2026] not paid yet and already past the free result: show the free result (their saved numbers) first, then Rs99
+    const ST = SCREENS.indexOf('stand');
+    if (!paidOk() && ST > 0 && jump > ST) jump = ST;
     btn.addEventListener('click', function once(ev){
       if (SCREENS[cur]!=='welcome' || !S.at) return;
       ev.stopImmediatePropagation(); track('mm_resume', {to:SCREENS[jump]}); go(jump);

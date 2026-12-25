@@ -238,7 +238,7 @@ html body{background:#D3EAFA;margin:0}
     <p class="offer" data-t="offer" data-offer-line>₹99 plan · 30 days · No auto-debit · 7-day refund</p>
     <p class="sample" data-t="sample">Sample: EMI-free date Mar 2031 → with plan Aug 2029 (made-up numbers)</p>
     <div class="noor"><img src="/noor-mohammed-mentell-founder.jpg" alt="Noor Mohammed J" width="56" height="56" decoding="async"><p><b>Noor Mohammed J</b><br><span data-t="noor">I closed all my own loans. I don't give loans. I give you a plan to close them.</span></p></div>
-    <span class="chip"><b id="buyersN">353+</b> <span data-t="chip">bought the ₹99 plan so far</span></span>
+    <span class="chip" style="visibility:hidden"><b id="buyersN">353+</b> <span data-t="chip">bought the ₹99 plan so far</span></span>
   </div>
 
   <a class="talk" id="talk" href="https://wa.me/919629843122?text=Would%20like%20to%20join%20mentell%20because%20i%20want%20to%20improve%20myself" target="_blank" rel="noopener" data-t="talk">Talk to Noor</a>
@@ -359,11 +359,18 @@ html body{background:#D3EAFA;margin:0}
   if (window.MentellLangHint) langHint(); else { var hs = document.querySelector('script[src^="/lang-hint.js"]'); if (hs) hs.addEventListener('load', langHint); }
 })();
 </script>
-<script>/* [v41] buyers chip: config total, then the live total from the database (public.buyer_count) */
-(function(){var C=window.MENTELL_CONFIG||{},S=C.salesCount||{},el=document.getElementById('buyersN');if(!el)return;var n=+S.n||0;
-function show(v){if(v>n){n=v;}el.textContent=n+'+';}show(n);
-if(S.live===false||!window.fetch||!/^https:\/\//.test(String(C.supabaseUrl||''))||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
+<script>/* [v46, 25 Dec 2026] buyers chip: ONE real number, shown once, never ticking. The database total (public.buyer_count),
+   shared with every page for 10 minutes (sessionStorage mc_buyers, the same as /companion/companion.js); hidden until it
+   answers (max 2.5 s), else the verified config total as a fixed number. */
+(function(){var C=window.MENTELL_CONFIG||{},S=C.salesCount||{},el=document.getElementById('buyersN');if(!el)return;var chip=el.closest('.chip')||el,n=+S.n||0,done=false;
+if(!n){chip.hidden=true;return;}
+function show(v){if(done)return;done=true;if(+v>0)n=+v;el.textContent=n+'+';chip.style.visibility='';}
+chip.style.visibility='hidden';
+if(S.live===false||!window.fetch||!/^https:\/\//.test(String(C.supabaseUrl||''))||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return show(0);
+var c=null;try{c=JSON.parse(sessionStorage.getItem('mc_buyers')||'null')}catch(e){}
+if(c&&Date.now()-c.t<6e5&&+c.n>0)return show(c.n);
+setTimeout(function(){show(0)},2500);
 var k=String(C.supabasePublishableKey||'');fetch(window.MentellAPI?window.MentellAPI.url('/rest/v1/rpc/buyer_count'):C.supabaseUrl+'/rest/v1/rpc/buyer_count',{method:'POST',headers:{'Content-Type':'application/json',apikey:k,Authorization:'Bearer '+k},body:'{}'})
-.then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number')show(v)}).catch(function(){});})();</script>
+.then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==='number'&&v>0){try{sessionStorage.setItem('mc_buyers',JSON.stringify({n:v,t:Date.now()}))}catch(e){}show(v)}}).catch(function(){});})();</script>
 </body>
 </html>

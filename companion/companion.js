@@ -185,7 +185,7 @@
     if (!box || box.__mc) return; box.__mc = 1;
     var ds = [].slice.call(box.querySelectorAll('.mc-d')), target = box.getAttribute('data-mc-n');
     function show(n, anim) { var s = String(n); while (s.length < target.length) s = '0' + s; ds.forEach(function (d, i) { setDigit(d, s[i], anim); }); }
-    function finish() { show(+target, false); box.classList.add('done'); setTimeout(function () { box.classList.add('tick'); }, 600); }
+    function finish() { show(+target, false); box.classList.add('done'); }   // [v46] no pulsing '+': it read as a live ticker
     return finish();   // [v41] no count-up from 000
     var steps = 24, i = 0, N = +target;
     (function step() {
@@ -208,6 +208,7 @@
   /* fills a [data-proof] element; keeps any live "this week" line the page adds after */
   function proof(el) {
     if (!el) return;
+    if (!READY) { if (PENDING.indexOf(el) < 0) PENDING.push(el); el.hidden = true; return; }   // [v46] wait for the one real number
     if (!COUNT) return false;
     css();
     var live = [].slice.call(el.querySelectorAll('small'));   // the page's live "this week" line, if it came first
@@ -430,27 +431,34 @@
 
   window.MentellCompanion = { v: 1, lang: LANG, proofHTML: proofHTML, proof: proof, arm: arm, story: story, tracker: tracker, _compute: compute };
   css();
-  /* [v41] live total of Rs99 buyers (public.buyer_count): the counter follows every sale. Cached 10 minutes. */
+  /* [v46, 25 Dec 2026] ONE real number per visit. The buyer total comes from the database (public.buyer_count), is
+     shared by every page through sessionStorage for 10 minutes, and is shown ONCE: it never changes or ticks on screen.
+     Until the database answers (max 2.5 s) nothing is shown; if it can't answer, the verified salesCount.n from the
+     site config is shown instead, as a fixed number. Before, pages showed the config total, then flipped to the live
+     total a second later (353+ -> 366+), which looked like a fake ticking counter. */
+  var READY = false, PENDING = [];
+  function settle(n) {
+    if (READY) return;
+    READY = true;
+    if (+n > 0) COUNT = +n;
+    PENDING.splice(0).forEach(function (el) { el.__armed = 0; proof(el); });
+    try { document.dispatchEvent(new CustomEvent('mentell:buyers', { detail: { n: COUNT, live: +n > 0 } })); } catch (e) {}
+  }
   function liveCount() {
-    if (SC.live === false || !COUNT || !window.fetch) return;
     var url = String(CFG.supabaseUrl || ''), key = String(CFG.supabasePublishableKey || '');
-    if (!/^https:\/\//.test(url) || !key || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-    function apply(n) {
-      n = +n || 0; if (n <= COUNT) return;
-      COUNT = n;
-      [].slice.call(document.querySelectorAll('[data-proof].mc-host')).forEach(function (el) { el.__armed = 0; proof(el); });
-      try { document.dispatchEvent(new CustomEvent('mentell:buyers', { detail: { n: n } })); } catch (e) {}
-    }
+    if (SC.live === false || !COUNT || !window.fetch || !/^https:\/\//.test(url) || !key || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return settle(0);
     var c = null; try { c = JSON.parse(sessionStorage.getItem('mc_buyers') || 'null'); } catch (e) {}
-    if (c && Date.now() - c.t < 6e5) return apply(c.n);
+    if (c && Date.now() - c.t < 6e5 && +c.n > 0) return settle(c.n);
+    setTimeout(function () { settle(0); }, 2500);
     fetch((window.MentellAPI ? window.MentellAPI.url('/rest/v1/rpc/buyer_count') : url + '/rest/v1/rpc/buyer_count'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key }, body: '{}' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (n) { if (typeof n === 'number') { try { sessionStorage.setItem('mc_buyers', JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} apply(n); } })
+      .then(function (n) { if (typeof n === 'number' && n > 0) { try { sessionStorage.setItem('mc_buyers', JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} settle(n); } })
       .catch(function () {});
   }
+  window.MentellBuyers = { ready: function () { return READY; }, n: function () { return COUNT; } };
   function boot() {
     css();
-    setTimeout(liveCount, 1200);
+    liveCount();   // [v46] at once, not after 1.2 s
     var pw = document.getElementById('pwStoryAt') || document.getElementById('pwWhat');   // [v41] the story sits under the Pay button
     if (pw && !pw.hasAttribute('data-nostory')) story(pw);   // [v45] /financial/: no Kuruvi on the Rs99 screen (25 Dec brief P0-2)
     [].slice.call(document.querySelectorAll('[data-proof]')).forEach(proof);   // welcome + Rs99 screen
