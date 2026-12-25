@@ -48,7 +48,9 @@ for (const dir of PAGES.filter(d => !ONLY || ONLY.includes(d))) for (const abroa
       text: document.querySelector('.scr.on').innerText, btn: document.querySelector('#pwPay').textContent, steps: document.querySelector('#pwSteps').textContent, bar: document.querySelector('#next').textContent,
       ui: ['#back', '#pwPlan', '#pwPay', '#pwLocal', '#pwWhat', '#pwSteps'].map(s => document.querySelector(s).textContent).join(' ') }));
     assert.strictEqual(m.over, 0, 'fits a 360 px phone');
-    assert.ok(m.pay < 740 * 2, 'Pay within two screens, is at ' + Math.round(m.pay));
+    // [v45] /financial/ puts Noor, the sample and the FAQ above the form (Noor's 25 Dec order); the sticky Pay bar is always on screen
+    const screens = dir === 'financial' ? 3 : 2;
+    assert.ok(m.pay < 740 * screens, 'Pay within ' + screens + ' screens, is at ' + Math.round(m.pay));
     const price = abroad ? '$2.99' : '₹99';
     assert.ok(m.btn.includes(price) && m.bar.includes(price), 'price on both pay buttons');
     assert.match(m.steps, abroad ? /PayPal/ : /UPI/);

@@ -3,7 +3,7 @@
 --   (a) people who reached the Rs99 screen but never paid, and
 --   (b) buyers whose access ended 30+ days ago and who did not renew,
 -- once they have also been inactive for 30 days. Admins are never touched.
--- KEPT: payments, orders, entitlements (refunds, tax, accounting) with the name/number removed from payments.
+-- KEPT: payments and orders (refunds, tax, accounting): their link to the person is cut and the phone number removed.
 --
 -- HOW TO USE (Supabase -> SQL editor):
 --   1. Run this whole file. It only creates functions; nothing is deleted.
@@ -47,15 +47,28 @@ begin
     where coalesce(p.created_at, p.first_seen_at, now()) < cutoff
       and coalesce(p.last_active_at, p.updated_at, p.created_at, now()) < cutoff
       and (p.auth_user_id is null or not exists (select 1 from admins a where a.auth_user_id = p.auth_user_id))
-      and (p.name is not null or p.phone is not null or p.email is not null or p.auth_user_id is not null)   -- not already emptied
       and not exists (select 1 from entitlements e where e.profile_id = p.id and (
             (e.revoked_at is null and (e.ends_at is null or e.ends_at > cutoff))
             or (e.revoked_at is not null and e.revoked_at > cutoff)))
       and not exists (select 1 from payments x where x.profile_id = p.id and x.status = 'captured'
-                      and coalesce(x.captured_at, x.created_at) > now() - interval '60 days');
+                      and coalesce(x.captured_at, x.created_at) > now() - interval '60 days')
+      -- [fix 21 Dec] a payment or gift matched only by phone number (not linked to the profile) also protects
+      and not exists (select 1 from payments x where x.status = 'captured'
+                      and coalesce(x.captured_at, x.created_at) > now() - interval '60 days'
+                      and length(regexp_replace(coalesce(p.phone, ''), '\D', '', 'g')) >= 10
+                      and right(regexp_replace(coalesce(x.contact_phone, ''), '\D', '', 'g'), 10) = right(regexp_replace(coalesce(p.phone, ''), '\D', '', 'g'), 10))
+      and not exists (select 1 from gifts g where g.revoked_at is null and (g.ends_at is null or g.ends_at > cutoff)
+                      and length(regexp_replace(coalesce(p.phone, ''), '\D', '', 'g')) >= 10
+                      and right(regexp_replace(coalesce(g.contact, ''), '\D', '', 'g'), 10) = right(regexp_replace(coalesce(p.phone, ''), '\D', '', 'g'), 10));
 
   select count(*) filter (where not bought), count(*) filter (where bought) into n, m from _ret;
   out := out || jsonb_build_object('people_never_paid', n, 'buyers_not_renewed', m);
+  -- safety check: of those, how many EVER paid (linked or by phone)? Today this must be 0: the first buyers' access only ended 30 Nov.
+  select count(*) into n from _ret r join profiles p on p.id = r.profile_id
+   where exists (select 1 from payments x where x.status = 'captured' and (x.profile_id = p.id
+            or (length(regexp_replace(coalesce(p.phone, ''), '\D', '', 'g')) >= 10
+                and right(regexp_replace(coalesce(x.contact_phone, ''), '\D', '', 'g'), 10) = right(regexp_replace(coalesce(p.phone, ''), '\D', '', 'g'), 10))));
+  out := out || jsonb_build_object('of_them_ever_paid', n, 'inactive_since_before', cutoff);
 
   -- lead rows with no profile, older than 30 days, from a number with no captured payment in the last 60 days
   select count(*) into n from lead_events l
@@ -104,12 +117,9 @@ begin
      where profile_id in (select profile_id from _ret);
     get diagnostics n = row_count; out := out || jsonb_build_object('payments_anonymised', n);
 
-    -- 5. the profile: deleted when nothing financial points at it, otherwise emptied
-    update profiles set name = null, email = null, phone = null, city = null, job = null, would_pay = null,
-           access_token = null, auth_user_id = null, updated_at = now()
-     where id in (select profile_id from _ret where keep_row);
-    get diagnostics n = row_count; out := out || jsonb_build_object('profiles_emptied', n);
-    delete from profiles where id in (select profile_id from _ret where not keep_row);
+    -- 5. the profile itself. On prod, orders / payments / lead_events keep their rows (profile_id -> null, ON DELETE SET NULL);
+    --    entitlements, plans, logs, loans, recovery codes etc. go with it (ON DELETE CASCADE).
+    delete from profiles where id in (select profile_id from _ret);
     get diagnostics n = row_count; out := out || jsonb_build_object('profiles_deleted', n);
 
     -- 6. their login (tracker accounts)

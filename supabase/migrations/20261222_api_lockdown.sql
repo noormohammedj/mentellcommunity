@@ -18,7 +18,7 @@ begin
     where n.nspname = 'public' and p.proname = any (array[
       'buyer_count', 'recent_buyers', 'notify_live', 'log_lead', 'log_funnel_event',
       'start_page_order', 'start_paypal_order', 'claim_paypal', 'order_status', 'my_access_link',
-      'restore_access', 'request_my_link', 'redeem_gift', 'resume_plan'])
+      'restore_access', 'request_my_link', 'redeem_gift', 'resume_plan', 'tag_order'])
   loop
     execute format('revoke execute on function %s from anon, authenticated, public', f);
     execute format('grant execute on function %s to service_role', f);

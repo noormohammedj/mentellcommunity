@@ -78,6 +78,9 @@ export const ROUTES: Record<string, Route> = {
                        limits: [ip(10, 10 * MIN), order(5, 10 * MIN)] },
   'orders/status':   { kind: 'rpc', target: 'order_status', args: { p_order: uuid }, limits: [ip(120, 10 * MIN), order(90, 10 * MIN)] },
   'orders/link':     { kind: 'rpc', target: 'my_access_link', args: { p_order: uuid }, limits: [ip(30, 10 * MIN)] },
+  // [v44] where the buyer came from (utm / referrer host / landing path), saved on the order once (20261225_order_attribution.sql)
+  'orders/tag':      { kind: 'rpc', target: 'tag_order', args: { p_order: uuid, p: json(1200) },
+                       limits: [ip(20, 10 * MIN), order(3, 10 * MIN)] },
 
   // buying inside the Android app with Google Play Billing (play.ts)
   'play/start':  { kind: 'rpc', target: 'start_play_order', args: { p_phone: phone, p_name: opt(text(80)) },

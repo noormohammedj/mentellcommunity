@@ -35,9 +35,11 @@ for (const [w, h] of SIZES) {
     const { ctx, page, errors } = await open(w, h, '?utm_source=instagram');
     assert.strictEqual(await page.locator('.kr-intro, .kr-skip').count(), 0, 'no intro dialog');
     const txt = await page.evaluate(() => { const r = []; document.querySelectorAll('.scr.on *').forEach(e => { const b = e.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight && e.children.length === 0) r.push(e.textContent); }); return r.join(' '); });
-    for (const want of ['Free EMI', '3 nimisham', 'WhatsApp thevai illa', 'Loan thara maaten. Close panna plan tharen.']) assert.ok(txt.includes(want), 'first viewport has ' + want);
+    for (const want of ['EMI eppo mudiyum?', 'Free EMI', '3 nimisham', 'WhatsApp thevai illa', 'Loan thara maaten. Close panna plan tharen.']) assert.ok(txt.includes(want), 'first viewport has ' + want);
     const b = await page.locator('#wStart').boundingBox();
     assert.ok(b && b.y + b.height <= h, 'Start is above the fold');
+    assert.match(await page.textContent('#wStart'), /^Continue/, '[v45] big Continue button');
+    assert.doesNotMatch(await page.textContent('#count'), /\d+\s*\/\s*\d+/, 'no 1/16-style step count');
     assert.strictEqual(await clear(page, '#wStart'), true, 'nothing covers Start');
     assert.ok(await page.isVisible('[data-script-toggle] button[data-sc="ta"]'), 'Tamil toggle in the first screen');
     assert.doesNotMatch((await page.locator('#wProof').textContent()) || '', /^\s*000/, 'counter does not start at 000');
@@ -53,13 +55,16 @@ for (const [w, h] of SIZES) {
     const { seen } = await walk(page, 'paywall');
     assert.ok(!seen.includes('snap_emi'), 'no extra no-input step');
     assert.strictEqual(await page.evaluate(() => { const l = document.querySelector('.kv-layer'); return !l || getComputedStyle(l).display === 'none'; }), true, 'Kuruvi bird/cage hidden on the Rs99 screen');
+    assert.strictEqual(await page.evaluate(() => document.querySelector('#pwStoryAt').children.length), 0, '[v45] no Kuruvi story on the Rs99 screen');
     const nx = page.locator('#next');
     assert.ok(await nx.isVisible(), 'sticky bar has a pay button');
     assert.match(await nx.textContent(), /₹99 · 30 naal · Auto-debit illa/);
-    // [v43] short order: result, tiles, trust, name, Pay; [v45] then the open questions, voices and the sample under Pay
-    const order = await page.evaluate(() => ['#pwDates', '#pwWhat', '#pwPrice', '#pwTrust', '#pwName', '#pwPay', '#pwSteps', '#pwAsk', '#pwFaq', '#pwVoices', '#pwSample'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
+    // [v45, 25 Dec brief P0-3] date, what Rs99 unlocks, trust (Noor, not a loan, sample), price + refund, FAQ, name, total, Pay
+    const order = await page.evaluate(() => ['#pwDates', '#pwWhat', '#pwTrust', '#pwBefore .pw-notloan', '#pwSample', '#pwPrice', '#pwBefore ~ #pwReady .pw-refund-top', '#pwFaq', '#pwName', '#pwTotal', '#pwPay', '#pwSteps', '#pwAsk', '#pwVoices'].map(s => document.querySelector(s).getBoundingClientRect().top + scrollY));
     for (let i = 1; i < order.length; i++) assert.ok(order[i - 1] < order[i], 'paywall order ' + i);
-    assert.ok(order[5] < h * 2, 'Pay is within two phone screens, was almost four, is at ' + Math.round(order[5]));
+    assert.match(await page.textContent('#pwBefore .pw-notloan'), /Loan thara maaten\. Close panna plan tharen\./);
+    assert.match(await page.textContent('#pwTotal'), /Motham: ₹99/, 'total shown before the tap');
+    assert.match(await page.textContent('#pwPer'), /auto-debit illa · subscription illa/);
     assert.strictEqual(await page.locator('#pwSample[open]').count(), 0, 'sample starts closed');
     assert.strictEqual(await page.locator('#pwFaq details').count(), 5, 'every question can be read without opening anything');
     assert.strictEqual(await page.locator('#pwFaq details[open]').count(), 1, 'the first answer is open');
@@ -67,7 +72,7 @@ for (const [w, h] of SIZES) {
     assert.match(decodeURIComponent(await page.getAttribute('#pwAsk', 'href')), /^https:\/\/wa\.me\/\d+\?text=Hi Noor/);
     assert.match(await page.textContent('#pwTrust'), /Naan en loan ellam close pannen/);
     assert.match(await page.textContent('#pwSample'), /SAMPLE/);
-    assert.match(await page.textContent('#pwFaq'), /Thirumba panam cut aaguma\?[\s\S]*Subscription illa\.[\s\S]*Yaarukku pay panren\?[\s\S]*"Mentell"[\s\S]*Mentell Community/);
+    assert.match(await page.textContent('#pwFaq'), /Idhu loan-aa\?[\s\S]*Illa\. Loan thara maaten[\s\S]*Auto-debit irukkaa\?[\s\S]*Subscription illa\.[\s\S]*Refund kidaikkumaa\?[\s\S]*7 naal[\s\S]*Yaarukku pay panren\?[\s\S]*"Mentell"[\s\S]*Mentell Community/);
     assert.ok((await page.locator('#pwVoices blockquote').count()) <= 2, 'max 2 testimonials');
     for (const sel of ['#pwName', '#pwPhone', '#pwPay', 'footer a[href="/terms/"]', 'footer a[href="/refund/"]', 'footer a[href="/privacy/"]', 'footer a[href="/contact/"]']) {
       await page.locator(sel).scrollIntoViewIfNeeded(); await page.waitForTimeout(80);
