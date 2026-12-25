@@ -572,7 +572,7 @@ window.MENTELL_ROADMAP_PAY_URL = window.MENTELL_CONFIG.loanPlanPaymentLink;
     buyer_count: 'stats/buyers', recent_buyers: 'stats/recent-buyers', notify_live: 'notify/live',
     log_lead: 'leads', log_funnel_event: 'events',
     start_page_order: 'orders/page', start_paypal_order: 'orders/paypal', claim_paypal: 'orders/paypal/claim',
-    order_status: 'orders/status', my_access_link: 'orders/link',
+    order_status: 'orders/status', my_access_link: 'orders/link', tag_order: 'orders/tag',
     restore_access: 'access/restore', request_my_link: 'access/request-link', redeem_gift: 'access/gift', resume_plan: 'access/resume',
     tracker_state: 'me/state', tracker_save_plan: 'me/plan', tracker_log: 'me/log', tracker_delete: 'me/delete', tracker_launch: 'me/launch',
     jodi_get: 'jodi/get', jodi_invite: 'jodi/invite', jodi_accept: 'jodi/accept', jodi_chirp: 'jodi/chirp',

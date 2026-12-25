@@ -452,7 +452,7 @@
     css();
     setTimeout(liveCount, 1200);
     var pw = document.getElementById('pwStoryAt') || document.getElementById('pwWhat');   // [v41] the story sits under the Pay button
-    if (pw) story(pw);
+    if (pw && !pw.hasAttribute('data-nostory')) story(pw);   // [v45] /financial/: no Kuruvi on the Rs99 screen (25 Dec brief P0-2)
     [].slice.call(document.querySelectorAll('[data-proof]')).forEach(proof);   // welcome + Rs99 screen
     arm(document);
     if (window.MC_TRK) tracker(window.MC_TRK);   // the tracker drew before this file loaded

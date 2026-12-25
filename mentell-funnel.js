@@ -4,7 +4,9 @@
    Load it right after /mentell-config.js. It:
    1. Remembers WHERE a visitor came from, first touch and last touch, in localStorage
       ('mentell_attr'): utm_source / utm_medium / utm_campaign / utm_content / utm_term,
-      a reel id (?reel= or ?rid=, else utm_content), ?src=, and the referrer's host.
+      a reel id (?reel= or ?rid=, else utm_content), ?src=, the referrer's host and the landing path.
+      [v44] Every event also carries utm_source, ref and land; MentellFunnel.orderTag() is what the
+      price screen saves on the order (public.tag_order) for the admin "Sales by source" table.
       The memory survives the Razorpay round trip, so payment_success keeps its reel.
    2. window.MentellFunnel.track(event, params) sends the event to:
         - GA4 (gtag) with the source fields, and
@@ -19,8 +21,8 @@
 (function () {
   'use strict';
   var C = window.MENTELL_CONFIG || {};
-  var EVENTS = ['landing_view', 'calculator_start', 'calculator_step_complete', 'calculator_result_view', 'lead_submit',
-    'paywall_view', 'checkout_start', 'payment_success', 'payment_failed', 'payment_pending', 'refund_request',
+  var EVENTS = ['landing_view', 'calculator_start', 'calculator_step_complete', 'calculator_complete', 'calculator_result_view', 'lead_submit',
+    'paywall_view', 'pay_click', 'checkout_start', 'payment_success', 'payment_failed', 'payment_pending', 'refund_request',
     'whatsapp_click', 'bio_link_landing', 'script_toggle'];
   var BLOCK = /name|phone|mobile|email|mail|salary|income|emi|amount|saving|balance|otp|password|token|secret|card|upi/i;
   var KEY = 'mentell_attr', DKEY = 'mentell_did', SKEY = 'mentell_sid';
@@ -59,6 +61,14 @@
     var l = attr.last || {}, f = attr.first || {};
     return { src: l.src || 'direct', medium: l.medium || '', campaign: l.campaign || '', reel: l.reel || '', first_src: f.src || 'direct', first_reel: f.reel || '' };
   }
+  // [v44, 25 Dec 2026] What is saved on the order (public.tag_order) so admin can count sales per source.
+  // Last touch = the link that brought them this time (the ad); first touch kept beside it.
+  function orderTag() {
+    var l = attr.last || {}, f = attr.first || {};
+    var s = l.src && l.src !== 'direct' ? l.src : '';
+    return { utm_source: s, utm_medium: l.medium || '', utm_campaign: l.campaign || '', utm_content: l.content || '',
+      first_src: f.src || 'direct', referrer: l.ref || f.ref || '', landing_page: l.land || f.land || '' };
+  }
   function page() {
     var p = location.pathname.replace(/index\.html$/, '');
     return p === '/' ? 'home' : p.replace(/^\/|\/$/g, '') || 'home';
@@ -81,6 +91,9 @@
     }
     var s = src(), row = { event: ev, page: page(), lang: lang(), device: did, session: sid };
     for (k in s) row[k] = s[k];
+    row.utm_source = s.src;                                   // [v44] the brief's name for it, on every event
+    row.ref = clip((attr.last || {}).ref || (attr.first || {}).ref || '', 100);
+    row.land = clip((attr.last || {}).land || (attr.first || {}).land || '', 100);
     if (p.step != null) row.step = +p.step || 0;
     if (p.order_ref) row.order_ref = clip(p.order_ref, 40);
     if (p.value != null) row.value = Math.round(+p.value || 0);
@@ -88,7 +101,8 @@
     sent.push({ event: ev, params: p, row: row });
     try {
       if (typeof window.gtag === 'function') {
-        var ga = { page_pillar: row.page, lang: row.lang, src: s.src, src_medium: s.medium, src_campaign: s.campaign, reel_id: s.reel, first_src: s.first_src };
+        var ga = { page_pillar: row.page, lang: row.lang, src: s.src, src_medium: s.medium, src_campaign: s.campaign, reel_id: s.reel, first_src: s.first_src,
+          utm_source: s.src, utm_medium: s.medium, utm_campaign: s.campaign };
         for (k in p) ga[k] = p[k];
         window.gtag('event', ev, ga);
       }
@@ -108,7 +122,7 @@
     if (ss(k)) return false; ss(k, '1'); return track(ev, params);
   }
 
-  window.MentellFunnel = { track: track, once: once, attribution: function () { return JSON.parse(JSON.stringify(attr)); }, source: src, events: EVENTS.slice() };
+  window.MentellFunnel = { track: track, once: once, attribution: function () { return JSON.parse(JSON.stringify(attr)); }, source: src, orderTag: orderTag, events: EVENTS.slice() };
 
   // ---------- automatic events ----------
   function boot() {

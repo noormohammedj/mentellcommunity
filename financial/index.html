@@ -42,11 +42,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mentell Money: EMI-free plan","url":"https://mentell.co.in/financial/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ta-IN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"99","priceCurrency":"INR","description":"Optional one-time plan, 30 days, no auto-debit. The calculator result is free."},"description":"Free: 3 nimishathula EMI, salary, veetu selavu podunga, loan eppo mudiyum-nu paarunga. ₹99 one-time plan: endha loan first close pannanum, salary-la evlo save, 30 naal tracker. Loan kudukka maatom. கடன் EMI முடிக்க திட்டம்.","image":"https://mentell.co.in/og/kuruvi-ta-v1.jpg","publisher":{"@type":"Organization","@id":"https://mentell.co.in/#org","name":"Mentell","url":"https://mentell.co.in/","logo":"https://mentell.co.in/icon-512.png","sameAs":["https://www.instagram.com/mentell.community/","https://www.youtube.com/@Noormohammed.j"]}}</script>
 <!-- config BEFORE the GA tag: it strips hand-off data from the URL before GA reads it -->
 <script src="/mentell-config.js"></script>
-<script src="/mentell-funnel.js?v=1"></script>
+<script src="/mentell-funnel.js?v=2"></script>
 <script src="/mentell-offer.js?v=2"></script>
-<script src="/buy/buy.js?v=2" data-lang="ta"></script>
+<script src="/buy/buy.js?v=3" data-lang="ta"></script>
 <script src="/friends/friends.js?v=5" defer></script>
-<script src="/companion/companion.js?v=5" data-lang="ta" defer></script>
+<script src="/companion/companion.js?v=6" data-lang="ta" defer></script>
 <script src="/today/skip-words.js?v=1" defer></script>
 <script src="/today/home.js?v=1" data-lang="ta" defer></script>
 <script src="/today/skip.js?v=3" data-lang="ta" defer></script>
@@ -425,7 +425,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 .btn[disabled]{opacity:1;background:var(--surface);border-color:var(--surface);color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/mentell-money.css?v=1">
-<link rel="stylesheet" href="/buy/buy.css?v=2">
+<link rel="stylesheet" href="/buy/buy.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -442,11 +442,11 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
 <!-- 1 welcome -->
 <section class="scr" data-s="welcome" aria-labelledby="hWelcome">
   <div class="scr-tools" data-anim><div data-script-toggle></div></div>
-  <p class="w-kick" data-anim data-tam="EMI அழுத்தமா?">EMI pressure&#8209;a?</p>
-  <h1 id="hWelcome" class="w-h1" data-anim data-tam="இலவச EMI-முடியும் தேதி">Free EMI&#8209;free date</h1>
+  <p class="w-kick" data-anim data-tam="இலவச EMI-முடியும் தேதி">Free EMI&#8209;free date</p>
+  <h1 id="hWelcome" class="w-h1" data-anim data-tam="EMI எப்போ முடியும்?">EMI eppo mudiyum?</h1>
   <ul class="w-facts" data-anim data-tam-html="<li><b>3 நிமிடம்</b></li><li>Result பார்க்க <b>WhatsApp தேவை இல்லை</b></li><li><b>Result இலவசம்</b></li>"><li><b>3 nimisham</b></li><li><b>WhatsApp thevai illa</b> result paaka</li><li><b>Result free</b></li></ul>
   <p class="w-notloan" data-anim data-offer="notLoan"></p>
-  <button type="button" class="btn" id="wStart" style="width:100%;margin:6px 0 18px">Start pannunga &rarr;</button>
+  <button type="button" class="btn" id="wStart" style="width:100%;margin:6px 0 18px">Continue &rarr;</button>
   <p class="proof" id="wProof" data-proof hidden data-anim></p>
   <ol class="steps" data-anim style="margin:0 0 22px" data-tam-html="<li>EMI vs சம்பளம்: நீங்கள் எங்கே இருக்கிறீர்கள் (இலவசம்)</li><li>பழக்கங்களில் எவ்வளவு கசிவு (இலவசம்)</li><li>இப்படியே போனால் EMI முடியும் தேதி (இலவசம்)</li>"><li>EMI vs salary: neenga enga irukkeenga (free)</li><li>Habits-la evlo leak aagudhu (free)</li><li>Ippo irukura maari pona EMI-free date (free)</li></ol>
   <div id="resume" hidden class="callout" data-anim><b>Neenga paadhi-la vittu ponga.</b><br><button type="button" class="link" id="startFresh">Start fresh</button></div>
@@ -528,13 +528,28 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5M9 16l2 2 4-4"/></svg><b data-buy="b3"></b></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4.5A8 8 0 1 1 9 19zM9 10h6M9 13h4"/></svg><b data-buy="b4"></b></li>
   </ul>
+  <!-- [v45, 25 Dec 2026] trust above the price and form (brief P0-3): Noor, "Loan thara maaten", sample plan -->
+  <div id="pwBefore">
+    <div class="pw-trustblock" id="pwTrust"></div>
+    <p class="pw-notloan" data-offer="notLoan"></p>
+    <details class="pw-more" id="pwSample"><summary data-buy="sampleQ"></summary>
+      <p class="pw-sample-tag" data-buy="sampleTag"></p>
+      <p data-buy="sa1"></p><p data-buy="sa2"></p><p data-buy="sa3"></p><p><span data-buy="saCut"></span><br><b data-buy="saSave"></b></p>
+    </details>
+  </div>
   <div id="pwReady">
     <div class="pw-price"><span class="now" id="pwPrice"><span class="p99"></span></span><s id="pwWas" hidden><span class="p99"></span></s><span class="per" id="pwPer" data-buy="per"></span></div>
     <p class="small pw-local" id="pwLocal" hidden></p>
     <p class="pw-vs" id="pwVs" hidden></p>
     <span class="pw-offer" id="pwOffer" hidden>Launch offer · 50% off</span>
     <p class="pw-refund-top" data-buy="refund"></p>
-    <div class="pw-trustblock" id="pwTrust"></div>
+    <div class="pw-faq" id="pwFaq"><h3 data-buy="faq"></h3>
+      <details class="pw-more" open><summary data-buy="q4"></summary><p data-buy="a4"></p></details>
+      <details class="pw-more"><summary data-buy="q1"></summary><p data-buy="a1"></p></details>
+      <details class="pw-more"><summary data-buy="q2"></summary><p data-buy="a2"></p></details>
+      <details class="pw-more"><summary data-buy="q3"></summary><p data-buy="a3"></p></details>
+      <details class="pw-more"><summary data-buy="q5"></summary><p data-buy="a5"></p></details>
+    </div>
     <div id="pwWho" hidden>
       <label class="pw-lab" for="pwName" data-buy="name"></label>
       <input class="pw-in" id="pwName" autocomplete="name" maxlength="40" aria-describedby="pwErr">
@@ -543,6 +558,7 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
       <p class="small pw-consent"><span data-buy="why"></span> <span data-buy="del"></span></p>
       <label class="pw-check"><input type="checkbox" id="pwMkt"> <span data-buy="mkt"></span></label>
     </div>
+    <p class="pw-total" id="pwTotal"><span data-tam="மொத்தம்">Motham</span>: <b class="p99"></b> · <span data-tam="ஒரே முறை, ஆட்டோ-டெபிட் இல்லை">ore oru thadavai, auto-debit illa</span></p>
     <button type="button" class="btn" id="pwPay"><span class="p99"></span> pay panni en plan open pannunga</button>
     <p class="err" id="pwErr" role="alert" aria-live="polite"></p>
     <ol class="pw-steps" id="pwSteps"><li data-buy="n1"></li><li data-buy="n2"></li><li data-buy="n3"></li></ol>
@@ -556,19 +572,8 @@ h1{margin-bottom:14px} h2{margin-bottom:14px}
     <button type="button" class="link" id="pwHave">Already paid? Plan open pannunga</button>
   </div>
   <div id="pwMore">
-    <div class="pw-faq" id="pwFaq"><h3 data-buy="faq"></h3>
-      <details class="pw-more" open><summary data-buy="q1"></summary><p data-buy="a1"></p></details>
-      <details class="pw-more"><summary data-buy="q2"></summary><p data-buy="a2"></p></details>
-      <details class="pw-more"><summary data-buy="q3"></summary><p data-buy="a3"></p></details>
-      <details class="pw-more"><summary data-buy="q4"></summary><p data-buy="a4"></p></details>
-      <details class="pw-more"><summary data-buy="q5"></summary><p data-buy="a5"></p></details>
-    </div>
     <div class="pw-voices" id="pwVoices" hidden></div>
-    <details class="pw-more" id="pwSample"><summary data-buy="sampleQ"></summary>
-      <p class="pw-sample-tag" data-buy="sampleTag"></p>
-      <p data-buy="sa1"></p><p data-buy="sa2"></p><p data-buy="sa3"></p><p><span data-buy="saCut"></span><br><b data-buy="saSave"></b></p>
-    </details>
-    <div id="pwStoryAt"></div>
+    <div id="pwStoryAt" data-nostory></div>
   </div>
   <div id="pwChecking" hidden>
     <div class="callout"><b>Payment check panrom…</b><br>UPI app-la pay pannirundhaa, inga wait pannunga. Indha page-a close pannaadheenga.</div>
@@ -1238,6 +1243,16 @@ function uid(){ return 'L'+Date.now().toString(36)+Math.random().toString(36).sl
 let LEAD_ID = '';
 try{ LEAD_ID = localStorage.getItem('mentell_lead_id') || ''; if (!LEAD_ID){ LEAD_ID = uid(); localStorage.setItem('mentell_lead_id', LEAD_ID); } }catch(e){ LEAD_ID = uid(); }
 function funnel(name, params){ try{ if (window.MentellFunnel) MentellFunnel.track(name, params); }catch(e){} }   // [v40] mentell-funnel.js
+/* [v44, 25 Dec 2026] Save where this buyer came from ON THE ORDER (public.tag_order, once, no name or number),
+   so /admin/ "Sales by source" counts real captured payments per source. Never blocks paying. */
+function orderTag(){ try{ return window.MentellFunnel && MentellFunnel.orderTag ? MentellFunnel.orderTag() : {}; }catch(e){ return {}; } }
+const TAGGED = window.MENTELL_ORDER_TAGS = window.MENTELL_ORDER_TAGS || [];   // tests read this
+function tagOrder(orderId){
+  if (!orderId) return;
+  const p = orderTag(); TAGGED.push({p_order:orderId, p});
+  if (PAY_MOCK || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  try{ fetch(sbUrl('/rest/v1/rpc/tag_order'), {method:'POST', keepalive:true, headers:{'Content-Type':'application/json', apikey:SB_KEY}, body:JSON.stringify({p_order:orderId, p})}).catch(()=>{}); }catch(e){}
+}
 function track(name, params){ try{ if (typeof window.gtag==='function') window.gtag('event', name, Object.assign({page:'financial', flow:'v16', lang:'ta'}, params||{})); }catch(e){} }
 function utm(){ const o={}; try{ const q=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_campaign'].forEach(k=>{ const v=q.get(k)||sessionStorage.getItem('mm_'+k); if(v){ o[k]=v.slice(0,60); try{ sessionStorage.setItem('mm_'+k,o[k]); }catch(e){} } }); }catch(e){} return o; }
 const UTM = utm();
@@ -1345,7 +1360,7 @@ function strip(show){
 /* ================= screens ================= */
 let cur = -1;
 const seen = {};
-const NEXT_LABEL = {welcome:'Start', snap_emi:'Next', calm:'Sari, kaattunga', cut_choice:'Show my savings', dashboard:'See my EMI-free date', extra_emi:'Next', body_mind:'Get my PDF', join:'Create my tracker', tracker:'My plan PDF', pdf:''};
+const NEXT_LABEL = {welcome:'Continue', snap_emi:'Next', calm:'Sari, kaattunga', cut_choice:'Show my savings', dashboard:'See my EMI-free date', extra_emi:'Next', body_mind:'Get my PDF', join:'Create my tracker', tracker:'My plan PDF', pdf:''};
 function skip(name){
   if (name==='snap_emi') return true;   // [v41] no-input screen with an extra Next: its EMI % row is on the free result now
   if (name==='paywall' && unlocked()) return true;
@@ -1372,9 +1387,9 @@ function go(i, opts){
   scr.classList.add('on');
   cur = i; if (i > S.at) S.at = i; if (name==='stand') S.sawStand = true; save();
   if (name==='paywall') endedBanner();   // [v30]
-  // [v41] "Free result: step x/6" up to the result, then "Plan"; Kuruvi stays off every form + the Rs99 screen
+  // [v41] "Free result" up to the result (no step count, 25 Dec brief P0-4; the thin bar shows progress), then "Plan"; Kuruvi stays off every form + the Rs99 screen
   const FREE = SCREENS.slice(1, SCREENS.indexOf('stand')+1).filter(n=>n==='habit_amounts' || !skip(n)), fi = FREE.indexOf(name);
-  $('#count').textContent = i===0 ? '' : fi >= 0 ? tx(`Free result: step ${fi+1}/${FREE.length}`, `இலவச result: படி ${fi+1}/${FREE.length}`) : tx('Plan', 'திட்டம்');
+  $('#count').textContent = i===0 ? '' : fi >= 0 ? tx('Free result', 'இலவச result') : tx('Plan', 'திட்டம்');
   $('#prog').style.width = (fi >= 0 ? (fi+1)/FREE.length*100 : 100)+'%';
   document.body.classList.toggle('kv-off', !['calm','dashboard','extra_emi','body_mind','pdf','cut_choice'].includes(name));
   document.body.dataset.scr = name;
@@ -1392,7 +1407,8 @@ function go(i, opts){
   iaUpdate();   // [v25]
   track('mm_screen', {screen_name:name, step:i});
   if (!seen[name]){ seen[name]=1; track('mm_'+name+'_view'); }
-  if (name==='stand') funnel('calculator_result_view', {state:standState(), has_emis:validEmis().length>0});
+  if (name==='stand'){ funnel('calculator_result_view', {state:standState(), has_emis:validEmis().length>0});
+    if (window.MentellFunnel) MentellFunnel.once('calculator_complete', {}, 'financial'); }   // [v44] once per visit
   else if (i > 0 && i < PW && dir > 0 && from >= 0) funnel('calculator_step_complete', {step:from, screen:SCREENS[from]});
   if (name==='emis' && !S.started){ S.started = true; save(); funnel('calculator_start', {}); }
   if (name==='paywall') paywallSeen();
@@ -1615,7 +1631,7 @@ function showPay(state){
   document.querySelector('[data-s="paywall"]').classList.toggle('pw-open', state === 'paid');
   if (state === 'page') paypalScreen();   // [v35]
   if (typeof cur !== 'undefined' && SCREENS[cur]==='paywall') stickyPay();   // [v41]
-  $('#pwMore').hidden = state !== 'ready';   // [v45] doubts, voices, sample
+  $('#pwMore').hidden = $('#pwBefore').hidden = state !== 'ready';   // [v45] doubts, voices, sample
   $('#pwWhat').hidden = state === 'paid';
   if (state !== 'ready' && typeof cur !== 'undefined' && SCREENS[cur]==='paywall') requestAnimationFrame(()=>{ const b = {paid:'#pwPaid', page:'#pwPage', failed:'#pwFailed', checking:'#pwChecking'}[state]; if (b) $(b).scrollIntoView({block:'start'}); });   // [v44]
   if (state === 'paid'){
@@ -1644,6 +1660,11 @@ async function payMock(fn){   // ?paymock=paid|upi|dismiss|fail on localhost onl
   const ok = PAY_MOCK==='paid' || (PAY_MOCK==='upi' && Date.now() - (PAY.t||0) > 4000);
   return ok ? {status:'paid', access_until:new Date(Date.now()+30*864e5).toISOString()} : {status: PAY_MOCK==='fail' ? 'failed' : 'created'};
 }
+// [v44] Razorpay Checkout notes: the order id + where the buyer came from (max 15 keys, 256 chars each). No name or number.
+function rzpNotes(id){ const t = orderTag(), n = {mentell_order:id};
+  ['utm_source','utm_medium','utm_campaign','utm_content','first_src','referrer','landing_page'].forEach(k=>{ if (t[k]) n[k] = String(t[k]).slice(0,120); });
+  return n; }
+window.MentellRzpNotes = rzpNotes;   // tests read this
 function loadCheckout(){
   return new Promise((res, rej)=>{
     if (window.Razorpay) return res();
@@ -1656,7 +1677,7 @@ function openCheckout(o){
     if (PAY_MOCK){ PAY.t = Date.now(); setTimeout(()=>resolve(PAY_MOCK==='paid' ? {ok:true, r:{razorpay_payment_id:'pay_MOCK', razorpay_order_id:o.razorpay_order_id, razorpay_signature:'x'}} : PAY_MOCK==='fail' ? {failed:true} : {dismissed:true}), 700); return; }
     const rzp = new Razorpay({
       key:o.key_id, order_id:o.razorpay_order_id, amount:o.amount, currency:o.currency, name:'Mentell', description:o.description,
-      prefill:{name:LEAD.name, contact:'+'+LEAD.phone}, notes:{mentell_order:o.order_id}, theme:{color:'#000000'},
+      prefill:{name:LEAD.name, contact:'+'+LEAD.phone}, notes:rzpNotes(o.order_id), theme:{color:'#000000'},
       image:'https://mentell.co.in/apple-touch-icon.png',   // Mentell's logo on the sheet
       handler:r=>resolve({ok:true, r}), modal:{ondismiss:()=>resolve({dismissed:true}), confirm_close:true}
     });
@@ -1718,6 +1739,7 @@ function markPaid(st){
 async function pay(){
   const err = $('#pwErr'); err.textContent = '';
   if (paidOk()){ showPay('paid'); return; }   // [v40] already paid on this phone: never take a second payment
+  funnel('pay_click', {channel: !buyerIndia() ? 'paypal' : PAGE_URL ? 'rzp_page' : 'rzp_checkout'});   // [v44] every tap, before the form check
   if (!LEAD.phone || !LEAD.name || !$('#pwWho').hidden){   // came without the lead form (e.g. hand-off), or chose to change the number
     const name = $('#pwName').value.trim().replace(/\s+/g,' ');
     const RP = readPhone('#pwPhone');
@@ -1735,6 +1757,7 @@ async function pay(){
   try{
     if (!PAY_MOCK) await loadCheckout();
     PAY = await payApi('create-order', {phone:LEAD.phone, name:LEAD.name});
+    tagOrder(PAY.order_id);   // [v44]
     setPrice(PAY);
     const res = await openCheckout(PAY);
     if (res.failed){ track('payment_failed'); showPayFailed(res.why); return; }
@@ -1799,6 +1822,7 @@ async function payOnPage(){
     const o = PAY_MOCK ? {order_id:'00000000-0000-4000-8000-0000000000'+String(Date.now()%90+10), amount_paise:PRICE().minor, currency:PRICE().cur, period_days:30}
                        : await rpcAnon('start_page_order', {p_phone:LEAD.phone, p_name:LEAD.name, p_product:PRICE().product});
     PAY = {order_id:o.order_id, amount:o.amount_paise, cur:o.currency||PRICE().cur, t:Date.now()};
+    tagOrder(o.order_id);   // [v44]
     S.pendingPay = {o:o.order_id, a:o.amount_paise, t:PAY.t}; save();
     if (!PAY_MOCK){
       if (!openPayPage()) return;      // pop-up blocked: pay in this tab; coming back resumes the check
@@ -1830,6 +1854,7 @@ async function payPaypal(){
     const o = PAY_MOCK ? {order_id:'00000000-0000-4000-8000-0000000000'+String(Date.now()%90+10), amount_paise:PRICE().minor, currency:PRICE().cur}
                        : await rpcAnon('start_paypal_order', {p_phone:LEAD.phone, p_name:LEAD.name});
     PAY = {order_id:o.order_id, amount:o.amount_paise, cur:o.currency||PRICE().cur, t:Date.now(), pp:true};
+    tagOrder(o.order_id);   // [v44]
     S.pendingPay = {o:o.order_id, a:o.amount_paise, c:PAY.cur, t:PAY.t, pp:1}; save();
     try{ localStorage.setItem('mentell_pay_page', location.pathname.replace(/index\.html$/, '')); }catch(e){}   // [v42] PayPal returns to /financial.html, which sends them back to this language
     if (!PAY_MOCK){ if (!openPaypal()) return; }
@@ -2974,7 +2999,7 @@ $('#back').addEventListener('click', ()=>{
   const p = prevStep();
   if (history.state && history.state.p === p) history.back(); else go(p, {replace:true});   // [v16.4] after "Continue" jumped ahead, Back goes one step, not to the first screen
 });
-$('#startFresh').addEventListener('click', ()=>{ NEXT_LABEL.welcome = 'Start'; const yt = S.yt, paid = S.paid, pend = S.pendingPay; S = fresh(); S.yt = yt; S.paid = paid; S.pendingPay = pend; save(); track('mm_restart'); go(0, {replace:true}); $('#resume').hidden = true; $('#next').textContent = 'Start'; });
+$('#startFresh').addEventListener('click', ()=>{ NEXT_LABEL.welcome = 'Continue'; const yt = S.yt, paid = S.paid, pend = S.pendingPay; S = fresh(); S.yt = yt; S.paid = paid; S.pendingPay = pend; save(); track('mm_restart'); go(0, {replace:true}); $('#resume').hidden = true; $('#next').textContent = 'Continue'; });
 
 /* [v41] sticky pay bar on the Rs99 screen: same flow as the Pay button */
 function stickyPay(){
