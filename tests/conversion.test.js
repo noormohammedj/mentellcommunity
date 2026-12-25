@@ -93,7 +93,7 @@ test('sticky pay with an empty form points at the name box instead of paying', a
   await page.click('#next');
   await page.waitForTimeout(400);
   assert.ok(await page.isHidden('#pwPaid'), 'no payment without a name');
-  assert.ok((await page.textContent('#pwErr')).trim().length > 0, 'error shown');
+  assert.ok((await page.textContent('#pwNameErr')).trim().length > 0 && await page.isVisible('#pwNameErr'), 'error shown under the name box');   // [v46]
   await ctx.close();
 });
 
